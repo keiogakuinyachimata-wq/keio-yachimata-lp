@@ -1,0 +1,19 @@
+# OS / Obsidian ローカルファイル
+.DS_Store
+.obsidian/.DS_Store
+
+# Firebase ローカルログ・キャッシュ
+firebase-debug.log
+firebase-debug.*.log
+.firebase/
+
+# 機密情報・認証鍵の誤コミット防止
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+credentials*.json

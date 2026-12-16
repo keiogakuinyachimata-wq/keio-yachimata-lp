@@ -1,0 +1,8 @@
+# Firebase App Hosting 設定ファイル
+# Cloud Run サービスの実行リソース設定（コスト最適化・自動スケール）
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  minInstances: 0
+  maxInstances: 10
+  concurrency: 80
