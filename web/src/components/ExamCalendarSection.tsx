@@ -4,8 +4,10 @@ import { useMemo, useState } from "react";
 import {
   EXAM_CALENDAR_EVENTS,
   EXAM_CATEGORIES,
+  JHS_SCHOOL_FILTERS,
   type ExamCategory,
   type ExamEvent,
+  type JhsSchoolFilter,
 } from "@/data/examCalendarData";
 import { RevealSection } from "@/components/RevealSection";
 
@@ -66,16 +68,26 @@ export function ExamCalendarSection() {
   );
   const [selectedCategory, setSelectedCategory] =
     useState<ExamCategory>("すべて");
+  const [selectedJhsSchool, setSelectedJhsSchool] =
+    useState<JhsSchoolFilter>("すべての中学校");
   const [viewMode, setViewMode] = useState<"calendar" | "list">("calendar");
   const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
 
   const filteredEvents = useMemo(() => {
-    const base =
+    const byCategory =
       selectedCategory === "すべて"
         ? EXAM_CALENDAR_EVENTS
         : EXAM_CALENDAR_EVENTS.filter((e) => e.category === selectedCategory);
-    return [...base].sort((a, b) => a.date.localeCompare(b.date));
-  }, [selectedCategory]);
+    const bySchool =
+      selectedJhsSchool === "すべての中学校"
+        ? byCategory
+        : byCategory.filter(
+            (e) =>
+              e.category !== "中学 定期・実力" ||
+              e.jhsSchool === selectedJhsSchool
+          );
+    return [...bySchool].sort((a, b) => a.date.localeCompare(b.date));
+  }, [selectedCategory, selectedJhsSchool]);
 
   const monthEvents = useMemo(
     () =>
@@ -230,9 +242,40 @@ export function ExamCalendarSection() {
         </div>
       </div>
 
+      {/* 中学校別絞り込みバー（「すべて」または「中学 定期・実力」選択時に表示） */}
+      {(selectedCategory === "すべて" ||
+        selectedCategory === "中学 定期・実力") && (
+        <div
+          className="keio-cal-school-bar"
+          role="group"
+          aria-label="八街市内の中学校別絞り込み"
+        >
+          <span className="keio-cal-school-label">中学校で絞り込む：</span>
+          {JHS_SCHOOL_FILTERS.map((school) => {
+            const isActive = selectedJhsSchool === school;
+            return (
+              <button
+                key={school}
+                type="button"
+                className={`keio-cal-school-chip ${
+                  isActive ? "is-active" : ""
+                }`}
+                aria-pressed={isActive}
+                onClick={() => {
+                  setSelectedJhsSchool(school);
+                  setSelectedDateKey(null);
+                }}
+              >
+                {school}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* 凡例＆注意書き */}
       <p className="keio-cal-disclaimer">
-        ※「目安・要確認」は例年の実施時期をもとにした参考枠です。正式なテスト日程は各学校配布の年間行事予定表・各模試公式サイトをご確認ください。確定予定表を確認次第、順次「確定」表記へ更新します。
+        ※「確定」は各中学校公式ホームページ公開の令和8年度年間行事予定表に基づく日程です（八街南中学校の通年予定表は公式Web未公開のため4月分のみ反映）。行事予定は変更される場合があるため、最新の学校だより・テスト範囲表もあわせてご確認ください。「目安・要確認」は例年の実施時期に基づく参考枠です。
       </p>
 
       {viewMode === "calendar" ? (

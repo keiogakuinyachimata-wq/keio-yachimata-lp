@@ -2,9 +2,9 @@
  * テスト・模試カレンダー構造化データ
  *
  * 運用ルール（誤掲載防止）:
- * - status が "confirmed" の項目のみ「確定」バッジを表示する
- * - 例年の実施時期に基づく年間目安枠は必ず status: "tentative"（目安・要確認）とする
- * - 各中学・高校の年間行事予定表が共有され次第、学校名・日付・status: "confirmed" を更新する
+ * - status が "confirmed" の項目は各中学校の公式公開「令和8年度年間行事予定」等から確認した確定日程
+ * - status が "tentative" の項目は例年の実施時期に基づく参考枠（目安・要確認）
+ * - 学校行事予定は年度途中で変更される場合があるため、最新の学校だより・テスト範囲表の確認を併記する
  */
 
 export type ExamCategory =
@@ -12,6 +12,13 @@ export type ExamCategory =
   | "中学 定期・実力"
   | "高校 定期・模試"
   | "予備校・外部模試";
+
+export type JhsSchoolFilter =
+  | "すべての中学校"
+  | "八街中"
+  | "八街中央中"
+  | "八街北中"
+  | "八街南中";
 
 export type ExamStatus = "confirmed" | "tentative";
 
@@ -23,6 +30,8 @@ export interface ExamEvent {
   endDate?: string;
   title: string;
   category: Exclude<ExamCategory, "すべて">;
+  /** 中学校別フィルタ用タグ（中学校イベントのみ設定） */
+  jhsSchool?: Exclude<JhsSchoolFilter, "すべての中学校">;
   schoolOrOrg: string;
   targetGrades: string;
   status: ExamStatus;
@@ -37,12 +46,395 @@ export const EXAM_CATEGORIES: ExamCategory[] = [
   "予備校・外部模試",
 ];
 
+export const JHS_SCHOOL_FILTERS: JhsSchoolFilter[] = [
+  "すべての中学校",
+  "八街中",
+  "八街中央中",
+  "八街北中",
+  "八街南中",
+];
+
 /**
- * 2026年12月〜2027年12月の年間テスト・模試スケジュール枠
- * ※各学校の確定予定表を反映するまでは status: "tentative"（目安・要確認）として表示
+ * 令和8年度（2026年度）八街市立中学校 公式公開確定日程 ＋ 高校・予備校模試年間枠
+ * 出典:
+ * - 八街市立八街中学校 公式HP「R8八街中学校年間行事予定.pdf」
+ * - 八街市立八街中央中学校 公式HP「R08_中央年間行事予定.pdf」
+ * - 八街市立八街北中学校 公式HP「令和8年年間行事予定」
+ * - 八街市立八街南中学校 公式HP「かたくり（4月号）」（※令和8年度通年予定表はWeb未公開）
  */
 export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
-  // ===== 2026年12月 =====
+  // ================================================================
+  // 2026年4月（令和8年度 公式確定日程）
+  // ================================================================
+  {
+    id: "r8-kita-jitsuryoku-1",
+    date: "2026-04-14",
+    title: "【八街北中】3年 実力テスト①",
+    category: "中学 定期・実力",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "受験学年最初の実力確認。中1・中2の弱点単元を把握します。",
+  },
+  {
+    id: "r8-yachimata-jitsuryoku-1",
+    date: "2026-04-15",
+    title: "【八街中】3年 実力テスト①",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "受験学年最初の実力確認。中1・中2の弱点単元を把握します。",
+  },
+  {
+    id: "r8-chuo-jitsuryoku-1",
+    date: "2026-04-15",
+    title: "【八街中央中】3年 実力テスト①",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "受験学年最初の実力確認。中1・中2の弱点単元を把握します。",
+  },
+  {
+    id: "r8-minami-jitsuryoku-1",
+    date: "2026-04-15",
+    title: "【八街南中】3年 実力テスト①",
+    category: "中学 定期・実力",
+    jhsSchool: "八街南中",
+    schoolOrOrg: "八街市立八街南中学校（学校だより4月号）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "受験学年最初の実力確認。中1・中2の弱点単元を把握します。",
+  },
+  {
+    id: "r8-minami-zenkoku",
+    date: "2026-04-20",
+    endDate: "2026-04-23",
+    title: "【八街南中】全国学力・学習状況調査（4/20・23・30）",
+    category: "中学 定期・実力",
+    jhsSchool: "八街南中",
+    schoolOrOrg: "八街市立八街南中学校（学校だより4月号）",
+    targetGrades: "中3",
+    status: "confirmed",
+  },
+  {
+    id: "r8-kita-zenkoku",
+    date: "2026-04-22",
+    endDate: "2026-04-23",
+    title: "【八街北中】全国学力・学習状況調査（4/22・23・30）",
+    category: "中学 定期・実力",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+  },
+  {
+    id: "r8-yachimata-zenkoku",
+    date: "2026-04-23",
+    title: "【八街中】全国学力・学習状況調査",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+  },
+  {
+    id: "r8-chuo-zenkoku",
+    date: "2026-04-23",
+    title: "【八街中央中】全国学力・学習状況調査",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+  },
+
+  // ================================================================
+  // 2026年6月（令和8年度 公式確定日程）
+  // ================================================================
+  {
+    id: "r8-kita-teiki-1",
+    date: "2026-06-05",
+    title: "【八街北中】第1回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
+    targetGrades: "中1〜中3",
+    status: "confirmed",
+    advice: "2〜3週間前からワーク・提出物を計画的に仕上げましょう。",
+  },
+  {
+    id: "r8-yachimata-teiki-1",
+    date: "2026-06-10",
+    endDate: "2026-06-11",
+    title: "【八街中】第1回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中1〜中3",
+    status: "confirmed",
+    advice: "中1は初めての定期テスト。慶桜学院の系統学習で正しい勉強の型を定着させます。",
+  },
+  {
+    id: "r8-chuo-teiki-1",
+    date: "2026-06-11",
+    endDate: "2026-06-12",
+    title: "【八街中央中】第1回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中1〜中3",
+    status: "confirmed",
+    advice: "中1は初めての定期テスト。慶桜学院の系統学習で正しい勉強の型を定着させます。",
+  },
+  {
+    id: "r8-yachimata-jitsuryoku-2",
+    date: "2026-06-17",
+    title: "【八街中】3年 実力テスト②",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "夏期講習前の実力測定。夏休みの重点単元を明確にします。",
+  },
+  {
+    id: "r8-chuo-jitsuryoku-2",
+    date: "2026-06-17",
+    title: "【八街中央中】3年 実力テスト②",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "夏期講習前の実力測定。夏休みの重点単元を明確にします。",
+  },
+  {
+    id: "r8-kita-jitsuryoku-2",
+    date: "2026-06-18",
+    title: "【八街北中】3年 実力テスト②",
+    category: "中学 定期・実力",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "夏期講習前の実力測定。夏休みの重点単元を明確にします。",
+  },
+
+  // ================================================================
+  // 2026年9月（令和8年度 公式確定日程）
+  // ================================================================
+  {
+    id: "r8-yachimata-jitsuryoku-3",
+    date: "2026-09-02",
+    title: "【八街中】3年 実力テスト③",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "夏休みの総復習の成果を確認。2学期の受験対策へつなげます。",
+  },
+  {
+    id: "r8-chuo-jitsuryoku-3",
+    date: "2026-09-02",
+    title: "【八街中央中】3年 実力テスト③",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "夏休みの総復習の成果を確認。2学期の受験対策へつなげます。",
+  },
+  {
+    id: "r8-kita-jitsuryoku-3",
+    date: "2026-09-02",
+    title: "【八街北中】1・2年 実力テスト／3年 実力テスト③",
+    category: "中学 定期・実力",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
+    targetGrades: "中1〜中3",
+    status: "confirmed",
+    advice: "夏休み明けの実力確認。解き直しまでセットで行います。",
+  },
+  {
+    id: "r8-kita-teiki-2",
+    date: "2026-09-16",
+    endDate: "2026-09-17",
+    title: "【八街北中】第2回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
+    targetGrades: "中1〜中3",
+    status: "confirmed",
+    advice: "夏休み明け直後のテスト。8月下旬から試験範囲の演習を進めます。",
+  },
+  {
+    id: "r8-yachimata-teiki-2",
+    date: "2026-09-17",
+    endDate: "2026-09-18",
+    title: "【八街中】第2回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中1〜中3",
+    status: "confirmed",
+    advice: "夏休み明け直後のテスト。8月下旬から試験範囲の演習を進めます。",
+  },
+  {
+    id: "r8-chuo-teiki-2",
+    date: "2026-09-17",
+    endDate: "2026-09-18",
+    title: "【八街中央中】第2回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中1〜中3",
+    status: "confirmed",
+    advice: "夏休み明け直後のテスト。8月下旬から試験範囲の演習を進めます。",
+  },
+
+  // ================================================================
+  // 2026年10月（令和8年度 公式確定日程）
+  // ================================================================
+  {
+    id: "r8-kita-jitsuryoku-4",
+    date: "2026-10-06",
+    title: "【八街北中】3年 実力テスト④",
+    category: "中学 定期・実力",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "志望校検討に向けた重要テスト。時間配分を意識して挑みます。",
+  },
+  {
+    id: "r8-yachimata-jitsuryoku-4",
+    date: "2026-10-07",
+    title: "【八街中】3年 実力テスト④",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "志望校検討に向けた重要テスト。時間配分を意識して挑みます。",
+  },
+  {
+    id: "r8-chuo-jitsuryoku-4",
+    date: "2026-10-07",
+    title: "【八街中央中】3年 実力テスト④",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "志望校検討に向けた重要テスト。時間配分を意識して挑みます。",
+  },
+  {
+    id: "r8-yachimata-teiki-3-g3",
+    date: "2026-10-29",
+    endDate: "2026-10-30",
+    title: "【八街中】3年 第3回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "中3の内申点を決める最重要定期テスト。全教科でベストを尽くします。",
+  },
+  {
+    id: "r8-chuo-teiki-3-g3",
+    date: "2026-10-29",
+    endDate: "2026-10-30",
+    title: "【八街中央中】3年 第3回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "中3の内申点を決める最重要定期テスト。全教科でベストを尽くします。",
+  },
+  {
+    id: "r8-kita-teiki-3-g3",
+    date: "2026-10-30",
+    title: "【八街北中】3年 第3回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "中3の内申点を決める最重要定期テスト。全教科でベストを尽くします。",
+  },
+
+  // ================================================================
+  // 2026年11月（令和8年度 公式確定日程）
+  // ================================================================
+  {
+    id: "r8-yachimata-jitsuryoku-5",
+    date: "2026-11-11",
+    title: "【八街中】3年 実力テスト⑤",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "三者面談・受験校決定の参考になる実力テストです。",
+  },
+  {
+    id: "r8-chuo-jitsuryoku-5",
+    date: "2026-11-11",
+    title: "【八街中央中】3年 実力テスト⑤",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "三者面談・受験校決定の参考になる実力テストです。",
+  },
+  {
+    id: "r8-yachimata-teiki-3-g12",
+    date: "2026-11-19",
+    endDate: "2026-11-20",
+    title: "【八街中】1・2年 第3回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中1・中2",
+    status: "confirmed",
+    advice: "難易度が上がる2学期単元。早めの質問・演習で苦手を解消します。",
+  },
+  {
+    id: "r8-chuo-teiki-3-g12",
+    date: "2026-11-19",
+    endDate: "2026-11-20",
+    title: "【八街中央中】1・2年 第3回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中1・中2",
+    status: "confirmed",
+    advice: "難易度が上がる2学期単元。早めの質問・演習で苦手を解消します。",
+  },
+  {
+    id: "r8-kita-teiki-3-g12",
+    date: "2026-11-26",
+    endDate: "2026-11-27",
+    title: "【八街北中】1・2年 第3回 定期テスト／3年 実力テスト⑤",
+    category: "中学 定期・実力",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
+    targetGrades: "中1〜中3",
+    status: "confirmed",
+    advice: "1・2年は定期テスト対策、3年は入試本番を見据えた実戦演習を仕上げます。",
+  },
+
+  // ================================================================
+  // 2026年12月（高校・予備校模試目安）
+  // ================================================================
   {
     id: "2026-12-hs-term2",
     date: "2026-12-08",
@@ -75,16 +467,41 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     advice: "本番と同じ時間配分・マーク形式の最終リハーサルとして受験します。",
   },
 
-  // ===== 2027年1月 =====
+  // ================================================================
+  // 2027年1月（令和8年度 公式確定日程 ＋ 予備校模試目安）
+  // ================================================================
   {
-    id: "2027-01-jhs-jitsuryoku",
-    date: "2027-01-14",
-    title: "中学校 実力テスト・確認テスト（目安）",
+    id: "r8-yachimata-jan-test",
+    date: "2027-01-08",
+    title: "【八街中】3年 校内テスト／1・2年 総合学力調査",
     category: "中学 定期・実力",
-    schoolOrOrg: "八街市内中学校（八街中・中央中・北中・南中など）",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
     targetGrades: "中1〜中3",
-    status: "tentative",
-    advice: "冬休みの総復習成果を確認。中3は入試本番に向けた実践演習に直結します。",
+    status: "confirmed",
+    advice: "冬休みの総復習成果を確認。中3は入試直前の実践演習に直結します。",
+  },
+  {
+    id: "r8-chuo-jan-test",
+    date: "2027-01-08",
+    title: "【八街中央中】3年 実力テスト⑥／1・2年 学力テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中1〜中3",
+    status: "confirmed",
+    advice: "冬休みの総復習成果を確認。中3は入試直前の実践演習に直結します。",
+  },
+  {
+    id: "r8-kita-jan-test",
+    date: "2027-01-08",
+    title: "【八街北中】1・2年 総合学力調査／3年 校内テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
+    targetGrades: "中1〜中3",
+    status: "confirmed",
+    advice: "冬休みの総復習成果を確認。中3は入試直前の実践演習に直結します。",
   },
   {
     id: "2027-01-kyotsu-same-day",
@@ -108,17 +525,44 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     advice: "公立入試本番まで約1ヶ月。時間配分とケアレスミス対策を徹底しましょう。",
   },
 
-  // ===== 2027年2月 =====
+  // ================================================================
+  // 2027年2月（令和8年度 公式確定日程 ＋ 高校目安）
+  // ================================================================
   {
-    id: "2027-02-jhs-final",
-    date: "2027-02-18",
-    endDate: "2027-02-19",
-    title: "中学校 学年末テスト（定期テスト目安）",
+    id: "r8-kita-teiki-4",
+    date: "2027-02-09",
+    endDate: "2027-02-10",
+    title: "【八街北中】1・2年 第4回 定期テスト",
     category: "中学 定期・実力",
-    schoolOrOrg: "八街市内中学校（八街中・中央中・北中・南中など）",
+    jhsSchool: "八街北中",
+    schoolOrOrg: "八街市立八街北中学校（公式年間行事予定）",
     targetGrades: "中1・中2",
-    status: "tentative",
-    advice: "学年の内申を左右する最重要テスト。3週間前から計画的にワークを仕上げます。",
+    status: "confirmed",
+    advice: "学年の内申を締めくくる重要テスト。3週間前から計画的に仕上げます。",
+  },
+  {
+    id: "r8-yachimata-teiki-4",
+    date: "2027-02-10",
+    endDate: "2027-02-12",
+    title: "【八街中】1・2年 第4回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中",
+    schoolOrOrg: "八街市立八街中学校（公式年間行事予定）",
+    targetGrades: "中1・中2",
+    status: "confirmed",
+    advice: "学年の内申を締めくくる重要テスト。3週間前から計画的に仕上げます。",
+  },
+  {
+    id: "r8-chuo-teiki-4",
+    date: "2027-02-10",
+    endDate: "2027-02-12",
+    title: "【八街中央中】1・2年 第4回 定期テスト",
+    category: "中学 定期・実力",
+    jhsSchool: "八街中央中",
+    schoolOrOrg: "八街市立八街中央中学校（公式年間行事予定）",
+    targetGrades: "中1・中2",
+    status: "confirmed",
+    advice: "学年の内申を締めくくる重要テスト。3週間前から計画的に仕上げます。",
   },
   {
     id: "2027-02-hs-final",
@@ -132,7 +576,9 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     advice: "単位修得・評定平均に直結します。苦手科目は早めに個別質問で解消しましょう。",
   },
 
-  // ===== 2027年4月 =====
+  // ================================================================
+  // 2027年4月〜11月（次年度 高校・予備校模試 目安枠）
+  // ================================================================
   {
     id: "2027-04-shinken-april",
     date: "2027-04-17",
@@ -143,8 +589,6 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     status: "tentative",
     advice: "新学年のスタートダッシュ。春休みの課題範囲を確実に定着させて臨みます。",
   },
-
-  // ===== 2027年5月 =====
   {
     id: "2027-05-zento-1",
     date: "2027-05-02",
@@ -164,21 +608,8 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     schoolOrOrg: "近隣高校（佐倉・成田国際・成東・八街・匝瑳など）",
     targetGrades: "高1〜高3",
     status: "tentative",
-    advice: "高1は初めての高校定期考査。中学より科目数・進度が上がるため早めの準備が鍵です。",
+    advice: "高1は初めての高校定期考査。科目数・進度が上がるため早めの準備が鍵です。",
   },
-  {
-    id: "2027-05-jhs-mid1",
-    date: "2027-05-27",
-    endDate: "2027-05-28",
-    title: "中学校 1学期中間テスト（定期テスト目安）",
-    category: "中学 定期・実力",
-    schoolOrOrg: "八街市内中学校（八街中・中央中・北中・南中など）",
-    targetGrades: "中1〜中3",
-    status: "tentative",
-    advice: "中1は初めての定期テスト。慶桜学院の系統学習で正しい勉強の型を身につけましょう。",
-  },
-
-  // ===== 2027年6月 =====
   {
     id: "2027-06-smogi-june",
     date: "2027-06-13",
@@ -189,19 +620,6 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     status: "tentative",
     advice: "中1・中2範囲の定着度を確認し、夏期講習の重点単元を決める大切な模試です。",
   },
-  {
-    id: "2027-06-jhs-end1",
-    date: "2027-06-24",
-    endDate: "2027-06-25",
-    title: "中学校 1学期期末テスト（定期テスト目安）",
-    category: "中学 定期・実力",
-    schoolOrOrg: "八街市内中学校（八街中・中央中・北中・南中など）",
-    targetGrades: "中1〜中3",
-    status: "tentative",
-    advice: "実技教科も含めた総合対策が必要。テスト2週間前からの学習計画表で進めます。",
-  },
-
-  // ===== 2027年7月 =====
   {
     id: "2027-07-hs-end1",
     date: "2027-07-06",
@@ -223,8 +641,6 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     status: "tentative",
     advice: "夏休みの学習テーマを明確にする全国記述模試です。",
   },
-
-  // ===== 2027年8月 =====
   {
     id: "2027-08-zento-2",
     date: "2027-08-08",
@@ -244,31 +660,6 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     targetGrades: "中3",
     status: "tentative",
     advice: "夏期講習の総まとめ。2学期の志望校別対策へつなげます。",
-  },
-
-  // ===== 2027年9月 =====
-  {
-    id: "2027-09-jhs-jitsuryoku",
-    date: "2027-09-09",
-    title: "中学校 実力テスト（2学期初回目安）",
-    category: "中学 定期・実力",
-    schoolOrOrg: "八街市内中学校（八街中・中央中・北中・南中など）",
-    targetGrades: "中1〜中3",
-    status: "tentative",
-    advice: "夏休み明けの実力確認。中3は進路希望調査の参考にもなります。",
-  },
-
-  // ===== 2027年10月 =====
-  {
-    id: "2027-10-jhs-mid2",
-    date: "2027-10-14",
-    endDate: "2027-10-15",
-    title: "中学校 2学期中間テスト（定期テスト目安）",
-    category: "中学 定期・実力",
-    schoolOrOrg: "八街市内中学校（八街中・中央中・北中・南中など）",
-    targetGrades: "中1〜中3",
-    status: "tentative",
-    advice: "2学期は難易度が高い単元が増えます。分からない箇所を放置せず早めに解消しましょう。",
   },
   {
     id: "2027-10-hs-mid2",
@@ -291,8 +682,6 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     status: "tentative",
     advice: "志望校決定に向けた重要データ。過去問演習と並行して弱点補強を行います。",
   },
-
-  // ===== 2027年11月 =====
   {
     id: "2027-11-smogi-nov",
     date: "2027-11-07",
@@ -302,16 +691,5 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     targetGrades: "中3",
     status: "tentative",
     advice: "三者面談・受験校検討の重要な判断材料になります。",
-  },
-  {
-    id: "2027-11-jhs-end2",
-    date: "2027-11-25",
-    endDate: "2027-11-26",
-    title: "中学校 2学期期末テスト（定期テスト目安）",
-    category: "中学 定期・実力",
-    schoolOrOrg: "八街市内中学校（八街中・中央中・北中・南中など）",
-    targetGrades: "中1〜中3",
-    status: "tentative",
-    advice: "中3は受験内申に大きく影響する山場。全教科の提出物と過去問対策を徹底します。",
   },
 ];
