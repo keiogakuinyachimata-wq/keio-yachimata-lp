@@ -706,6 +706,392 @@ body.keio-lp-body {
   margin: 0;
 }
 
+/* 定期テスト・実力テスト・模試カレンダー */
+.keio-cal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.keio-cal-filters {
+  margin-bottom: 0;
+}
+
+.keio-cal-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.keio-cal-tone--jhs.keio-cal-dot {
+  background: #2563eb;
+}
+
+.keio-cal-tone--hs.keio-cal-dot {
+  background: #7c3aed;
+}
+
+.keio-cal-tone--prep.keio-cal-dot {
+  background: #d97706;
+}
+
+.keio-notice-filter-btn.is-active .keio-cal-dot {
+  background: #ffffff;
+}
+
+.keio-cal-view-switch {
+  display: inline-flex;
+  background: #edf2fa;
+  padding: 4px;
+  border-radius: 999px;
+  gap: 4px;
+}
+
+.keio-cal-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--keio-muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.keio-cal-switch-btn.is-active {
+  background: var(--keio-primary);
+  color: #ffffff;
+}
+
+.keio-cal-switch-btn:focus-visible,
+.keio-cal-nav-btn:focus-visible,
+.keio-cal-today-btn:focus-visible,
+.keio-cal-cell:focus-visible,
+.keio-cal-clear-btn:focus-visible {
+  outline: 3px solid var(--keio-accent);
+  outline-offset: 2px;
+}
+
+.keio-cal-disclaimer {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 251, 235, 0.9);
+  border: 1px solid #fde68a;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #92400e;
+  font-weight: 600;
+}
+
+.keio-cal-shell {
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(220, 228, 242, 0.92);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: var(--keio-shadow), inset 0 1px 0 var(--keio-glass-border);
+}
+
+.keio-cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.keio-cal-month-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(18px, 2.2vw, 22px);
+  color: var(--keio-ink);
+}
+
+.keio-cal-nav-btn,
+.keio-cal-today-btn,
+.keio-cal-clear-btn {
+  border: 1px solid var(--keio-border);
+  background: #ffffff;
+  color: var(--keio-primary);
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.keio-cal-nav-btn:hover,
+.keio-cal-today-btn:hover,
+.keio-cal-clear-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.keio-cal-today-btn {
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.keio-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.keio-cal-weekdays {
+  margin-bottom: 6px;
+}
+
+.keio-cal-weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--keio-muted);
+  padding: 6px 0;
+}
+
+.keio-cal-weekday.is-sun {
+  color: #dc2626;
+}
+
+.keio-cal-weekday.is-sat {
+  color: #2563eb;
+}
+
+.keio-cal-cell {
+  min-height: 76px;
+  border-radius: 12px;
+  border: 1px solid rgba(220, 228, 242, 0.8);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 6px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.keio-cal-cell--empty {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+.keio-cal-cell:hover {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.keio-cal-cell.has-events {
+  border-color: #bfd0ee;
+  background: #ffffff;
+}
+
+.keio-cal-cell.is-selected {
+  border-color: var(--keio-primary);
+  background: #eff6ff;
+  box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.16);
+}
+
+.keio-cal-day-num {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--keio-ink);
+}
+
+.keio-cal-cell-events {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+}
+
+.keio-cal-pill {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  padding: 2px 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keio-cal-tone--jhs.keio-cal-pill,
+.keio-cal-tone--jhs.keio-cal-badge {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.keio-cal-tone--hs.keio-cal-pill,
+.keio-cal-tone--hs.keio-cal-badge {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.keio-cal-tone--prep.keio-cal-pill,
+.keio-cal-tone--prep.keio-cal-badge {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.keio-cal-more {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--keio-muted);
+}
+
+.keio-cal-agenda {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--keio-border);
+}
+
+.keio-cal-agenda-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.keio-cal-agenda-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--keio-ink);
+}
+
+.keio-cal-event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.keio-cal-event-card {
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.keio-cal-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.keio-cal-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.keio-cal-status {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.keio-cal-status.is-confirmed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.keio-cal-status.is-tentative {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.keio-cal-event-date {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--keio-primary);
+  margin-left: auto;
+}
+
+.keio-cal-event-title {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--keio-ink);
+  line-height: 1.4;
+}
+
+.keio-cal-event-org {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--keio-muted);
+}
+
+.keio-cal-event-advice {
+  margin: 4px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--keio-border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--keio-primary);
+  line-height: 1.55;
+}
+
+.keio-cal-empty-text {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--keio-muted);
+}
+
+.keio-cal-annual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.keio-cal-annual-group {
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 228, 242, 0.9);
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: var(--keio-shadow);
+}
+
+.keio-cal-annual-month {
+  margin: 0 0 12px;
+  font-family: var(--keio-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--keio-primary);
+}
+
 /* 公式 YouTube 紹介動画セクション */
 .keio-video-card {
   background: var(--keio-surface);
@@ -1744,8 +2130,58 @@ body.keio-lp-body {
   .keio-empathy-grid,
   .keio-vision-grid,
   .keio-video-channel-stage,
-  .keio-notice-facts {
+  .keio-notice-facts,
+  .keio-cal-event-list {
     grid-template-columns: 1fr;
+  }
+
+  .keio-cal-shell {
+    padding: 14px 10px;
+  }
+
+  .keio-cal-grid {
+    gap: 3px;
+  }
+
+  .keio-cal-cell {
+    min-height: 48px;
+    padding: 4px;
+    align-items: center;
+  }
+
+  .keio-cal-cell-events {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .keio-cal-pill {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .keio-cal-pill-text,
+  .keio-cal-more {
+    display: none;
+  }
+
+  .keio-cal-tone--jhs.keio-cal-pill {
+    background: #2563eb;
+  }
+
+  .keio-cal-tone--hs.keio-cal-pill {
+    background: #7c3aed;
+  }
+
+  .keio-cal-tone--prep.keio-cal-pill {
+    background: #d97706;
+  }
+
+  .keio-cal-event-date {
+    margin-left: 0;
   }
 
   .keio-notice-summary {

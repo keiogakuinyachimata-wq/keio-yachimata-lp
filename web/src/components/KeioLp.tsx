@@ -7,6 +7,7 @@ import { Hero3DStage } from "@/components/web3d/Hero3DStage";
 import { RevealSection } from "@/components/RevealSection";
 import { YouTubeIntroSection } from "@/components/YouTubeIntroSection";
 import { NoticesBulletinSection } from "@/components/NoticesBulletinSection";
+import { ExamCalendarSection } from "@/components/ExamCalendarSection";
 import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 
 interface KeioLpProps {
@@ -362,6 +363,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
 
         {/* 慶桜学院からのお知らせ掲示板（模試・季節講習・英検/数検・キャリアセミナー等） */}
         <NoticesBulletinSection />
+
+        {/* 定期テスト・実力テスト・模試カレンダー */}
+        <ExamCalendarSection />
 
         {/* 公式 YouTube 紹介動画セクション（公開動画を自動検出） */}
         <YouTubeIntroSection latestVideo={latestVideo} />
