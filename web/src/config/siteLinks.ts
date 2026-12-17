@@ -18,6 +18,10 @@ export interface SiteLinksConfig {
   youtubeIntroVideoId: string | null;
   /** 紹介動画のタイトル（アクセシビリティ用 iframe title） */
   youtubeIntroVideoTitle: string;
+  /** 慶桜学院 公式 Instagram URL */
+  instagramUrl: string;
+  /** 慶桜学院 公式 Instagram ハンドル表示 */
+  instagramHandle: string;
 }
 
 export const SITE_LINKS: SiteLinksConfig = {
@@ -27,6 +31,8 @@ export const SITE_LINKS: SiteLinksConfig = {
     "https://www.youtube.com/channel/UCCK7m1LNimaDDqa1YmM54ew",
   youtubeIntroVideoId: null,
   youtubeIntroVideoTitle: "理系・文系総合進学塾 慶桜学院 紹介動画",
+  instagramUrl: "https://www.instagram.com/keiogakuin/",
+  instagramHandle: "@keiogakuin",
 };
 
 /**

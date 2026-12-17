@@ -11,12 +11,14 @@ export function YouTubeIntroSection() {
   return (
     <RevealSection id="keio-video" className="keio-lp-section" delayMs={45}>
       <div className="keio-section-head">
-        <span className="keio-section-eyebrow">OFFICIAL YOUTUBE CHANNEL</span>
+        <span className="keio-section-eyebrow">
+          OFFICIAL YOUTUBE &amp; INSTAGRAM
+        </span>
         <h2 className="keio-lp-section-title">
-          動画で知る、慶桜学院の学びと雰囲気
+          動画・SNS で知る、慶桜学院の学びと雰囲気
         </h2>
         <p className="keio-section-lead">
-          「系統学習 × 探究学習の八の字スパイラル」や慶桜学院の指導スタンスを、公式 YouTube チャンネルでお届けしています。
+          「系統学習 × 探究学習の八の字スパイラル」や慶桜学院の日々の発信を、公式 YouTube と公式 Instagram でお届けしています。
         </p>
       </div>
 
@@ -104,6 +106,58 @@ export function YouTubeIntroSection() {
             </a>
           </div>
         )}
+      </div>
+
+      {/* 公式 Instagram 導線カード（外部スクリプト不使用・軽量＆安全） */}
+      <div className="keio-instagram-card">
+        <div className="keio-instagram-info">
+          <div className="keio-instagram-icon" aria-hidden="true">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="5"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <span className="keio-instagram-badge">
+              OFFICIAL INSTAGRAM｜{SITE_LINKS.instagramHandle}
+            </span>
+            <h3 className="keio-instagram-title">
+              公式 Instagram で最新のお知らせ・学びの発信をチェック
+            </h3>
+            <p className="keio-instagram-desc">
+              学習のヒント、探究のテーマ、イベント・体験案内などの最新情報をスマホから手軽にご覧いただけます。
+            </p>
+          </div>
+        </div>
+        <a
+          href={SITE_LINKS.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="keio-lp-btn keio-lp-btn--instagram"
+        >
+          Instagram（{SITE_LINKS.instagramHandle}）を見る
+        </a>
       </div>
     </RevealSection>
   );

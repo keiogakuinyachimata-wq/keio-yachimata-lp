@@ -419,6 +419,25 @@ export function KeioLp() {
           />
           <p className="keio-footer-name">理系・文系総合進学塾 慶桜学院</p>
         </div>
+        <nav className="keio-footer-sns" aria-label="公式SNSリンク">
+          <a
+            href={SITE_LINKS.youtubeChannelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="keio-footer-sns-link"
+          >
+            公式 YouTube
+          </a>
+          <span aria-hidden="true">／</span>
+          <a
+            href={SITE_LINKS.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="keio-footer-sns-link"
+          >
+            公式 Instagram（{SITE_LINKS.instagramHandle}）
+          </a>
+        </nav>
         <p className="keio-footer-copy">
           © {new Date().getFullYear()} 慶桜学院（八街市エリア対応）
         </p>

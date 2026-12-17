@@ -1,5 +1,6 @@
 import { KeioLp } from "@/components/KeioLp";
 import { LP_DATA } from "@/data/lpData";
+import { SITE_LINKS } from "@/config/siteLinks";
 
 // 承認済み原稿（LP_DATA）のみから生成する静的な検索エンジン向け構造化データ
 function buildStructuredDataJson(): string {
@@ -21,6 +22,7 @@ function buildStructuredDataJson(): string {
         "@type": "EducationalOrganization",
         name: "理系・文系総合進学塾 慶桜学院",
         url: "https://keio-hp-web--keio-hp.asia-east1.hosted.app",
+        sameAs: [SITE_LINKS.youtubeChannelUrl, SITE_LINKS.instagramUrl],
         areaServed: {
           "@type": "City",
           name: "八街市",
