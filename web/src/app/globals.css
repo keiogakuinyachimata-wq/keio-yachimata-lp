@@ -75,25 +75,36 @@ body.keio-lp-body {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding-left: 6px;
+  padding-left: 4px;
 }
 
-.keio-brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
+.keio-header-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1e3a8a, #2563eb);
-  color: #fef3c7;
-  font-size: 16px;
-  font-weight: 800;
+  background: #ffffff;
+  border: 1px solid rgba(220, 228, 242, 0.9);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.keio-brand-texts {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.keio-brand-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--keio-primary);
+  letter-spacing: 0.04em;
 }
 
 .keio-lp-audience-label {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 13.5px;
+  font-weight: 800;
   color: var(--keio-ink);
 }
 
@@ -308,10 +319,36 @@ body.keio-lp-body {
 }
 
 .keio-spiral-node {
-  padding: 14px 18px;
-  border-radius: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
   background: #f8faff;
   border: 1px solid #e3ebf8;
+}
+
+.keio-spiral-node-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.keio-pillar-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e3ebf8;
+  padding: 4px;
+  box-shadow: 0 6px 16px rgba(15, 29, 64, 0.07);
+  flex-shrink: 0;
+}
+
+.keio-pillar-logo--tall {
+  width: 72px;
+  height: 92px;
+  border-color: #fde68a;
+  background: #fffdf8;
 }
 
 .keio-spiral-node--accent {
@@ -708,8 +745,35 @@ body.keio-lp-body {
 /* フッター */
 .keio-footer {
   max-width: 1040px;
-  margin: 28px auto 0;
+  margin: 32px auto 0;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.keio-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.keio-footer-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  padding: 2px;
+}
+
+.keio-footer-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--keio-ink);
 }
 
 .keio-footer-copy {

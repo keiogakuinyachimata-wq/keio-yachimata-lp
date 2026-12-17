@@ -76,6 +76,19 @@ const nextConfig: NextConfig = {
         source: "/draco/:path*.js",
         headers: static3dHeaders,
       },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cross-Origin-Resource-Policy",
+            value: "same-origin",
+          },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
     ];
   },
 };

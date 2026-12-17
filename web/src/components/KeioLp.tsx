@@ -44,12 +44,20 @@ export function KeioLp() {
           aria-label="表示対象の切り替え"
         >
           <div className="keio-brand-block">
-            <span className="keio-brand-mark" aria-hidden="true">
-              ∞
-            </span>
-            <span className="keio-lp-audience-label">
-              慶桜学院（八街市エリア対応）案内ページ
-            </span>
+            <img
+              src="/images/logos/keio-main-logo.webp"
+              alt="理系・文系総合進学塾 慶桜学院 ロゴ"
+              width={40}
+              height={40}
+              className="keio-header-logo"
+              decoding="async"
+            />
+            <div className="keio-brand-texts">
+              <span className="keio-brand-sub">理系・文系総合進学塾</span>
+              <span className="keio-lp-audience-label">
+                慶桜学院（八街市エリア対応）
+              </span>
+            </div>
           </div>
           <div className="keio-lp-tabs" role="tablist">
             <button
@@ -123,11 +131,24 @@ export function KeioLp() {
           </div>
         </section>
 
-        {/* 八の字スパイラル学習カリキュラム 視覚ガイド */}
+        {/* 八の字スパイラル学習カリキュラム 視覚ガイド（公式コースロゴ付き） */}
         <RevealSection className="keio-spiral-banner">
           <div className="keio-spiral-node">
-            <span className="keio-spiral-tag">PILLAR 01</span>
-            <h2 className="keio-spiral-heading">系統学習</h2>
+            <div className="keio-spiral-node-head">
+              <img
+                src="/images/logos/keio-systematic-logo.webp"
+                alt="慶桜学院 系統学習コース ロゴ"
+                width={84}
+                height={84}
+                className="keio-pillar-logo"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <span className="keio-spiral-tag">PILLAR 01</span>
+                <h2 className="keio-spiral-heading">系統学習コース</h2>
+              </div>
+            </div>
             <p className="keio-spiral-desc">
               科学的学習法 × 問題解決型指導で、揺るがない基礎学力と認知能力を養成。
             </p>
@@ -137,8 +158,23 @@ export function KeioLp() {
             <span className="keio-spiral-loop-label">八の字スパイラル</span>
           </div>
           <div className="keio-spiral-node keio-spiral-node--accent">
-            <span className="keio-spiral-tag">PILLAR 02</span>
-            <h2 className="keio-spiral-heading">探究学習</h2>
+            <div className="keio-spiral-node-head">
+              <img
+                src="/images/logos/keio-inquiry-logo.webp"
+                alt="慶桜学院 科学探究・キャリア探究 HATSUGA QUEST EDUCATION ロゴ"
+                width={72}
+                height={108}
+                className="keio-pillar-logo keio-pillar-logo--tall"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <span className="keio-spiral-tag">
+                  PILLAR 02｜HATSUGA QUEST EDUCATION
+                </span>
+                <h2 className="keio-spiral-heading">科学探究・キャリア探究</h2>
+              </div>
+            </div>
             <p className="keio-spiral-desc">
               科学的探究 × キャリア探究で、答えのない問いに挑む主体性と非認知能力を養成。
             </p>
@@ -307,6 +343,18 @@ export function KeioLp() {
       </main>
 
       <footer className="keio-footer">
+        <div className="keio-footer-brand">
+          <img
+            src="/images/logos/keio-main-logo.webp"
+            alt="理系・文系総合進学塾 慶桜学院 ロゴ"
+            width={48}
+            height={48}
+            className="keio-footer-logo"
+            loading="lazy"
+            decoding="async"
+          />
+          <p className="keio-footer-name">理系・文系総合進学塾 慶桜学院</p>
+        </div>
         <p className="keio-footer-copy">
           © {new Date().getFullYear()} 慶桜学院（八街市エリア対応）
         </p>
