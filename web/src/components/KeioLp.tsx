@@ -93,6 +93,11 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
       </header>
 
       <main className="keio-lp-wrap">
+        {/* 視覚的目印（Differentiation Anchor）：ページ全体を縦貫する∞スパイラル軌道ライン */}
+        <div className="keio-spiral-rail" aria-hidden="true">
+          <span className="keio-spiral-rail-progress" />
+        </div>
+
         {/* ダイナミック Web3D ヒーローセクション */}
         <section className="keio-lp-hero" aria-live="polite">
           <Hero3DStage audience={audience} />
@@ -150,8 +155,12 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             <p className="keio-section-lead">{data.empathyLead}</p>
           </div>
           <div className="keio-empathy-grid">
-            {data.empathyItems.map((item) => (
-              <article key={item.tag} className="keio-empathy-card">
+            {data.empathyItems.map((item, idx) => (
+              <article
+                key={item.tag}
+                className="keio-empathy-card"
+                style={{ transitionDelay: `${idx * 100}ms` }}
+              >
                 <span className="keio-empathy-tag">{item.tag}</span>
                 <p className="keio-empathy-worry">{item.worry}</p>
                 <p className="keio-empathy-answer">{item.guideAnswer}</p>
@@ -183,7 +192,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             </p>
           </div>
           <div className="keio-spiral-connector" aria-hidden="true">
-            <span className="keio-spiral-infinity">∞</span>
+            <span className="keio-spiral-orbit">
+              <span className="keio-spiral-infinity">∞</span>
+            </span>
             <span className="keio-spiral-loop-label">八の字スパイラル</span>
           </div>
           <div className="keio-spiral-node keio-spiral-node--accent">
@@ -223,7 +234,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               <article
                 key={item.title}
                 className="keio-lp-card"
-                style={{ transitionDelay: `${idx * 70}ms` }}
+                style={{ transitionDelay: `${idx * 100}ms` }}
               >
                 <span className="keio-card-index" aria-hidden="true">
                   0{idx + 1}
@@ -254,7 +265,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               <article
                 key={course.gradeLabel}
                 className="keio-course-card"
-                style={{ transitionDelay: `${idx * 70}ms` }}
+                style={{ transitionDelay: `${idx * 100}ms` }}
               >
                 <div className="keio-course-top">
                   <span className="keio-course-grade">{course.gradeLabel}</span>
@@ -287,8 +298,12 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             <p className="keio-section-lead">{data.visionLead}</p>
           </div>
           <div className="keio-vision-grid">
-            {data.visionItems.map((item) => (
-              <article key={item.beforeText} className="keio-vision-card">
+            {data.visionItems.map((item, idx) => (
+              <article
+                key={item.beforeText}
+                className="keio-vision-card"
+                style={{ transitionDelay: `${idx * 100}ms` }}
+              >
                 <div className="keio-vision-before">
                   <span className="keio-vision-badge keio-vision-badge--before">
                     {item.beforeLabel}

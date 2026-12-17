@@ -1,16 +1,25 @@
 :root {
   --keio-bg: #f4f6fb;
   --keio-surface: #ffffff;
+  --keio-glass-bg: rgba(255, 255, 255, 0.8);
+  --keio-glass-border: rgba(255, 255, 255, 0.92);
   --keio-ink: #111c33;
   --keio-muted: #4b5a75;
   --keio-primary: #1e3a8a;
   --keio-primary-deep: #0b1633;
   --keio-accent: #f59e0b;
   --keio-accent-soft: #fef3c7;
+  --keio-sakura-glow: rgba(244, 114, 182, 0.11);
   --keio-border: #dce4f2;
-  --keio-radius: 18px;
-  --keio-shadow: 0 14px 36px rgba(15, 29, 64, 0.08);
-  --keio-shadow-hover: 0 22px 48px rgba(15, 29, 64, 0.14);
+  --keio-radius: 20px;
+  --keio-shadow: 0 20px 44px rgba(15, 29, 64, 0.06),
+    0 2px 8px rgba(15, 29, 64, 0.04);
+  --keio-shadow-hover: 0 26px 54px rgba(15, 29, 64, 0.11),
+    0 4px 12px rgba(15, 29, 64, 0.06);
+  --keio-font-display: var(--font-display-serif), "Hiragino Mincho ProN",
+    "Yu Mincho", Georgia, serif;
+  --keio-font-eyebrow: var(--font-eyebrow-sans), -apple-system,
+    BlinkMacSystemFont, sans-serif;
 }
 
 * {
@@ -24,17 +33,27 @@ html {
 body.keio-lp-body {
   margin: 0;
   padding: 0;
-  background: radial-gradient(
+  background-color: var(--keio-bg);
+  background-image: radial-gradient(
+      rgba(30, 58, 138, 0.055) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
       circle at 12% 0%,
-      rgba(59, 130, 246, 0.08),
+      rgba(59, 130, 246, 0.09),
       transparent 42%
     ),
     radial-gradient(
       circle at 88% 12%,
-      rgba(245, 158, 11, 0.08),
+      rgba(245, 158, 11, 0.09),
       transparent 38%
     ),
-    var(--keio-bg);
+    radial-gradient(
+      circle at 52% 38%,
+      var(--keio-sakura-glow),
+      transparent 46%
+    );
+  background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
   color: var(--keio-ink);
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
     "Yu Gothic", Meiryo, sans-serif;
@@ -147,8 +166,63 @@ body.keio-lp-body {
 
 /* メインコンテナ */
 .keio-lp-wrap {
+  position: relative;
   max-width: 1040px;
   margin: 0 auto;
+}
+
+/* 視覚的目印（Anchor）：大画面左端を縦貫する∞スパイラル軌道ライン */
+.keio-spiral-rail {
+  display: none;
+}
+
+@media (min-width: 1140px) {
+  .keio-spiral-rail {
+    display: block;
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: -26px;
+    width: 3px;
+    border-radius: 999px;
+    background: rgba(30, 58, 138, 0.12);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .keio-spiral-rail-progress {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(
+      180deg,
+      #1e3a8a 0%,
+      #3b82f6 42%,
+      #f472b6 72%,
+      #f59e0b 100%
+    );
+    transform-origin: top center;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .keio-spiral-rail-progress {
+        transform: scaleY(0.06);
+        animation: keio-rail-grow linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+}
+
+@keyframes keio-rail-grow {
+  from {
+    transform: scaleY(0.06);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 /* Web3D ヒーローセクション */
@@ -162,19 +236,40 @@ body.keio-lp-body {
     ),
     radial-gradient(
       circle at 86% 78%,
-      rgba(245, 158, 11, 0.2),
+      rgba(245, 158, 11, 0.22),
       transparent 42%
+    ),
+    radial-gradient(
+      circle at 18% 82%,
+      rgba(244, 114, 182, 0.14),
+      transparent 40%
     ),
     linear-gradient(135deg, #09132b 0%, #142657 52%, #1e3a8a 100%);
   color: #ffffff;
-  border-radius: 24px;
-  padding: clamp(36px, 5vw, 64px) clamp(24px, 4.5vw, 52px);
-  margin-bottom: 28px;
-  box-shadow: 0 24px 60px rgba(9, 19, 43, 0.22);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: clamp(38px, 5.2vw, 68px) clamp(24px, 4.5vw, 54px);
+  margin-bottom: 32px;
+  box-shadow: 0 28px 64px rgba(9, 19, 43, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
   /* スマホ表示での高さ不足対策: 最小高さを設定 */
-  min-height: calc(340px + 6vw);
+  min-height: calc(350px + 6vw);
   display: flex;
   align-items: center;
+}
+
+.keio-lp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .keio-hero-3d-layer {
@@ -230,11 +325,12 @@ body.keio-lp-body {
 
 .keio-lp-hero-title {
   margin: 0 0 18px;
-  font-size: clamp(24px, 3.6vw, 38px);
-  line-height: 1.32;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  text-shadow: 0 2px 18px rgba(9, 19, 43, 0.35);
+  font-family: var(--keio-font-display);
+  font-size: clamp(25px, 3.8vw, 40px);
+  line-height: 1.38;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 20px rgba(9, 19, 43, 0.38);
 }
 
 .keio-lp-hero-title:focus {
@@ -328,14 +424,17 @@ body.keio-lp-body {
 }
 
 .keio-empathy-card {
-  background: var(--keio-surface);
-  border: 1px solid var(--keio-border);
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 228, 242, 0.85);
   border-radius: var(--keio-radius);
-  padding: 20px;
-  box-shadow: var(--keio-shadow);
+  padding: 22px;
+  box-shadow: var(--keio-shadow), inset 0 1px 0 var(--keio-glass-border);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition: border-color 0.25s ease;
 }
 
 .keio-empathy-tag {
@@ -653,14 +752,17 @@ body.keio-lp-body {
 }
 
 .keio-vision-card {
-  background: var(--keio-surface);
-  border: 1px solid var(--keio-border);
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 228, 242, 0.85);
   border-radius: var(--keio-radius);
-  padding: 20px;
-  box-shadow: var(--keio-shadow);
+  padding: 22px;
+  box-shadow: var(--keio-shadow), inset 0 1px 0 var(--keio-glass-border);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition: border-color 0.25s ease;
 }
 
 .keio-vision-before,
@@ -728,13 +830,15 @@ body.keio-lp-body {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 18px;
-  background: var(--keio-surface);
-  border: 1px solid var(--keio-border);
-  border-radius: var(--keio-radius);
-  padding: 24px 28px;
-  margin-bottom: 36px;
-  box-shadow: var(--keio-shadow);
+  gap: 20px;
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(220, 228, 242, 0.9);
+  border-radius: 24px;
+  padding: 26px 28px;
+  margin-bottom: 40px;
+  box-shadow: var(--keio-shadow), inset 0 1px 0 var(--keio-glass-border);
 }
 
 .keio-spiral-node {
@@ -777,9 +881,10 @@ body.keio-lp-body {
 
 .keio-spiral-tag {
   display: inline-block;
+  font-family: var(--keio-font-eyebrow);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--keio-primary);
   margin-bottom: 4px;
 }
@@ -790,8 +895,10 @@ body.keio-lp-body {
 
 .keio-spiral-heading {
   margin: 0 0 6px;
-  font-size: 18px;
-  font-weight: 800;
+  font-family: var(--keio-font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--keio-ink);
 }
 
@@ -809,7 +916,25 @@ body.keio-lp-body {
   padding: 0 6px;
 }
 
+.keio-spiral-orbit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 58, 138, 0.08) 0%,
+    rgba(244, 114, 182, 0.1) 52%,
+    rgba(245, 158, 11, 0.12) 100%
+  );
+  border: 1px solid rgba(30, 58, 138, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
 .keio-spiral-infinity {
+  font-family: var(--keio-font-eyebrow);
   font-size: 36px;
   line-height: 1;
   font-weight: 800;
@@ -851,20 +976,23 @@ body.keio-lp-body {
 
 .keio-section-eyebrow {
   display: block;
+  font-family: var(--keio-font-eyebrow);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: #2563eb;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .keio-lp-section-title {
   margin: 0;
-  font-size: clamp(20px, 2.4vw, 24px);
-  font-weight: 800;
+  font-family: var(--keio-font-display);
+  font-size: clamp(21px, 2.6vw, 26px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--keio-ink);
   border-left: 4px solid var(--keio-primary);
-  padding-left: 12px;
+  padding-left: 14px;
 }
 
 .keio-section-lead {
@@ -884,18 +1012,17 @@ body.keio-lp-body {
 .keio-course-card {
   display: flex;
   flex-direction: column;
-  background: var(--keio-surface);
-  border: 1px solid var(--keio-border);
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 228, 242, 0.85);
   border-radius: var(--keio-radius);
-  padding: 22px 20px;
-  box-shadow: var(--keio-shadow);
-  transition: transform 0.25s ease, box-shadow 0.25s ease,
-    border-color 0.25s ease;
+  padding: 24px 22px;
+  box-shadow: var(--keio-shadow), inset 0 1px 0 var(--keio-glass-border);
+  transition: border-color 0.25s ease;
 }
 
 .keio-course-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--keio-shadow-hover);
   border-color: #bfd0ee;
 }
 
@@ -968,27 +1095,35 @@ body.keio-lp-body {
 }
 
 .keio-flow-card {
-  background: var(--keio-surface);
-  border: 1px solid var(--keio-border);
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 228, 242, 0.85);
   border-radius: var(--keio-radius);
-  padding: 20px 18px;
-  box-shadow: var(--keio-shadow);
+  padding: 22px 18px;
+  box-shadow: var(--keio-shadow), inset 0 1px 0 var(--keio-glass-border);
   display: flex;
   flex-direction: column;
 }
 
 .keio-flow-card--featured {
-  background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(240, 247, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
   border-color: #93c5fd;
-  box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+  box-shadow: 0 18px 40px rgba(30, 58, 138, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .keio-flow-step-badge {
   display: inline-block;
   align-self: flex-start;
+  font-family: var(--keio-font-eyebrow);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--keio-primary);
   background: #eff6ff;
   padding: 3px 10px;
@@ -1036,13 +1171,14 @@ body.keio-lp-body {
 .keio-lp-card {
   position: relative;
   overflow: hidden;
-  background: var(--keio-surface);
-  border: 1px solid var(--keio-border);
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 228, 242, 0.85);
   border-radius: var(--keio-radius);
-  padding: 24px 22px;
-  box-shadow: var(--keio-shadow);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s ease, border-color 0.28s ease;
+  padding: 26px 24px;
+  box-shadow: var(--keio-shadow), inset 0 1px 0 var(--keio-glass-border);
+  transition: border-color 0.25s ease;
 }
 
 .keio-lp-card::before {
@@ -1051,22 +1187,21 @@ body.keio-lp-body {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #1e3a8a, #3b82f6, #f59e0b);
-  opacity: 0.85;
+  height: 3px;
+  background: linear-gradient(90deg, #1e3a8a, #3b82f6, #f472b6, #f59e0b);
+  opacity: 0.88;
 }
 
 .keio-lp-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--keio-shadow-hover);
   border-color: #bfd0ee;
 }
 
 .keio-card-index {
   display: inline-block;
+  font-family: var(--keio-font-eyebrow);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: #2563eb;
   background: #eff6ff;
   padding: 3px 10px;
@@ -1100,17 +1235,18 @@ body.keio-lp-body {
 }
 
 .keio-lp-faq-item {
-  background: var(--keio-surface);
-  border: 1px solid var(--keio-border);
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 228, 242, 0.85);
   border-radius: var(--keio-radius);
   padding: 20px 24px;
-  box-shadow: var(--keio-shadow);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  box-shadow: var(--keio-shadow), inset 0 1px 0 var(--keio-glass-border);
+  transition: border-color 0.2s ease;
 }
 
 .keio-lp-faq-item:hover {
   border-color: #bfd0ee;
-  transform: translateX(3px);
 }
 
 .keio-lp-faq-q {
@@ -1128,11 +1264,18 @@ body.keio-lp-body {
 
 /* 下部 CTA バナー */
 .keio-bottom-cta {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f5ff 100%);
-  border: 1px solid var(--keio-border);
-  border-radius: 22px;
-  padding: 34px 28px;
-  box-shadow: var(--keio-shadow);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(240, 245, 255, 0.86) 68%,
+    rgba(255, 247, 251, 0.88) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(220, 228, 242, 0.9);
+  border-radius: 24px;
+  padding: 38px 28px;
+  box-shadow: var(--keio-shadow), inset 0 1px 0 var(--keio-glass-border);
   text-align: center;
 }
 
@@ -1143,17 +1286,20 @@ body.keio-lp-body {
 
 .keio-bottom-cta-eyebrow {
   margin: 0 0 8px;
+  font-family: var(--keio-font-eyebrow);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: #2563eb;
 }
 
 .keio-bottom-cta-title {
   margin: 0 0 22px;
-  font-size: clamp(18px, 2.4vw, 24px);
-  line-height: 1.45;
-  font-weight: 800;
+  font-family: var(--keio-font-display);
+  font-size: clamp(19px, 2.5vw, 25px);
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--keio-ink);
 }
 
@@ -1265,6 +1411,31 @@ body.keio-lp-body {
   }
 }
 
+/* 空間モーション（浮遊感・微細3Dチルト）は prefers-reduced-motion: no-preference のみオプトイン */
+@media (prefers-reduced-motion: no-preference) {
+  .keio-empathy-card,
+  .keio-lp-card,
+  .keio-course-card,
+  .keio-vision-card,
+  .keio-flow-card,
+  .keio-lp-faq-item {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease;
+  }
+
+  .keio-empathy-card:hover,
+  .keio-lp-card:hover,
+  .keio-course-card:hover,
+  .keio-vision-card:hover,
+  .keio-flow-card:hover {
+    transform: perspective(900px) translateY(-6px) rotateX(1.2deg);
+  }
+
+  .keio-lp-faq-item:hover {
+    transform: translateX(4px);
+  }
+}
+
 /* OS の「視差効果を減らす / 動きを減らす」設定への完全対応 */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1278,17 +1449,11 @@ body.keio-lp-body {
   }
 
   .keio-lp-btn,
-  .keio-lp-card,
-  .keio-course-card,
-  .keio-lp-faq-item,
   .keio-lp-tab {
-    transition: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  .keio-lp-btn:hover,
-  .keio-lp-card:hover,
-  .keio-course-card:hover,
-  .keio-lp-faq-item:hover {
+  .keio-lp-btn:hover {
     transform: none;
   }
 }
