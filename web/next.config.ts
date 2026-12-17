@@ -1,5 +1,20 @@
 import type { NextConfig } from "next";
 
+// 多層防御用 Content-Security-Policy（自ドメイン・YouTube埋め込み/サムネイル・Draco/WebGL のみ許可）
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com",
+  "font-src 'self' data:",
+  "connect-src 'self' data: blob:",
+  "frame-src 'self' https://www.youtube-nocookie.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join("; ");
+
 // 全ルート共通の HTTP セキュリティヘッダー
 const securityHeaders = [
   {
@@ -24,8 +39,7 @@ const securityHeaders = [
   },
   {
     key: "Content-Security-Policy",
-    value:
-      "frame-ancestors 'none'; frame-src 'self' https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; object-src 'none';",
+    value: contentSecurityPolicy,
   },
 ];
 

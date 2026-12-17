@@ -1,21 +1,20 @@
 :root {
-  --keio-bg: #f4f6fb;
+  --keio-bg: #f7f8fb;
   --keio-surface: #ffffff;
-  --keio-glass-bg: rgba(255, 255, 255, 0.8);
-  --keio-glass-border: rgba(255, 255, 255, 0.92);
+  --keio-glass-bg: #ffffff;
+  --keio-glass-border: rgba(255, 255, 255, 0.96);
   --keio-ink: #111c33;
   --keio-muted: #4b5a75;
-  --keio-primary: #1e3a8a;
+  --keio-primary: #16306e;
   --keio-primary-deep: #0b1633;
-  --keio-accent: #f59e0b;
+  --keio-accent: #b45309;
   --keio-accent-soft: #fef3c7;
-  --keio-sakura-glow: rgba(244, 114, 182, 0.11);
-  --keio-border: #dce4f2;
-  --keio-radius: 20px;
-  --keio-shadow: 0 20px 44px rgba(15, 29, 64, 0.06),
-    0 2px 8px rgba(15, 29, 64, 0.04);
-  --keio-shadow-hover: 0 26px 54px rgba(15, 29, 64, 0.11),
-    0 4px 12px rgba(15, 29, 64, 0.06);
+  --keio-border: #dde4f0;
+  --keio-radius: 16px;
+  --keio-shadow: 0 4px 16px rgba(15, 29, 64, 0.045),
+    0 1px 2px rgba(15, 29, 64, 0.04);
+  --keio-shadow-hover: 0 10px 24px rgba(15, 29, 64, 0.075),
+    0 2px 6px rgba(15, 29, 64, 0.04);
   --keio-font-display: var(--font-display-serif), "Hiragino Mincho ProN",
     "Yu Mincho", Georgia, serif;
   --keio-font-eyebrow: var(--font-eyebrow-sans), -apple-system,
@@ -34,30 +33,10 @@ body.keio-lp-body {
   margin: 0;
   padding: 0;
   background-color: var(--keio-bg);
-  background-image: radial-gradient(
-      rgba(30, 58, 138, 0.055) 1px,
-      transparent 1px
-    ),
-    radial-gradient(
-      circle at 12% 0%,
-      rgba(59, 130, 246, 0.09),
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 88% 12%,
-      rgba(245, 158, 11, 0.09),
-      transparent 38%
-    ),
-    radial-gradient(
-      circle at 52% 38%,
-      var(--keio-sakura-glow),
-      transparent 46%
-    );
-  background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
   color: var(--keio-ink);
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
     "Yu Gothic", Meiryo, sans-serif;
-  line-height: 1.75;
+  line-height: 1.78;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -197,10 +176,9 @@ body.keio-lp-body {
     border-radius: 999px;
     background: linear-gradient(
       180deg,
-      #1e3a8a 0%,
-      #3b82f6 42%,
-      #f472b6 72%,
-      #f59e0b 100%
+      #16306e 0%,
+      #2c5282 55%,
+      #b45309 100%
     );
     transform-origin: top center;
   }
@@ -225,35 +203,25 @@ body.keio-lp-body {
   }
 }
 
-/* Web3D ヒーローセクション */
+/* Web3D ヒーローセクション（CLS=0 固定高さ＆落ち着いた慶桜ネイビー基調） */
 .keio-lp-hero {
   position: relative;
   overflow: hidden;
+  contain: layout paint;
   background: radial-gradient(
-      circle at 78% 35%,
-      rgba(56, 189, 248, 0.24),
-      transparent 48%
+      circle at 82% 45%,
+      rgba(217, 178, 111, 0.14),
+      transparent 46%
     ),
-    radial-gradient(
-      circle at 86% 78%,
-      rgba(245, 158, 11, 0.22),
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 18% 82%,
-      rgba(244, 114, 182, 0.14),
-      transparent 40%
-    ),
-    linear-gradient(135deg, #09132b 0%, #142657 52%, #1e3a8a 100%);
+    linear-gradient(135deg, #0b1633 0%, #132552 58%, #1a336e 100%);
   color: #ffffff;
-  border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: clamp(38px, 5.2vw, 68px) clamp(24px, 4.5vw, 54px);
-  margin-bottom: 32px;
-  box-shadow: 0 28px 64px rgba(9, 19, 43, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  /* スマホ表示での高さ不足対策: 最小高さを設定 */
-  min-height: calc(350px + 6vw);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: clamp(40px, 5.2vw, 68px) clamp(24px, 4.5vw, 56px);
+  margin-bottom: 28px;
+  box-shadow: 0 18px 40px rgba(9, 19, 43, 0.18);
+  /* 3D ロード前後のレイアウトシフト（CLS）を完全に防ぐ固定最小高さ */
+  min-height: clamp(380px, 44vw, 470px);
   display: flex;
   align-items: center;
 }
@@ -263,12 +231,13 @@ body.keio-lp-body {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.14) 1px,
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.04) 1px,
     transparent 1px
   );
-  background-size: 24px 24px;
-  opacity: 0.35;
+  background-size: 64px 64px;
+  opacity: 0.45;
   pointer-events: none;
 }
 
@@ -1977,13 +1946,13 @@ body.keio-lp-body {
   transform: translateY(0);
 }
 
-/* セクション共通 */
+/* セクション共通（ホワイトスペースの構造化） */
 .keio-lp-section {
-  margin-bottom: 42px;
+  margin-bottom: clamp(48px, 6vw, 68px);
 }
 
 .keio-section-head {
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .keio-section-eyebrow {
@@ -2566,35 +2535,50 @@ body.keio-lp-body {
   }
 }
 
-/* 空間モーション（浮遊感・微細3Dチルト）は prefers-reduced-motion: no-preference のみオプトイン */
+/* 抑制されたホバー演出（editorial-art-director 原則：3Dチルトや過剰な浮遊を排し、静かな罫線と微細移動のみ） */
 @media (prefers-reduced-motion: no-preference) {
   .keio-empathy-card,
   .keio-lp-card,
   .keio-course-card,
   .keio-vision-card,
   .keio-flow-card,
+  .keio-format-card,
+  .keio-support-card,
   .keio-lp-faq-item {
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.25s ease;
+    transition: transform 0.22s ease, border-color 0.22s ease,
+      box-shadow 0.22s ease;
   }
 
   .keio-empathy-card:hover,
   .keio-lp-card:hover,
   .keio-course-card:hover,
   .keio-vision-card:hover,
-  .keio-flow-card:hover {
-    transform: perspective(900px) translateY(-6px) rotateX(1.2deg);
+  .keio-flow-card:hover,
+  .keio-format-card:hover,
+  .keio-support-card:hover {
+    transform: translateY(-2px);
+    border-color: #b7c8e6;
+    box-shadow: var(--keio-shadow-hover);
   }
 
   .keio-lp-faq-item:hover {
-    transform: translateX(4px);
+    border-color: #b7c8e6;
   }
 }
 
-/* OS の「視差効果を減らす / 動きを減らす」設定への完全対応 */
+/* OS の「視差効果を減らす / 動きを減らす」設定への完全対応（3Dキャンバスを抑制し静止フォールバックを優先） */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .keio-hero-3d-layer canvas {
+    display: none !important;
+  }
+
+  .keio-3d-fallback-svg {
+    display: block;
+    opacity: 0.45;
   }
 
   .keio-reveal {
