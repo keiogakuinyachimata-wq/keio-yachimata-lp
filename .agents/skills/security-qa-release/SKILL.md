@@ -29,7 +29,13 @@ description: >-
   - `web/next.config.ts` のセキュリティヘッダ（`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Content-Security-Policy`, `poweredByHeader: false`）が維持・強化されていること
   - Web3D の Draco デコーダやアセットが不審な外部 CDN から読み込まれていないこと
 
-## 3. パフォーマンス・品質・フォールバックチェック
+## 3. 画像・3D 素材の権利・誤認防止チェック
+- [ ] 新規追加した画像・3D 素材がすべて `02_design_research/asset_registry.md` に登録されていること
+- [ ] 外部サイトからの無断ダウンロード・スクレイピング素材が一切含まれていないこと
+- [ ] 著作権・商標権・肖像権・パブリシティ権の侵害や作風模倣、実在人物/教室/合格実績との誤認表現がないこと
+- [ ] 必要に応じて「※画像はイメージです」等の注記と適切な `alt` テキストが設定されていること
+
+## 4. パフォーマンス・品質・フォールバックチェック
 - [ ] `npm --prefix /Users/k.o/慶桜学院HP作成/web run build` が警告・型エラーなく成功すること
 - [ ] PC（1280px+）およびモバイル（375px）でレイアウト崩れ・文字切れ・横スクロールがないこと
 - [ ] `prefers-reduced-motion: reduce` および WebGL 非対応環境でフォールバック表示が正常に機能すること

@@ -29,6 +29,18 @@ const securityHeaders = [
   },
 ];
 
+// 3D モデル・Draco デコーダ向けの直リンク防止＆キャッシュ最適化ヘッダー
+const static3dHeaders = [
+  {
+    key: "Cross-Origin-Resource-Policy",
+    value: "same-origin",
+  },
+  {
+    key: "Cache-Control",
+    value: "public, max-age=31536000, immutable",
+  },
+];
+
 const nextConfig: NextConfig = {
   // Firebase App Hosting 向けの基本設定
   reactStrictMode: true,
@@ -39,6 +51,30 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/models/:path*.glb",
+        headers: [
+          ...static3dHeaders,
+          {
+            key: "Content-Type",
+            value: "model/gltf-binary",
+          },
+        ],
+      },
+      {
+        source: "/draco/:path*.wasm",
+        headers: [
+          ...static3dHeaders,
+          {
+            key: "Content-Type",
+            value: "application/wasm",
+          },
+        ],
+      },
+      {
+        source: "/draco/:path*.js",
+        headers: static3dHeaders,
       },
     ];
   },

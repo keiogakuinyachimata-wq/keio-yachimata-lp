@@ -21,7 +21,7 @@ export interface HeroSceneConfig {
 }
 
 export const HERO_SCENE_CONFIG: HeroSceneConfig = {
-  heroModelUrl: null,
+  heroModelUrl: "/models/keio-hero.glb",
   fallbackImageUrl: null,
   dracoDecoderPath: "/draco/",
   modelScale: 1.0,
