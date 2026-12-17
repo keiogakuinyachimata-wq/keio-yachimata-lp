@@ -11,6 +11,21 @@ export interface FaqItem {
   a: string;
 }
 
+export interface CourseItem {
+  gradeLabel: string;
+  title: string;
+  focusTag: string;
+  summary: string;
+  points: string[];
+}
+
+export interface FlowStepItem {
+  stepNumber: string;
+  title: string;
+  description: string;
+  highlight?: string;
+}
+
 export interface AudienceContent {
   badge: string;
   heroTitle: string;
@@ -19,6 +34,12 @@ export interface AudienceContent {
   ctaSecondary: string;
   featuresHeading: string;
   features: FeatureItem[];
+  coursesHeading: string;
+  coursesLead: string;
+  courses: CourseItem[];
+  flowHeading: string;
+  flowLead: string;
+  flowSteps: FlowStepItem[];
   faqHeading: string;
   faqs: FaqItem[];
 }
@@ -49,6 +70,74 @@ export const LP_DATA: Record<AudienceKey, AudienceContent> = {
         title: "③ 基礎と探究を行き来する「八の字スパイラル」",
         p1: "知識を学ぶだけで終わらせず、問いを立てて調べ、また基礎に戻って確かめる――その行き来を繰り返すことで、普段のテストにも、総合型・学校推薦型選抜にもつながる本当の力が育ちます。",
         p2: "部活や学校生活、自分の興味とつながりながら、「わかる」と「おもしろい」を少しずつ広げていけます。",
+      },
+    ],
+    coursesHeading: "生徒向け｜対象学年ごとの学び方",
+    coursesLead:
+      "小学生・中学生・高校生それぞれの段階に合わせて、「系統学習」と「探究学習」のバランスを自分のペースで組み立てます。",
+    courses: [
+      {
+        gradeLabel: "小学生",
+        title: "学びの土台と「なんでだろう？」を育てる",
+        focusTag: "基礎習慣 × 興味の芽",
+        summary:
+          "算数・国語などの基礎を楽しく確実に固めながら、身近な疑問を調べてまとめる探究の入口を体験します。",
+        points: [
+          "自分のペースでわかる・できる体験を積み上げる",
+          "好きなことや身近なテーマから問いを立てる力を育む",
+        ],
+      },
+      {
+        gradeLabel: "中学生",
+        title: "定期テスト・高校受験と探究を両立する",
+        focusTag: "テスト対策 × 進路発見",
+        summary:
+          "科学的学習法でつまずきを整理して得点力を高めつつ、高校比較や社会課題の探究を通して納得のいく進路を描きます。",
+        points: [
+          "部活と両立しながら効率よく基礎学力を定着",
+          "高校の特色や将来の興味を比較して進路の軸を作る",
+        ],
+      },
+      {
+        gradeLabel: "高校生",
+        title: "一般選抜と総合型・学校推薦型選抜の双方へ",
+        focusTag: "受験学力 × キャリア探究",
+        summary:
+          "大学受験に必要な高度な系統学習に加え、科学的探究・キャリア探究で志望理由や研究テーマを深く磨き上げます。",
+        points: [
+          "大学・学部の比較分析と自己理解で納得の進路選択",
+          "総合型選抜・公募制学校型推薦で問われる思考力・表現力を養成",
+        ],
+      },
+    ],
+    flowHeading: "体験・入塾までの流れ（専用アカウントで個別サポート）",
+    flowLead:
+      "いきなり入塾を決める必要はありません。体験生用アカウントを通じて、疑問や不安を個別に相談しながら安心してスタートできます。",
+    flowSteps: [
+      {
+        stepNumber: "STEP 01",
+        title: "体験・相談のエントリー",
+        description:
+          "まずはお気軽に体験・学習相談をご希望ください。今の学年や気になっていることだけで大丈夫です。",
+      },
+      {
+        stepNumber: "STEP 02",
+        title: "体験生用アカウントの発行",
+        description:
+          "慶桜学院の専用システムに、あなた専用の「体験生アカウント」をご用意します。",
+        highlight: "専用システム上で個別に質問・相談・面談日程の調整が可能",
+      },
+      {
+        stepNumber: "STEP 03",
+        title: "個別面談・体験学習",
+        description:
+          "専用アカウントでのやり取りをもとに、現在のつまずきや興味に合わせて個別面談・体験学習を実施します。",
+      },
+      {
+        stepNumber: "STEP 04",
+        title: "学習プランのご提案・スタート",
+        description:
+          "納得できたタイミングで、あなたに合った「系統学習 × 探究学習」の進め方を一緒に決めてスタートします。",
       },
     ],
     faqHeading: "生徒向け｜よくある質問",
@@ -91,6 +180,74 @@ export const LP_DATA: Record<AudienceKey, AudienceContent> = {
         title: "③ 「八の字スパイラル」で両立する、これからの入試と一生役立つ力",
         p1: "「系統学習」と「探究学習」を切り離さず、八の字スパイラルとして循環させることで、知識の定着と探究・表現・判断力を連動させます。",
         p2: "従来の学力試験と、これからの総合型選抜・公募制学校型推薦の双方に対応できる力を育て、お子さまが社会で自信を持って活躍し、自分自身の幸せと社会貢献へつなげることを目指します。",
+      },
+    ],
+    coursesHeading: "保護者向け｜対象学年別カリキュラム方針",
+    coursesLead:
+      "小学生から高校生まで一貫した「八の字スパイラル学習カリキュラム」で、各学年で求められる基礎学力と将来の主体性を着実に育てます。",
+    courses: [
+      {
+        gradeLabel: "小学生コース",
+        title: "学習習慣の定着と知的好奇心の育成",
+        focusTag: "基礎定着 × 科学的探究の土台",
+        summary:
+          "「勉強しなさい」と言わなくても机に向かえる学び方を身につけながら、自ら考え調べる楽しさを育てます。",
+        points: [
+          "科学的学習法に基づく無理のない基礎学力・学習習慣づくり",
+          "興味関心の芽を伸ばし、中学以降の学びへスムーズに接続",
+        ],
+      },
+      {
+        gradeLabel: "中学生コース",
+        title: "定期テスト・高校入試対策と主体性の両立",
+        focusTag: "認知能力 × 進路・キャリア探究",
+        summary:
+          "問題解決型学習指導でテスト・高校受験の学力基盤を固めつつ、高校比較や自己理解を通じて納得のいく進路選択を支援します。",
+        points: [
+          "つまずき原因を特定し、効率的・計画的に基礎学力を養成",
+          "高校選びから将来を見据えた主体的な進路設計へ伴走",
+        ],
+      },
+      {
+        gradeLabel: "高校生コース",
+        title: "従来型入試と総合型・推薦型選抜への両面対応",
+        focusTag: "大学受験 × 探究・表現・判断力",
+        summary:
+          "変化する大学入試に対応し、確かな学力試験対策と、総合型選抜・公募制学校型推薦で評価される探究力・自己理解を連動させます。",
+        points: [
+          "一般選抜にも耐えうる系統的な認知能力の徹底養成",
+          "大学・学部比較や社会課題の探究を通じた一生役立つ力の育成",
+        ],
+      },
+    ],
+    flowHeading: "体験・ご入塾までの流れ（体験生用アカウントによる個別対応）",
+    flowLead:
+      "ご家庭ごとの状況やご質問に丁寧にお応えするため、慶桜学院の専用システム上に体験生用アカウントをご用意し、個別に面談・ご案内を行います。",
+    flowSteps: [
+      {
+        stepNumber: "STEP 01",
+        title: "学習相談・体験のお申し込み",
+        description:
+          "まずは学習相談・体験をご希望の旨をお知らせください。進路が未定の段階でもご相談いただけます。",
+      },
+      {
+        stepNumber: "STEP 02",
+        title: "体験生用アカウントのご案内",
+        description:
+          "慶桜学院の専用システムにて、ご家庭ごとの「体験生用アカウント」を発行いたします。",
+        highlight: "専用アカウント上で、個別の質問・事前相談・面談日程調整に対応",
+      },
+      {
+        stepNumber: "STEP 03",
+        title: "個別面談・体験指導",
+        description:
+          "お子さまの学習状況や八街市周辺からの通塾ペースを踏まえ、個別に面談および体験指導を行います。",
+      },
+      {
+        stepNumber: "STEP 04",
+        title: "オーダーメイド学習計画・ご入塾",
+        description:
+          "指導方針や通塾スタイルにご納得いただいたうえで、お子さまに最適な学習計画をご提案し、ご入塾となります。",
       },
     ],
     faqHeading: "保護者向け｜よくある質問",

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { LP_DATA, type AudienceKey } from "@/data/lpData";
+import { SITE_LINKS, resolveSafeHref } from "@/config/siteLinks";
 import { Hero3DStage } from "@/components/web3d/Hero3DStage";
 import { RevealSection } from "@/components/RevealSection";
 
@@ -9,6 +10,14 @@ export function KeioLp() {
   const [audience, setAudience] = useState<AudienceKey>("student");
   const titleRef = useRef<HTMLHeadingElement>(null);
   const data = LP_DATA[audience];
+  const primaryCtaLink = resolveSafeHref(
+    SITE_LINKS.trialAccountApplyUrl,
+    "#keio-flow"
+  );
+  const loginLink = resolveSafeHref(
+    SITE_LINKS.trialAccountLoginUrl,
+    "#keio-flow"
+  );
 
   const handleSelectAudience = (nextAudience: AudienceKey) => {
     setAudience(nextAudience);
@@ -93,16 +102,20 @@ export function KeioLp() {
               <a
                 id="lp-cta-primary"
                 className="keio-lp-btn keio-lp-btn--primary"
-                href="#keio-faq"
-                data-section="faq"
+                href={primaryCtaLink.href}
+                target={primaryCtaLink.isExternal ? "_blank" : undefined}
+                rel={
+                  primaryCtaLink.isExternal ? "noopener noreferrer" : undefined
+                }
+                data-section="flow"
               >
                 {data.ctaPrimary}
               </a>
               <a
                 id="lp-cta-secondary"
                 className="keio-lp-btn keio-lp-btn--secondary"
-                href="#keio-features"
-                data-section="features"
+                href="#keio-courses"
+                data-section="courses"
               >
                 {data.ctaSecondary}
               </a>
@@ -158,6 +171,84 @@ export function KeioLp() {
           </div>
         </RevealSection>
 
+        {/* 対象学年・コース案内 */}
+        <RevealSection
+          id="keio-courses"
+          className="keio-lp-section"
+          delayMs={40}
+        >
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">COURSES & GRADES</span>
+            <h2 id="lp-courses-heading" className="keio-lp-section-title">
+              {data.coursesHeading}
+            </h2>
+            <p className="keio-section-lead">{data.coursesLead}</p>
+          </div>
+          <div className="keio-course-grid">
+            {data.courses.map((course, idx) => (
+              <article
+                key={course.gradeLabel}
+                className="keio-course-card"
+                style={{ transitionDelay: `${idx * 70}ms` }}
+              >
+                <div className="keio-course-top">
+                  <span className="keio-course-grade">{course.gradeLabel}</span>
+                  <span className="keio-course-tag">{course.focusTag}</span>
+                </div>
+                <h3 className="keio-course-title">{course.title}</h3>
+                <p className="keio-course-summary">{course.summary}</p>
+                <ul className="keio-course-points">
+                  {course.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </RevealSection>
+
+        {/* 体験・入塾までの流れ（体験生用アカウント連携） */}
+        <RevealSection id="keio-flow" className="keio-lp-section" delayMs={50}>
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">
+              TRIAL & ONBOARDING FLOW
+            </span>
+            <h2 id="lp-flow-heading" className="keio-lp-section-title">
+              {data.flowHeading}
+            </h2>
+            <p className="keio-section-lead">{data.flowLead}</p>
+          </div>
+          <ol className="keio-flow-grid">
+            {data.flowSteps.map((step) => (
+              <li
+                key={step.stepNumber}
+                className={`keio-flow-card ${
+                  step.highlight ? "keio-flow-card--featured" : ""
+                }`}
+              >
+                <span className="keio-flow-step-badge">{step.stepNumber}</span>
+                <h3 className="keio-flow-title">{step.title}</h3>
+                <p className="keio-flow-desc">{step.description}</p>
+                {step.highlight && (
+                  <p className="keio-flow-highlight">{step.highlight}</p>
+                )}
+              </li>
+            ))}
+          </ol>
+          {loginLink.isExternal && (
+            <div className="keio-flow-account-note">
+              <a
+                className="keio-lp-btn keio-lp-btn--ghost-dark"
+                href={loginLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                すでに体験生アカウントをお持ちの方（ログイン）
+              </a>
+            </div>
+          )}
+        </RevealSection>
+
         {/* よくある質問 */}
         <RevealSection id="keio-faq" className="keio-lp-section" delayMs={60}>
           <div className="keio-section-head">
@@ -188,8 +279,12 @@ export function KeioLp() {
             <div className="keio-lp-cta-group keio-bottom-cta-actions">
               <a
                 className="keio-lp-btn keio-lp-btn--primary"
-                href="#keio-faq"
-                data-section="faq"
+                href={primaryCtaLink.href}
+                target={primaryCtaLink.isExternal ? "_blank" : undefined}
+                rel={
+                  primaryCtaLink.isExternal ? "noopener noreferrer" : undefined
+                }
+                data-section="flow"
               >
                 {data.ctaPrimary}
               </a>
