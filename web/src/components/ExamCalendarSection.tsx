@@ -492,6 +492,16 @@ export function ExamCalendarSection() {
           ))}
         </div>
       )}
+
+      {/* 行動心理ブリッジ：テスト確認直後の穏やかな対策相談導線 */}
+      <div className="keio-cal-cta-bridge">
+        <p className="keio-cal-cta-text">
+          次のテストに向けた学習計画や苦手単元のご相談も、体験生用アカウント（無料体験・個別相談）から気軽にスタートできます。
+        </p>
+        <a href="#keio-flow" className="keio-cal-cta-link">
+          体験・相談の流れを見る →
+        </a>
+      </div>
     </RevealSection>
   );
 }

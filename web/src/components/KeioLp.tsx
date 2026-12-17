@@ -145,6 +145,25 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </section>
 
+        {/* ページ内クイックナビゲーション（モバイル44pxタップ最適化・JSゼロ） */}
+        <nav className="keio-quick-nav" aria-label="ページ内ショートカット">
+          <a href="#keio-spiral" className="keio-quick-nav-link">
+            八の字カリキュラム
+          </a>
+          <a href="#keio-notices" className="keio-quick-nav-link">
+            お知らせ
+          </a>
+          <a href="#keio-exam-calendar" className="keio-quick-nav-link">
+            テスト・模試日程
+          </a>
+          <a
+            href="#keio-flow"
+            className="keio-quick-nav-link keio-quick-nav-link--accent"
+          >
+            体験・相談の流れ
+          </a>
+        </nav>
+
         {/* ② 共感と壁（ストーリーブランディング：主役の不安を受け止める） */}
         <RevealSection
           id="keio-empathy"
@@ -172,7 +191,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
         </RevealSection>
 
         {/* 八の字スパイラル学習カリキュラム 視覚ガイド（∞多重リング＋公式ロゴ円形メダリオン） */}
-        <RevealSection className="keio-spiral-banner">
+        <RevealSection id="keio-spiral" className="keio-spiral-banner">
           <div className="keio-spiral-visual">
             {/* デスクトップ用：左右の円を滑らかに結ぶ3重「∞（八の字）」軌道SVG */}
             <svg
