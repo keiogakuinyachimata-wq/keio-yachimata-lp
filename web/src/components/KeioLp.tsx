@@ -260,7 +260,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               />
             </svg>
 
-            {/* 左円メダリオン（中心 250/960 = 26.04%, 50%）：PILLAR 01 系統学習コース */}
+            {/* 左円メダリオン（中心 250/960 = 26.04%, 50%）：系統学習コース */}
             <div className="keio-spiral-medallion keio-spiral-medallion--blue">
               <img
                 src="/images/logos/keio-systematic-logo.webp"
@@ -271,7 +271,6 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 loading="lazy"
                 decoding="async"
               />
-              <span className="keio-spiral-tag">PILLAR 01</span>
               <h2 className="keio-spiral-heading">系統学習コース</h2>
             </div>
 
@@ -283,7 +282,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               </span>
             </div>
 
-            {/* 右円メダリオン（中心 710/960 = 73.96%, 50%）：PILLAR 02 科学探究・キャリア探究 */}
+            {/* 右円メダリオン（中心 710/960 = 73.96%, 50%）：科学探究・キャリア探究 */}
             <div className="keio-spiral-medallion keio-spiral-medallion--gold">
               <img
                 src="/images/logos/keio-inquiry-logo.webp"
@@ -295,7 +294,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 decoding="async"
               />
               <span className="keio-spiral-tag">
-                PILLAR 02 | HATSUGA QUEST EDUCATION
+                HATSUGA QUEST EDUCATION
               </span>
               <h2 className="keio-spiral-heading">科学探究・キャリア探究</h2>
             </div>
@@ -304,13 +303,13 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           {/* 下段：2カラム説明カード */}
           <div className="keio-spiral-desc-grid">
             <div className="keio-spiral-desc-card keio-spiral-desc-card--blue">
-              <span className="keio-spiral-desc-label">PILLAR 01</span>
+              <span className="keio-spiral-desc-label">系統学習コース</span>
               <p className="keio-spiral-desc">
                 科学的学習法 × 問題解決型指導で、揺るがない基礎学力と認知能力を養成。
               </p>
             </div>
             <div className="keio-spiral-desc-card keio-spiral-desc-card--gold">
-              <span className="keio-spiral-desc-label">PILLAR 02</span>
+              <span className="keio-spiral-desc-label">科学探究・キャリア探究</span>
               <p className="keio-spiral-desc">
                 科学的探究 × キャリア探究で、答えのない問いに挑む主体性と非認知能力を養成。
               </p>
