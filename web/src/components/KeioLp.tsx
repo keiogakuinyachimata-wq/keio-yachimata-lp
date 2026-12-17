@@ -9,6 +9,7 @@ import { YouTubeIntroSection } from "@/components/YouTubeIntroSection";
 import { NoticesBulletinSection } from "@/components/NoticesBulletinSection";
 import { ExamCalendarSection } from "@/components/ExamCalendarSection";
 import SchoolStrengthsSection from "@/components/SchoolStrengthsSection";
+import TuitionSection from "@/components/TuitionSection";
 import AccessContactSection from "@/components/AccessContactSection";
 import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 
@@ -159,6 +160,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </a>
           <a href="#keio-formats" className="keio-quick-nav-link">
             指導形態・サポート
+          </a>
+          <a href="#keio-tuition" className="keio-quick-nav-link">
+            授業料一覧
           </a>
           <a href="#keio-voices" className="keio-quick-nav-link">
             合格体験談
@@ -394,6 +398,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
 
         {/* 信頼の学習塾認証AAA・3つの指導形態・特別講座・志望校ターゲット・5大サポート・合格体験談 */}
         <SchoolStrengthsSection />
+
+        {/* 授業料一覧・スカラシップ制度・HP限定3大特典 */}
+        <TuitionSection />
 
         {/* 慶桜学院からのお知らせ掲示板（模試・季節講習・英検/数検・キャリアセミナー等） */}
         <NoticesBulletinSection />
