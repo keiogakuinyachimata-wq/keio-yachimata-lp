@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { AudienceKey } from "@/data/lpData";
+import { HERO_SCENE_CONFIG } from "@/config/sceneConfig";
+import { SafeGlbScene } from "./GlbModelLoader";
 
 interface SpiralSceneProps {
   audience: AudienceKey;
@@ -249,11 +251,26 @@ export default function Spiral3DCanvas({
         );
       }}
     >
-      <FigureEightSpiral
-        audience={audience}
-        scrollProgress={scrollProgress}
-        pointerRef={pointerRef}
-      />
+      {HERO_SCENE_CONFIG.heroModelUrl ? (
+        <SafeGlbScene
+          url={HERO_SCENE_CONFIG.heroModelUrl}
+          scrollProgress={scrollProgress}
+          pointerRef={pointerRef}
+          fallback={
+            <FigureEightSpiral
+              audience={audience}
+              scrollProgress={scrollProgress}
+              pointerRef={pointerRef}
+            />
+          }
+        />
+      ) : (
+        <FigureEightSpiral
+          audience={audience}
+          scrollProgress={scrollProgress}
+          pointerRef={pointerRef}
+        />
+      )}
     </Canvas>
   );
 }

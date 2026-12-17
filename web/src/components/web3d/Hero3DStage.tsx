@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import type { AudienceKey } from "@/data/lpData";
+import { HERO_SCENE_CONFIG } from "@/config/sceneConfig";
 import { useWeb3DCapability } from "./useWeb3DCapability";
 
 // SSR を回避し、ファーストビューのテキスト描画（LCP）を優先しつつ 3D を遅延読込
@@ -99,6 +100,15 @@ export function Hero3DStage({ audience }: Hero3DStageProps) {
           scrollProgress={scrollProgress}
           paused={!inView}
           onContextLost={() => setContextLost(true)}
+        />
+      ) : HERO_SCENE_CONFIG.fallbackImageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={HERO_SCENE_CONFIG.fallbackImageUrl}
+          alt=""
+          className="keio-3d-fallback-svg"
+          loading="eager"
+          decoding="async"
         />
       ) : (
         <SpiralFallbackVisual />
