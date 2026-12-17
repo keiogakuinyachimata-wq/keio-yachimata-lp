@@ -17,3 +17,14 @@ firebase-debug.*.log
 *serviceAccount*.json
 *firebase-adminsdk*.json
 credentials*.json
+
+# 3D・デザイン制作元データ（重い元ファイルは Git・Web 配信から除外）
+assets_raw/
+*.blend
+*.blend1
+*.blend2
+*.psd
+*.ai
+*.fbx
+*.obj
+*.mtl

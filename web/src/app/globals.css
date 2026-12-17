@@ -1,31 +1,59 @@
 :root {
-  --keio-bg: #f8f9fb;
+  --keio-bg: #f4f6fb;
   --keio-surface: #ffffff;
-  --keio-ink: #172033;
-  --keio-muted: #52607a;
+  --keio-ink: #111c33;
+  --keio-muted: #4b5a75;
   --keio-primary: #1e3a8a;
-  --keio-border: #dbe2ee;
-  --keio-radius: 14px;
-  --keio-shadow: 0 10px 28px rgba(23, 32, 51, 0.06);
+  --keio-primary-deep: #0b1633;
+  --keio-accent: #f59e0b;
+  --keio-accent-soft: #fef3c7;
+  --keio-border: #dce4f2;
+  --keio-radius: 18px;
+  --keio-shadow: 0 14px 36px rgba(15, 29, 64, 0.08);
+  --keio-shadow-hover: 0 22px 48px rgba(15, 29, 64, 0.14);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body.keio-lp-body {
   margin: 0;
-  padding: 24px 16px 48px;
-  background: var(--keio-bg);
+  padding: 0;
+  background: radial-gradient(
+      circle at 12% 0%,
+      rgba(59, 130, 246, 0.08),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 12%,
+      rgba(245, 158, 11, 0.08),
+      transparent 38%
+    ),
+    var(--keio-bg);
   color: var(--keio-ink);
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
     "Yu Gothic", Meiryo, sans-serif;
   line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
 }
 
-.keio-lp-wrap {
-  max-width: 960px;
-  margin: 0 auto;
+.keio-page-shell {
+  min-height: 100vh;
+  padding: 16px 16px 56px;
+}
+
+/* スティッキーヘッダー */
+.keio-header {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  max-width: 1040px;
+  margin: 0 auto 20px;
 }
 
 .keio-lp-audience-bar {
@@ -34,76 +62,168 @@ body.keio-lp-body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: var(--keio-surface);
-  border: 1px solid var(--keio-border);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(220, 228, 242, 0.9);
   border-radius: 999px;
-  padding: 8px 12px;
-  margin-bottom: 24px;
-  box-shadow: var(--keio-shadow);
+  padding: 8px 14px;
+  box-shadow: 0 10px 30px rgba(15, 29, 64, 0.08);
+}
+
+.keio-brand-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 6px;
+}
+
+.keio-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fef3c7;
+  font-size: 16px;
+  font-weight: 800;
 }
 
 .keio-lp-audience-label {
   font-size: 13px;
   font-weight: 700;
-  color: var(--keio-muted);
-  padding-left: 10px;
+  color: var(--keio-ink);
 }
 
 .keio-lp-tabs {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  background: #edf2fa;
+  padding: 4px;
+  border-radius: 999px;
 }
 
 .keio-lp-tab {
   border: none;
   border-radius: 999px;
-  padding: 10px 20px;
-  font-size: 14px;
+  padding: 8px 18px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   background: transparent;
   color: var(--keio-muted);
-  transition: all 0.2s ease;
+  transition: background-color 0.22s ease, color 0.22s ease,
+    transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+.keio-lp-tab:hover {
+  color: var(--keio-ink);
 }
 
 .keio-lp-tab[aria-selected="true"] {
   background: var(--keio-primary);
   color: #ffffff;
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.28);
 }
 
 .keio-lp-tab:focus-visible,
 .keio-lp-btn:focus-visible {
-  outline: 3px solid #f59e0b;
+  outline: 3px solid var(--keio-accent);
   outline-offset: 2px;
 }
 
+/* メインコンテナ */
+.keio-lp-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* Web3D ヒーローセクション */
 .keio-lp-hero {
-  background: linear-gradient(135deg, #172554 0%, #1e3a8a 60%, #1d4ed8 100%);
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+      circle at 78% 35%,
+      rgba(56, 189, 248, 0.24),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 86% 78%,
+      rgba(245, 158, 11, 0.2),
+      transparent 42%
+    ),
+    linear-gradient(135deg, #09132b 0%, #142657 52%, #1e3a8a 100%);
   color: #ffffff;
-  border-radius: var(--keio-radius);
-  padding: 36px 28px;
+  border-radius: 24px;
+  padding: clamp(36px, 5vw, 64px) clamp(24px, 4.5vw, 52px);
   margin-bottom: 28px;
-  box-shadow: var(--keio-shadow);
+  box-shadow: 0 24px 60px rgba(9, 19, 43, 0.22);
   /* スマホ表示での高さ不足対策: 最小高さを設定 */
-  min-height: calc(200px + 3vw);
+  min-height: calc(340px + 6vw);
+  display: flex;
+  align-items: center;
+}
+
+.keio-hero-3d-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.keio-3d-fallback-svg {
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(640px, 85%);
+  height: auto;
+  opacity: 0.55;
+}
+
+/* テキスト可読性（WCAG AA 以上）を保証する多層スクリム */
+.keio-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    95deg,
+    rgba(9, 19, 43, 0.88) 0%,
+    rgba(9, 19, 43, 0.72) 52%,
+    rgba(9, 19, 43, 0.22) 100%
+  );
+  pointer-events: none;
+}
+
+.keio-hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
 }
 
 .keio-lp-badge {
   display: inline-block;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fef3c7;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(254, 243, 199, 0.35);
+  backdrop-filter: blur(8px);
+  color: var(--keio-accent-soft);
   font-size: 12px;
   font-weight: 700;
-  padding: 5px 12px;
+  letter-spacing: 0.03em;
+  padding: 6px 14px;
   border-radius: 999px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .keio-lp-hero-title {
-  margin: 0 0 14px;
-  font-size: clamp(22px, 3.6vw, 34px);
-  line-height: 1.35;
+  margin: 0 0 18px;
+  font-size: clamp(24px, 3.6vw, 38px);
+  line-height: 1.32;
   font-weight: 800;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 18px rgba(9, 19, 43, 0.35);
 }
 
 .keio-lp-hero-title:focus {
@@ -111,10 +231,10 @@ body.keio-lp-body {
 }
 
 .keio-lp-hero-sub {
-  margin: 0 0 24px;
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.92);
-  max-width: 760px;
+  margin: 0 0 28px;
+  font-size: clamp(14px, 1.4vw, 16px);
+  color: rgba(241, 245, 255, 0.94);
+  max-width: 620px;
 }
 
 .keio-lp-cta-group {
@@ -127,55 +247,222 @@ body.keio-lp-body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 22px;
-  border-radius: 10px;
+  padding: 13px 24px;
+  border-radius: 12px;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.keio-lp-btn:hover {
+  transform: translateY(-2px);
 }
 
 .keio-lp-btn--primary {
-  background: #f59e0b;
-  color: #172033;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #111c33;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+}
+
+.keio-lp-btn--primary:hover {
+  box-shadow: 0 14px 28px rgba(245, 158, 11, 0.45);
 }
 
 .keio-lp-btn--secondary {
   background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
+.keio-lp-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.keio-lp-btn--ghost-dark {
+  background: transparent;
+  color: var(--keio-primary);
+  border: 1.5px solid var(--keio-border);
+}
+
+.keio-lp-btn--ghost-dark:hover {
+  background: #edf2fa;
+}
+
+/* 八の字スパイラル視覚バナー */
+.keio-spiral-banner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  background: var(--keio-surface);
+  border: 1px solid var(--keio-border);
+  border-radius: var(--keio-radius);
+  padding: 24px 28px;
+  margin-bottom: 36px;
+  box-shadow: var(--keio-shadow);
+}
+
+.keio-spiral-node {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #f8faff;
+  border: 1px solid #e3ebf8;
+}
+
+.keio-spiral-node--accent {
+  background: #fffdf5;
+  border-color: #fde68a;
+}
+
+.keio-spiral-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--keio-primary);
+  margin-bottom: 4px;
+}
+
+.keio-spiral-node--accent .keio-spiral-tag {
+  color: #b45309;
+}
+
+.keio-spiral-heading {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--keio-ink);
+}
+
+.keio-spiral-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--keio-muted);
+}
+
+.keio-spiral-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+}
+
+.keio-spiral-infinity {
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 800;
+  background: linear-gradient(135deg, #1e3a8a, #f59e0b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.keio-spiral-loop-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--keio-muted);
+  white-space: nowrap;
+  margin-top: 4px;
+}
+
+/* スクロール連動リビール */
+.keio-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.keio-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* セクション共通 */
 .keio-lp-section {
-  margin-bottom: 28px;
+  margin-bottom: 42px;
+}
+
+.keio-section-head {
+  margin-bottom: 18px;
+}
+
+.keio-section-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #2563eb;
+  margin-bottom: 4px;
 }
 
 .keio-lp-section-title {
-  margin: 0 0 14px;
-  font-size: 20px;
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 24px);
   font-weight: 800;
   color: var(--keio-ink);
   border-left: 4px solid var(--keio-primary);
   padding-left: 12px;
 }
 
+/* 特徴カードグリッド */
 .keio-lp-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .keio-lp-card {
+  position: relative;
+  overflow: hidden;
   background: var(--keio-surface);
   border: 1px solid var(--keio-border);
   border-radius: var(--keio-radius);
-  padding: 20px;
+  padding: 24px 22px;
   box-shadow: var(--keio-shadow);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.keio-lp-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1e3a8a, #3b82f6, #f59e0b);
+  opacity: 0.85;
+}
+
+.keio-lp-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--keio-shadow-hover);
+  border-color: #bfd0ee;
+}
+
+.keio-card-index {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
 }
 
 .keio-lp-card-title {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: 16px;
+  line-height: 1.45;
   font-weight: 800;
   color: var(--keio-primary);
 }
@@ -190,24 +477,32 @@ body.keio-lp-body {
   color: var(--keio-muted);
 }
 
+/* FAQ リスト */
 .keio-lp-faq-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .keio-lp-faq-item {
   background: var(--keio-surface);
   border: 1px solid var(--keio-border);
   border-radius: var(--keio-radius);
-  padding: 16px 20px;
+  padding: 20px 24px;
   box-shadow: var(--keio-shadow);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.keio-lp-faq-item:hover {
+  border-color: #bfd0ee;
+  transform: translateX(3px);
 }
 
 .keio-lp-faq-q {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-size: 15px;
   font-weight: 800;
+  color: var(--keio-ink);
 }
 
 .keio-lp-faq-a {
@@ -216,16 +511,135 @@ body.keio-lp-body {
   color: var(--keio-muted);
 }
 
+/* 下部 CTA バナー */
+.keio-bottom-cta {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f5ff 100%);
+  border: 1px solid var(--keio-border);
+  border-radius: 22px;
+  padding: 34px 28px;
+  box-shadow: var(--keio-shadow);
+  text-align: center;
+}
+
+.keio-bottom-cta-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.keio-bottom-cta-eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #2563eb;
+}
+
+.keio-bottom-cta-title {
+  margin: 0 0 22px;
+  font-size: clamp(18px, 2.4vw, 24px);
+  line-height: 1.45;
+  font-weight: 800;
+  color: var(--keio-ink);
+}
+
+.keio-bottom-cta-actions {
+  justify-content: center;
+}
+
+/* フッター */
+.keio-footer {
+  max-width: 1040px;
+  margin: 28px auto 0;
+  text-align: center;
+}
+
+.keio-footer-copy {
+  margin: 0;
+  font-size: 12px;
+  color: var(--keio-muted);
+}
+
+/* レスポンシブ（767px 以下） */
 @media (max-width: 767px) {
+  .keio-page-shell {
+    padding: 12px 12px 44px;
+  }
+
+  .keio-header {
+    top: 8px;
+  }
+
+  .keio-lp-audience-bar {
+    border-radius: 18px;
+    padding: 10px 12px;
+  }
+
+  .keio-lp-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .keio-lp-tab {
+    flex: 1;
+    text-align: center;
+    padding: 9px 12px;
+  }
+
+  .keio-lp-hero {
+    min-height: calc(280px + 3vw);
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+
+  .keio-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 19, 43, 0.78) 0%,
+      rgba(9, 19, 43, 0.88) 100%
+    );
+  }
+
+  .keio-spiral-banner {
+    grid-template-columns: 1fr;
+    padding: 18px 16px;
+    gap: 12px;
+  }
+
   .keio-lp-grid {
     grid-template-columns: 1fr;
   }
 
-  .keio-lp-hero {
-    padding: 28px 20px;
+  .keio-lp-faq-item {
+    padding: 16px 18px;
   }
 
-  .keio-lp-audience-bar {
-    border-radius: 16px;
+  .keio-bottom-cta {
+    padding: 26px 18px;
+  }
+}
+
+/* OS の「視差効果を減らす / 動きを減らす」設定への完全対応 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .keio-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .keio-lp-btn,
+  .keio-lp-card,
+  .keio-lp-faq-item,
+  .keio-lp-tab {
+    transition: none;
+  }
+
+  .keio-lp-btn:hover,
+  .keio-lp-card:hover,
+  .keio-lp-faq-item:hover {
+    transform: none;
   }
 }

@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import { LP_DATA, type AudienceKey } from "@/data/lpData";
+import { Hero3DStage } from "@/components/web3d/Hero3DStage";
+import { RevealSection } from "@/components/RevealSection";
 
 export function KeioLp() {
   const [audience, setAudience] = useState<AudienceKey>("student");
@@ -24,104 +26,196 @@ export function KeioLp() {
   };
 
   return (
-    <main className="keio-lp-wrap">
-      <div
-        className="keio-lp-audience-bar"
-        role="region"
-        aria-label="表示対象の切り替え"
-      >
-        <span className="keio-lp-audience-label">
-          慶桜学院（八街市エリア対応）案内ページ
-        </span>
-        <div className="keio-lp-tabs" role="tablist">
-          <button
-            id="tab-student"
-            type="button"
-            className="keio-lp-tab"
-            role="tab"
-            aria-selected={audience === "student"}
-            data-audience="student"
-            onClick={() => handleSelectAudience("student")}
-          >
-            生徒向け
-          </button>
-          <button
-            id="tab-parent"
-            type="button"
-            className="keio-lp-tab"
-            role="tab"
-            aria-selected={audience === "parent"}
-            data-audience="parent"
-            onClick={() => handleSelectAudience("parent")}
-          >
-            保護者向け
-          </button>
-        </div>
-      </div>
-
-      <section className="keio-lp-hero" aria-live="polite">
-        <span id="lp-badge" className="keio-lp-badge">
-          {data.badge}
-        </span>
-        <h1
-          id="lp-hero-title"
-          ref={titleRef}
-          className="keio-lp-hero-title"
-          tabIndex={-1}
+    <div className="keio-page-shell">
+      {/* スティッキー表示対象切替バー */}
+      <header className="keio-header">
+        <div
+          className="keio-lp-audience-bar"
+          role="region"
+          aria-label="表示対象の切り替え"
         >
-          {data.heroTitle}
-        </h1>
-        <p id="lp-hero-sub" className="keio-lp-hero-sub">
-          {data.heroSub}
-        </p>
-        <div className="keio-lp-cta-group">
-          <a
-            id="lp-cta-primary"
-            className="keio-lp-btn keio-lp-btn--primary"
-            href="#keio-faq"
-            data-section="faq"
-          >
-            {data.ctaPrimary}
-          </a>
-          <a
-            id="lp-cta-secondary"
-            className="keio-lp-btn keio-lp-btn--secondary"
-            href="#keio-features"
-            data-section="features"
-          >
-            {data.ctaSecondary}
-          </a>
+          <div className="keio-brand-block">
+            <span className="keio-brand-mark" aria-hidden="true">
+              ∞
+            </span>
+            <span className="keio-lp-audience-label">
+              慶桜学院（八街市エリア対応）案内ページ
+            </span>
+          </div>
+          <div className="keio-lp-tabs" role="tablist">
+            <button
+              id="tab-student"
+              type="button"
+              className="keio-lp-tab"
+              role="tab"
+              aria-selected={audience === "student"}
+              data-audience="student"
+              onClick={() => handleSelectAudience("student")}
+            >
+              生徒向け
+            </button>
+            <button
+              id="tab-parent"
+              type="button"
+              className="keio-lp-tab"
+              role="tab"
+              aria-selected={audience === "parent"}
+              data-audience="parent"
+              onClick={() => handleSelectAudience("parent")}
+            >
+              保護者向け
+            </button>
+          </div>
         </div>
-      </section>
+      </header>
 
-      <section id="keio-features" className="keio-lp-section">
-        <h2 id="lp-features-heading" className="keio-lp-section-title">
-          {data.featuresHeading}
-        </h2>
-        <div id="lp-features-grid" className="keio-lp-grid">
-          {data.features.map((item) => (
-            <article key={item.title} className="keio-lp-card">
-              <h3 className="keio-lp-card-title">{item.title}</h3>
-              <p>{item.p1}</p>
-              <p>{item.p2}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="keio-faq" className="keio-lp-section">
-        <h2 id="lp-faq-heading" className="keio-lp-section-title">
-          {data.faqHeading}
-        </h2>
-        <div id="lp-faq-list" className="keio-lp-faq-list">
-          {data.faqs.map((faq) => (
-            <div key={faq.q} className="keio-lp-faq-item">
-              <h3 className="keio-lp-faq-q">{faq.q}</h3>
-              <p className="keio-lp-faq-a">{faq.a}</p>
+      <main className="keio-lp-wrap">
+        {/* ダイナミック Web3D ヒーローセクション */}
+        <section className="keio-lp-hero" aria-live="polite">
+          <Hero3DStage audience={audience} />
+          <div className="keio-hero-scrim" aria-hidden="true" />
+          <div className="keio-hero-content">
+            <span id="lp-badge" className="keio-lp-badge">
+              {data.badge}
+            </span>
+            <h1
+              id="lp-hero-title"
+              ref={titleRef}
+              className="keio-lp-hero-title"
+              tabIndex={-1}
+            >
+              {data.heroTitle}
+            </h1>
+            <p id="lp-hero-sub" className="keio-lp-hero-sub">
+              {data.heroSub}
+            </p>
+            <div className="keio-lp-cta-group">
+              <a
+                id="lp-cta-primary"
+                className="keio-lp-btn keio-lp-btn--primary"
+                href="#keio-faq"
+                data-section="faq"
+              >
+                {data.ctaPrimary}
+              </a>
+              <a
+                id="lp-cta-secondary"
+                className="keio-lp-btn keio-lp-btn--secondary"
+                href="#keio-features"
+                data-section="features"
+              >
+                {data.ctaSecondary}
+              </a>
             </div>
-          ))}
-        </div>
-      </section>
-    </main>
+          </div>
+        </section>
+
+        {/* 八の字スパイラル学習カリキュラム 視覚ガイド */}
+        <RevealSection className="keio-spiral-banner">
+          <div className="keio-spiral-node">
+            <span className="keio-spiral-tag">PILLAR 01</span>
+            <h2 className="keio-spiral-heading">系統学習</h2>
+            <p className="keio-spiral-desc">
+              科学的学習法 × 問題解決型指導で、揺るがない基礎学力と認知能力を養成。
+            </p>
+          </div>
+          <div className="keio-spiral-connector" aria-hidden="true">
+            <span className="keio-spiral-infinity">∞</span>
+            <span className="keio-spiral-loop-label">八の字スパイラル</span>
+          </div>
+          <div className="keio-spiral-node keio-spiral-node--accent">
+            <span className="keio-spiral-tag">PILLAR 02</span>
+            <h2 className="keio-spiral-heading">探究学習</h2>
+            <p className="keio-spiral-desc">
+              科学的探究 × キャリア探究で、答えのない問いに挑む主体性と非認知能力を養成。
+            </p>
+          </div>
+        </RevealSection>
+
+        {/* 学びの3つの特徴 */}
+        <RevealSection id="keio-features" className="keio-lp-section">
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">CURRICULUM FEATURES</span>
+            <h2 id="lp-features-heading" className="keio-lp-section-title">
+              {data.featuresHeading}
+            </h2>
+          </div>
+          <div id="lp-features-grid" className="keio-lp-grid">
+            {data.features.map((item, idx) => (
+              <article
+                key={item.title}
+                className="keio-lp-card"
+                style={{ transitionDelay: `${idx * 70}ms` }}
+              >
+                <span className="keio-card-index" aria-hidden="true">
+                  0{idx + 1}
+                </span>
+                <h3 className="keio-lp-card-title">{item.title}</h3>
+                <p>{item.p1}</p>
+                <p>{item.p2}</p>
+              </article>
+            ))}
+          </div>
+        </RevealSection>
+
+        {/* よくある質問 */}
+        <RevealSection id="keio-faq" className="keio-lp-section" delayMs={60}>
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">QUESTIONS & ANSWERS</span>
+            <h2 id="lp-faq-heading" className="keio-lp-section-title">
+              {data.faqHeading}
+            </h2>
+          </div>
+          <div id="lp-faq-list" className="keio-lp-faq-list">
+            {data.faqs.map((faq) => (
+              <div key={faq.q} className="keio-lp-faq-item">
+                <h3 className="keio-lp-faq-q">{faq.q}</h3>
+                <p className="keio-lp-faq-a">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </RevealSection>
+
+        {/* 下部アクション導線 */}
+        <RevealSection className="keio-bottom-cta" delayMs={80}>
+          <div className="keio-bottom-cta-inner">
+            <p className="keio-bottom-cta-eyebrow">NEXT STEP</p>
+            <h2 className="keio-bottom-cta-title">
+              {audience === "student"
+                ? "自分のペースで、「わかる」と「おもしろい」を始めよう。"
+                : "基礎学力と将来の主体性、どちらも大切にする学びをご案内します。"}
+            </h2>
+            <div className="keio-lp-cta-group keio-bottom-cta-actions">
+              <a
+                className="keio-lp-btn keio-lp-btn--primary"
+                href="#keio-faq"
+                data-section="faq"
+              >
+                {data.ctaPrimary}
+              </a>
+              <button
+                type="button"
+                className="keio-lp-btn keio-lp-btn--ghost-dark"
+                onClick={() =>
+                  handleSelectAudience(
+                    audience === "student" ? "parent" : "student"
+                  )
+                }
+              >
+                {audience === "student"
+                  ? "保護者向けのご案内を見る"
+                  : "生徒向けのご案内を見る"}
+              </button>
+            </div>
+          </div>
+        </RevealSection>
+      </main>
+
+      <footer className="keio-footer">
+        <p className="keio-footer-copy">
+          © {new Date().getFullYear()} 慶桜学院（八街市エリア対応）
+        </p>
+      </footer>
+    </div>
   );
 }
