@@ -466,6 +466,246 @@ body.keio-lp-body {
   line-height: 1.6;
 }
 
+/* 慶桜学院からのお知らせ掲示板セクション */
+.keio-notice-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.keio-notice-filter-btn {
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--keio-muted);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 38px;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.keio-notice-filter-btn:hover {
+  border-color: #93c5fd;
+  color: var(--keio-primary);
+}
+
+.keio-notice-filter-btn.is-active {
+  background: var(--keio-primary);
+  border-color: var(--keio-primary);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.22);
+}
+
+.keio-notice-filter-btn:focus-visible,
+.keio-notice-summary:focus-visible {
+  outline: 3px solid var(--keio-accent);
+  outline-offset: 2px;
+}
+
+.keio-notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.keio-notice-item {
+  background: var(--keio-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 228, 242, 0.9);
+  border-radius: var(--keio-radius);
+  box-shadow: var(--keio-shadow), inset 0 1px 0 var(--keio-glass-border);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.keio-notice-item:hover {
+  border-color: #bfd0ee;
+}
+
+.keio-notice-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keio-notice-summary::-webkit-details-marker {
+  display: none;
+}
+
+.keio-notice-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.keio-notice-status {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.keio-notice-status--important {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.keio-notice-status--open {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.keio-notice-status--urgent {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.keio-notice-status--prep {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.keio-notice-status--info {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.keio-notice-category {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--keio-primary);
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.keio-notice-date {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--keio-muted);
+  margin-left: auto;
+}
+
+.keio-notice-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.keio-notice-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 800;
+  color: var(--keio-ink);
+}
+
+.keio-notice-toggle-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--keio-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.keio-notice-item[open] .keio-notice-toggle-hint {
+  color: var(--keio-muted);
+}
+
+.keio-notice-lead {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--keio-muted);
+  line-height: 1.65;
+}
+
+.keio-notice-body {
+  padding: 0 22px 20px;
+  border-top: 1px dashed var(--keio-border);
+  background: rgba(248, 250, 255, 0.72);
+}
+
+.keio-notice-facts {
+  margin: 14px 0 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.keio-notice-fact-row {
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.keio-notice-fact-row dt {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--keio-primary);
+  margin-bottom: 3px;
+}
+
+.keio-notice-fact-row dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--keio-ink);
+  line-height: 1.5;
+}
+
+.keio-notice-points {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--keio-ink);
+  line-height: 1.65;
+}
+
+.keio-notice-points li {
+  margin-bottom: 4px;
+}
+
+.keio-notice-apply {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  font-size: 13px;
+  color: var(--keio-ink);
+  line-height: 1.6;
+}
+
+.keio-notice-empty {
+  background: var(--keio-glass-bg);
+  border: 1px dashed var(--keio-border);
+  border-radius: var(--keio-radius);
+  padding: 22px 20px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--keio-muted);
+}
+
+.keio-notice-empty p {
+  margin: 0;
+}
+
 /* 公式 YouTube 紹介動画セクション */
 .keio-video-card {
   background: var(--keio-surface);
@@ -1503,8 +1743,22 @@ body.keio-lp-body {
   .keio-flow-grid,
   .keio-empathy-grid,
   .keio-vision-grid,
-  .keio-video-channel-stage {
+  .keio-video-channel-stage,
+  .keio-notice-facts {
     grid-template-columns: 1fr;
+  }
+
+  .keio-notice-summary {
+    padding: 16px 16px;
+  }
+
+  .keio-notice-body {
+    padding: 0 16px 16px;
+  }
+
+  .keio-notice-head-row {
+    flex-direction: column;
+    gap: 4px;
   }
 
   .keio-lp-faq-item {
