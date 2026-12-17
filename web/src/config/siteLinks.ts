@@ -24,6 +24,21 @@ export interface SiteLinksConfig {
   instagramUrl: string;
   /** 慶桜学院 公式 Instagram ハンドル表示 */
   instagramHandle: string;
+  /** 慶桜学院 公式 LINE 友だち追加 URL */
+  lineUrl: string;
+  /** 教室代表電話番号（表示用） */
+  phoneDisplay: string;
+  /** 教室代表電話番号（tel: リンク用） */
+  phoneHref: string;
+  /** 公式メールアドレス */
+  email: string;
+  /** 教室所在地 */
+  address: string;
+  /** Google マップ検索 URL */
+  googleMapsUrl: string;
+  /** 全国学習塾協会 学習塾認証 AAA 番号 */
+  certificationLabel: string;
+  certificationNumber: string;
 }
 
 export const SITE_LINKS: SiteLinksConfig = {
@@ -36,6 +51,15 @@ export const SITE_LINKS: SiteLinksConfig = {
   youtubeIntroVideoTitle: "理系・文系総合進学塾 慶桜学院 紹介動画",
   instagramUrl: "https://www.instagram.com/keiogakuin/",
   instagramHandle: "@keiogakuin",
+  lineUrl: "https://lin.ee/3nGd3KG",
+  phoneDisplay: "043-497-3769",
+  phoneHref: "tel:043-497-3769",
+  email: "keiogakuin.yachimata@icloud.com",
+  address: "〒289-1115 千葉県八街市八街ほ835-25 大平商店 2F",
+  googleMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E8%91%89%E7%9C%8C%E5%85%AB%E8%A1%97%E5%B8%82%E5%85%AB%E8%A1%97%E3%81%BB835-25+%E5%A4%A7%E5%B9%B3%E5%95%86%E5%BA%97",
+  certificationLabel: "公益社団法人 全国学習塾協会「学習塾認証AAA」取得・正会員",
+  certificationNumber: "100067",
 };
 
 /**

@@ -1,0 +1,186 @@
+"use client";
+
+import { RevealSection } from "@/components/RevealSection";
+import { SITE_LINKS } from "@/config/siteLinks";
+import {
+  INSTRUCTION_FORMATS,
+  SPECIAL_PROGRAMS,
+  STUDENT_VOICES,
+  SUPPORT_PILLARS,
+  TARGET_SCHOOL_GROUPS,
+} from "@/data/schoolInfoData";
+
+/**
+ * 慶桜学院の信頼基盤（学習塾認証AAA）・3つの指導形態・特別講座・志望校ターゲット・
+ * 5大サポート環境・生徒の声（合格体験談）を構造化して提示するセクション。
+ */
+export default function SchoolStrengthsSection() {
+  return (
+    <>
+      {/* 1. 学習塾認証AAA 信頼バナー ＋ 3つの指導形態・特別講座 */}
+      <RevealSection id="keio-formats" className="keio-lp-section">
+        {/* 全国学習塾協会「学習塾認証AAA」公式信頼バナー */}
+        <div className="keio-aaa-banner" role="region" aria-label="学習塾認証AAA取得のご案内">
+          <div className="keio-aaa-emblem" aria-hidden="true">
+            <span className="keio-aaa-grade">AAA</span>
+            <span className="keio-aaa-sub">認定塾</span>
+          </div>
+          <div className="keio-aaa-body">
+            <span className="keio-aaa-eyebrow">
+              OFFICIAL CERTIFICATION｜認証番号 {SITE_LINKS.certificationNumber}
+            </span>
+            <h2 className="keio-aaa-title">
+              {SITE_LINKS.certificationLabel}
+            </h2>
+            <p className="keio-aaa-desc">
+              第三者機関による審査基準を満たした安心・安全で面倒見の良い学習塾として認証を取得。
+              5教科対応（英語・国語・算数/数学・理科・社会）に加え、科学的探究・フリースクール運営・地域連携まで一貫して支えます。
+            </p>
+          </div>
+        </div>
+
+        {/* 3つの指導形態 */}
+        <div className="keio-section-head">
+          <span className="keio-section-eyebrow">INSTRUCTION FORMATS</span>
+          <h2 className="keio-lp-section-title">
+            一人ひとりに最適化できる「3つの指導形態」
+          </h2>
+          <p className="keio-section-lead">
+            性格・学力・部活や習い事のスケジュールに合わせて、完全1対1個人指導・個別指導・少人数グループ集団指導から最適な学び方を選べます。
+          </p>
+        </div>
+
+        <div className="keio-formats-grid">
+          {INSTRUCTION_FORMATS.map((fmt) => (
+            <article key={fmt.id} className="keio-format-card">
+              <div className="keio-format-head">
+                <span className="keio-format-ratio">{fmt.ratioBadge}</span>
+                <span className="keio-format-sub">{fmt.subtitle}</span>
+              </div>
+              <h3 className="keio-format-title">{fmt.title}</h3>
+              <p className="keio-format-desc">{fmt.description}</p>
+              <ul className="keio-format-points">
+                {fmt.bestFor.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        {/* テスト対策・検定・弱点克服・季節講習 */}
+        <div className="keio-special-wrap">
+          <div className="keio-special-head">
+            <span className="keio-section-eyebrow">SPECIAL PROGRAMS</span>
+            <h3 className="keio-special-title">
+              定期テスト対策・検定・弱点克服・季節講習
+            </h3>
+          </div>
+          <div className="keio-special-grid">
+            {SPECIAL_PROGRAMS.map((prog) => (
+              <div key={prog.title} className="keio-special-card">
+                <span className="keio-special-badge">{prog.category}</span>
+                <h4 className="keio-special-card-title">{prog.title}</h4>
+                <p className="keio-special-card-desc">{prog.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 志望校ターゲット */}
+        <div className="keio-targets-wrap">
+          <div className="keio-special-head">
+            <span className="keio-section-eyebrow">TARGET SCHOOLS</span>
+            <h3 className="keio-special-title">
+              難関国公立・千葉上位校から総合型選抜まで対応する指導水準
+            </h3>
+          </div>
+          <div className="keio-targets-grid">
+            {TARGET_SCHOOL_GROUPS.map((group) => (
+              <article key={group.stage} className="keio-target-card">
+                <span className="keio-target-badge">{group.badge}</span>
+                <h4 className="keio-target-stage">{group.stage}</h4>
+                <p className="keio-target-desc">{group.description}</p>
+                <div className="keio-target-chips">
+                  {group.schools.map((school) => (
+                    <span key={school} className="keio-target-chip">
+                      {school}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </RevealSection>
+
+      {/* 2. 八街エリアの通塾・家庭学習を支える 5 大サポート環境 */}
+      <RevealSection id="keio-support" className="keio-lp-section">
+        <div className="keio-section-head">
+          <span className="keio-section-eyebrow">LEARNING SUPPORT</span>
+          <h2 className="keio-lp-section-title">
+            ご家庭の負担を減らし、学びを止めない「5つの安心サポート」
+          </h2>
+          <p className="keio-section-lead">
+            送迎・欠席時の振替・自宅学習の質問まで、八街エリアの保護者さまと生徒が安心して通い続けられる環境を整えています。
+          </p>
+        </div>
+
+        <div className="keio-support-grid">
+          {SUPPORT_PILLARS.map((item) => (
+            <article key={item.id} className="keio-support-card">
+              <div className="keio-support-top">
+                <span className="keio-support-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <span className="keio-support-tag">{item.tag}</span>
+              </div>
+              <h3 className="keio-support-title">{item.title}</h3>
+              <p className="keio-support-desc">{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </RevealSection>
+
+      {/* 3. 生徒の声・合格体験談 */}
+      <RevealSection id="keio-voices" className="keio-lp-section">
+        <div className="keio-section-head">
+          <span className="keio-section-eyebrow">STUDENT VOICES</span>
+          <h2 className="keio-lp-section-title">生徒の声・合格体験談</h2>
+          <p className="keio-section-lead">
+            自習室・LINE質問・丁寧な個別フォローを活かして大きく成績を伸ばし、志望校合格をつかんだ先輩の声をご紹介します。
+          </p>
+        </div>
+
+        <div className="keio-voices-list">
+          {STUDENT_VOICES.map((voice) => (
+            <article key={voice.id} className="keio-voice-card">
+              <div className="keio-voice-header">
+                <span className="keio-voice-badge">{voice.resultBadge}</span>
+                <span className="keio-voice-profile">{voice.profile}</span>
+              </div>
+              <h3 className="keio-voice-headline">{voice.headline}</h3>
+
+              <div className="keio-voice-metrics">
+                {voice.metrics.map((m) => (
+                  <div key={m.label} className="keio-voice-metric">
+                    <span className="keio-voice-metric-label">{m.label}</span>
+                    <strong className="keio-voice-metric-value">{m.value}</strong>
+                  </div>
+                ))}
+              </div>
+
+              <p className="keio-voice-story">{voice.story}</p>
+
+              <ul className="keio-voice-points">
+                {voice.appreciatedPoints.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </RevealSection>
+    </>
+  );
+}

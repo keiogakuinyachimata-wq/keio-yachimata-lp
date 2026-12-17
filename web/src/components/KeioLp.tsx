@@ -8,6 +8,8 @@ import { RevealSection } from "@/components/RevealSection";
 import { YouTubeIntroSection } from "@/components/YouTubeIntroSection";
 import { NoticesBulletinSection } from "@/components/NoticesBulletinSection";
 import { ExamCalendarSection } from "@/components/ExamCalendarSection";
+import SchoolStrengthsSection from "@/components/SchoolStrengthsSection";
+import AccessContactSection from "@/components/AccessContactSection";
 import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 
 interface KeioLpProps {
@@ -105,9 +107,14 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           <Hero3DStage audience={audience} />
           <div className="keio-hero-scrim" aria-hidden="true" />
           <div className="keio-hero-content">
-            <span id="lp-badge" className="keio-lp-badge">
-              {data.badge}
-            </span>
+            <div className="keio-hero-badges">
+              <span id="lp-badge" className="keio-lp-badge">
+                {data.badge}
+              </span>
+              <span className="keio-hero-cert-pill">
+                全国学習塾協会 学習塾認証AAA（{SITE_LINKS.certificationNumber}）取得
+              </span>
+            </div>
             <h1
               id="lp-hero-title"
               ref={titleRef}
@@ -150,17 +157,23 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           <a href="#keio-spiral" className="keio-quick-nav-link">
             八の字カリキュラム
           </a>
+          <a href="#keio-formats" className="keio-quick-nav-link">
+            指導形態・サポート
+          </a>
+          <a href="#keio-voices" className="keio-quick-nav-link">
+            合格体験談
+          </a>
+          <a href="#keio-exam-calendar" className="keio-quick-nav-link">
+            テスト・入試日程
+          </a>
           <a href="#keio-notices" className="keio-quick-nav-link">
             お知らせ
           </a>
-          <a href="#keio-exam-calendar" className="keio-quick-nav-link">
-            テスト・模試日程
-          </a>
           <a
-            href="#keio-flow"
+            href="#keio-access"
             className="keio-quick-nav-link keio-quick-nav-link--accent"
           >
-            体験・相談の流れ
+            アクセス・相談
           </a>
         </nav>
 
@@ -379,6 +392,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </RevealSection>
 
+        {/* 信頼の学習塾認証AAA・3つの指導形態・特別講座・志望校ターゲット・5大サポート・合格体験談 */}
+        <SchoolStrengthsSection />
+
         {/* 慶桜学院からのお知らせ掲示板（模試・季節講習・英検/数検・キャリアセミナー等） */}
         <NoticesBulletinSection />
 
@@ -486,6 +502,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </RevealSection>
 
+        {/* 教室アクセス・お問い合わせ（公式LINE / 電話 / メール）・講師募集 */}
+        <AccessContactSection />
+
         {/* 下部アクション導線 */}
         <RevealSection className="keio-bottom-cta" delayMs={80}>
           <div className="keio-bottom-cta-inner">
@@ -497,15 +516,18 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             </h2>
             <div className="keio-lp-cta-group keio-bottom-cta-actions">
               <a
-                className="keio-lp-btn keio-lp-btn--primary"
-                href={primaryCtaLink.href}
-                target={primaryCtaLink.isExternal ? "_blank" : undefined}
-                rel={
-                  primaryCtaLink.isExternal ? "noopener noreferrer" : undefined
-                }
-                data-section="flow"
+                className="keio-lp-btn keio-lp-btn--line"
+                href={SITE_LINKS.lineUrl}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {data.ctaPrimary}
+                公式 LINE で体験・相談する ↗
+              </a>
+              <a
+                className="keio-lp-btn keio-lp-btn--primary"
+                href={SITE_LINKS.phoneHref}
+              >
+                お電話で相談（{SITE_LINKS.phoneDisplay}）
               </a>
               <button
                 type="button"
@@ -541,7 +563,26 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           />
           <p className="keio-footer-name">理系・文系総合進学塾 慶桜学院</p>
         </div>
-        <nav className="keio-footer-sns" aria-label="公式SNSリンク">
+        <p className="keio-footer-meta">
+          {SITE_LINKS.address} ／ TEL:{" "}
+          <a href={SITE_LINKS.phoneHref} className="keio-footer-sns-link">
+            {SITE_LINKS.phoneDisplay}
+          </a>
+        </p>
+        <p className="keio-footer-cert">
+          {SITE_LINKS.certificationLabel}（認証番号：
+          {SITE_LINKS.certificationNumber}）
+        </p>
+        <nav className="keio-footer-sns" aria-label="公式SNS・連絡先リンク">
+          <a
+            href={SITE_LINKS.lineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="keio-footer-sns-link"
+          >
+            公式 LINE
+          </a>
+          <span aria-hidden="true">／</span>
           <a
             href={SITE_LINKS.youtubeChannelUrl}
             target="_blank"
@@ -561,7 +602,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </a>
         </nav>
         <p className="keio-footer-copy">
-          © {new Date().getFullYear()} 慶桜学院（八街市エリア対応）
+          © {new Date().getFullYear()} 慶桜学院（千葉県八街市）
         </p>
       </footer>
     </div>
