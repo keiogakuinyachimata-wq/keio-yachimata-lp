@@ -169,55 +169,131 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </RevealSection>
 
-        {/* 八の字スパイラル学習カリキュラム 視覚ガイド（公式コースロゴ付き） */}
+        {/* 八の字スパイラル学習カリキュラム 視覚ガイド（∞多重リング＋公式ロゴ円形メダリオン） */}
         <RevealSection className="keio-spiral-banner">
-          <div className="keio-spiral-node">
-            <div className="keio-spiral-node-head">
+          <div className="keio-spiral-visual">
+            {/* デスクトップ用：左右の円を滑らかに結ぶ3重「∞（八の字）」軌道SVG */}
+            <svg
+              className="keio-spiral-svg"
+              viewBox="0 0 920 340"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="keio-infinity-grad-outer"
+                  x1="40"
+                  y1="170"
+                  x2="880"
+                  y2="170"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#8db4e8" stopOpacity="0.45" />
+                  <stop offset="46%" stopColor="#94a3b8" stopOpacity="0.32" />
+                  <stop offset="54%" stopColor="#d9b26f" stopOpacity="0.36" />
+                  <stop offset="100%" stopColor="#efc77a" stopOpacity="0.52" />
+                </linearGradient>
+                <linearGradient
+                  id="keio-infinity-grad-mid"
+                  x1="60"
+                  y1="170"
+                  x2="860"
+                  y2="170"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#6c9ce0" stopOpacity="0.62" />
+                  <stop offset="48%" stopColor="#a0b0cc" stopOpacity="0.48" />
+                  <stop offset="52%" stopColor="#d8b578" stopOpacity="0.5" />
+                  <stop offset="100%" stopColor="#eab85e" stopOpacity="0.68" />
+                </linearGradient>
+                <linearGradient
+                  id="keio-infinity-grad-inner"
+                  x1="80"
+                  y1="170"
+                  x2="840"
+                  y2="170"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#a8c7f0" stopOpacity="0.52" />
+                  <stop offset="50%" stopColor="#cbd5e1" stopOpacity="0.35" />
+                  <stop offset="100%" stopColor="#f4d494" stopOpacity="0.58" />
+                </linearGradient>
+              </defs>
+
+              {/* 外側・中間・内側の3重∞ループ軌道 */}
+              <path
+                d="M 460 170 C 402 68, 326 16, 232 16 C 122 16, 46 84, 46 170 C 46 256, 122 324, 232 324 C 326 324, 402 272, 460 170 C 518 68, 594 16, 688 16 C 798 16, 874 84, 874 170 C 874 256, 798 324, 688 324 C 594 324, 518 272, 460 170 Z"
+                stroke="url(#keio-infinity-grad-outer)"
+                strokeWidth="3.5"
+              />
+              <path
+                d="M 460 170 C 404 78, 328 28, 234 28 C 132 28, 60 91, 60 170 C 60 249, 132 312, 234 312 C 328 312, 404 262, 460 170 C 516 78, 592 28, 686 28 C 788 28, 860 91, 860 170 C 860 249, 788 312, 686 312 C 592 312, 516 262, 460 170 Z"
+                stroke="url(#keio-infinity-grad-mid)"
+                strokeWidth="6"
+              />
+              <path
+                d="M 460 170 C 406 88, 332 42, 236 42 C 142 42, 74 99, 74 170 C 74 241, 142 298, 236 298 C 332 298, 406 252, 460 170 C 514 88, 588 42, 684 42 C 778 42, 846 99, 846 170 C 846 241, 778 298, 684 298 C 588 298, 514 252, 460 170 Z"
+                stroke="url(#keio-infinity-grad-inner)"
+                strokeWidth="2.5"
+              />
+            </svg>
+
+            {/* 左メダリオン：PILLAR 01 系統学習コース */}
+            <div className="keio-spiral-medallion keio-spiral-medallion--blue">
               <img
                 src="/images/logos/keio-systematic-logo.webp"
                 alt="慶桜学院 系統学習コース ロゴ"
-                width={84}
-                height={84}
+                width={116}
+                height={116}
                 className="keio-pillar-logo"
                 loading="lazy"
                 decoding="async"
               />
-              <div>
-                <span className="keio-spiral-tag">PILLAR 01</span>
-                <h2 className="keio-spiral-heading">系統学習コース</h2>
-              </div>
+              <span className="keio-spiral-tag">PILLAR 01</span>
+              <h2 className="keio-spiral-heading">系統学習コース</h2>
             </div>
-            <p className="keio-spiral-desc">
-              科学的学習法 × 問題解決型指導で、揺るがない基礎学力と認知能力を養成。
-            </p>
-          </div>
-          <div className="keio-spiral-connector" aria-hidden="true">
-            <span className="keio-spiral-orbit">
-              <span className="keio-spiral-infinity">∞</span>
-            </span>
-            <span className="keio-spiral-loop-label">八の字スパイラル</span>
-          </div>
-          <div className="keio-spiral-node keio-spiral-node--accent">
-            <div className="keio-spiral-node-head">
+
+            {/* 中央メダリオン：∞ 八の字スパイラル */}
+            <div className="keio-spiral-connector" aria-hidden="true">
+              <span className="keio-spiral-orbit">
+                <span className="keio-spiral-infinity">∞</span>
+                <span className="keio-spiral-loop-label">八の字スパイラル</span>
+              </span>
+            </div>
+
+            {/* 右メダリオン：PILLAR 02 科学探究・キャリア探究 */}
+            <div className="keio-spiral-medallion keio-spiral-medallion--gold">
               <img
                 src="/images/logos/keio-inquiry-logo.webp"
                 alt="慶桜学院 科学探究・キャリア探究 HATSUGA QUEST EDUCATION ロゴ"
-                width={72}
-                height={108}
+                width={104}
+                height={128}
                 className="keio-pillar-logo keio-pillar-logo--tall"
                 loading="lazy"
                 decoding="async"
               />
-              <div>
-                <span className="keio-spiral-tag">
-                  PILLAR 02｜HATSUGA QUEST EDUCATION
-                </span>
-                <h2 className="keio-spiral-heading">科学探究・キャリア探究</h2>
-              </div>
+              <span className="keio-spiral-tag">
+                PILLAR 02｜HATSUGA QUEST EDUCATION
+              </span>
+              <h2 className="keio-spiral-heading">科学探究・キャリア探究</h2>
             </div>
-            <p className="keio-spiral-desc">
-              科学的探究 × キャリア探究で、答えのない問いに挑む主体性と非認知能力を養成。
-            </p>
+          </div>
+
+          {/* 下段：2カラム説明カード */}
+          <div className="keio-spiral-desc-grid">
+            <div className="keio-spiral-desc-card keio-spiral-desc-card--blue">
+              <span className="keio-spiral-desc-label">PILLAR 01</span>
+              <p className="keio-spiral-desc">
+                科学的学習法 × 問題解決型指導で、揺るがない基礎学力と認知能力を養成。
+              </p>
+            </div>
+            <div className="keio-spiral-desc-card keio-spiral-desc-card--gold">
+              <span className="keio-spiral-desc-label">PILLAR 02</span>
+              <p className="keio-spiral-desc">
+                科学的探究 × キャリア探究で、答えのない問いに挑む主体性と非認知能力を養成。
+              </p>
+            </div>
           </div>
         </RevealSection>
 

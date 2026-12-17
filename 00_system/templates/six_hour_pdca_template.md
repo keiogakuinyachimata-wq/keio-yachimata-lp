@@ -19,6 +19,7 @@ source_refs:
 ## 1. Check（現状確認・計測結果）
 - 本番 URL（`https://keio-hp-web--keio-hp.asia-east1.hosted.app`）疎通・セキュリティヘッダ:
 - 依存パッケージ脆弱性（`npm audit`）:
+- お知らせ掲示板・季節行事の鮮度／締切切れ確認（`keio-gakuin-notices-bulletin` 連携）:
 - 確認した既存ノート・課題点（事実と仮説を区別して記載）:
 
 ## 2. Plan（ストーリーブランディング・フロントエンド/空間UI設計・行動心理に基づく改善案・下書き）
