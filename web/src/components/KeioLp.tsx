@@ -6,8 +6,13 @@ import { SITE_LINKS, resolveSafeHref } from "@/config/siteLinks";
 import { Hero3DStage } from "@/components/web3d/Hero3DStage";
 import { RevealSection } from "@/components/RevealSection";
 import { YouTubeIntroSection } from "@/components/YouTubeIntroSection";
+import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 
-export function KeioLp() {
+interface KeioLpProps {
+  latestVideo?: LatestYouTubeVideo | null;
+}
+
+export function KeioLp({ latestVideo = null }: KeioLpProps) {
   const [audience, setAudience] = useState<AudienceKey>("student");
   const titleRef = useRef<HTMLHeadingElement>(null);
   const data = LP_DATA[audience];
@@ -267,8 +272,8 @@ export function KeioLp() {
           </div>
         </RevealSection>
 
-        {/* 公式 YouTube 紹介動画セクション */}
-        <YouTubeIntroSection />
+        {/* 公式 YouTube 紹介動画セクション（公開動画を自動検出） */}
+        <YouTubeIntroSection latestVideo={latestVideo} />
 
         {/* ⑤ 変化のビジョン（ストーリーブランディング：Before -> After） */}
         <RevealSection

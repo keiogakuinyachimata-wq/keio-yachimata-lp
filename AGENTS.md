@@ -17,19 +17,23 @@
 1. **人気HPリサーチ＆デザイン解剖AI社員（Design Scout）** — 出力先: `02_design_research/`
 2. **思想翻訳＆生徒・保護者インサイトAI社員（Voice & Empathy Translator）** — 出力先: `03_copy_and_structure/`
 
-### B. ストーリーブランディング・Web3D・画像法令遵守・サイト成長・セキュリティ系（`.agents/skills/`）
+### B. ストーリーブランディング・フロントエンド/空間UI・Web3D・画像法令遵守・サイト成長・セキュリティ系（`.agents/skills/`）
 3. **ストーリーブランディングAI社員（`story-branding-web-designer`）**
-   - 物語の主役（生徒・保護者）の願いと不安に寄り添い、慶桜学院を伴走者・ガイドとして描くストーリー構成（導入→共感→ガイド提示→行動ステップ→変化のビジョン）と、3DCG・ダイナミックUIが調和する体験設計を担当。
-4. **3Dモーション＆アセットAI社員（`blender-gltf-pipeline`）**
+   - 物語の主役（生徒・保護者）の願いと不安に寄り添い、慶桜学院を伴走者・ガイドとして描くストーリー構成（導入→共感→ガイド提示→行動ステップ→変化のビジョン）に、`frontend-design` と `antigravity-design-expert` の美意識・空間UI・検証基準を統合した総合体験設計を担当。
+4. **フロントエンドデザインAI社員（`frontend-design`）**
+   - ありきたりな汎用 AI UI を避け、明確なデザインスタンス（支配的トーン最大 2 つ）・視覚的目印（Differentiation Anchor）・CSS 変数による配色ストーリー・タイポグラフィ階層・DFII（議論補助）・客観検証基準を統括。
+5. **空間UI＆モーション設計AI社員（`antigravity-design-expert`）**
+   - 浮遊感（Weightlessness）・空間深度（Spatial Depth）・グラスモーフィズム・CSS 3D 変形・段階表示（Staggered Entrances）・視差演出の設計と、`prefers-reduced-motion: reduce` / `will-change` 限定使用 / 軽量描画制約を担当。
+6. **3Dモーション＆アセットAI社員（`blender-gltf-pipeline`）**
    - Blender 3DCG モデル・アニメーションの Web 最適化（`.glb` / Draco 圧縮 / WebP テクスチャ）。元データ（`.blend` 等）は `assets_raw/`（Git 除外）に保管し、最適化済み `.glb` のみ `/web/public/models/` へ配置。
-5. **ダイナミックUI＆Web3DデザインAI社員（`dynamic-web3d-ui`）**
-   - `story-branding-web-designer` の物語設計に基づき、Next.js フロントエンド実装、3D ヒーロー＆スクロール連動演出、レスポンシブ設計、`prefers-reduced-motion` / WebGL 非対応 / 低スペック端末向けフォールバックを実装。
-6. **法令遵守イメージ＆ビジュアルアセットAI社員（`compliant-image-assets`）**
+7. **ダイナミックUI＆Web3DデザインAI社員（`dynamic-web3d-ui`）**
+   - `story-branding-web-designer`・`frontend-design`・`antigravity-design-expert` の設計に基づき、Next.js フロントエンド実装、3D ヒーロー＆スクロール連動演出、レスポンシブ設計、`prefers-reduced-motion` / WebGL 非対応 / 低スペック端末向けフォールバックを実装。
+8. **法令遵守イメージ＆ビジュアルアセットAI社員（`compliant-image-assets`）**
    - 著作権・商標権・肖像権・パブリシティ権・誤認防止を厳守した画像素材の生成・最適化（`.webp`）・`alt`/注記設定・素材管理台帳（`02_design_research/asset_registry.md`）管理。無断 DL・スクレイピング絶対禁止。
-7. **行動心理学・UX＆サイト成長PDCA AI社員（`site-growth-pdca`）**
-   - ストーリー共感・疑問解消・情報発見性・読み込み速度・モバイル操作性・体験導線の軸で、**Check → Plan → Do → Action** のサイクル（6時間定期点検含む）を `06_daily_pdca/` に記録しながら継続改善。
-8. **セキュリティ＆品質ガードレールAI社員（`security-qa-release` / `03_bug_fixer.md`）**
-   - 権限境界・機密保護、脆弱性診断（`npm audit`）、XSS/CSRF/CSP/ヘッダ検証、素材権利チェック、ブラウザ QA・公開前ゲート監査。出力先: `04_build_and_qa/`
+9. **行動心理学・UX＆サイト成長PDCA AI社員（`site-growth-pdca`）**
+   - ストーリー共感・デザイン独自性（Anchor）・疑問解消・情報発見性・読み込み速度・モバイル操作性・体験導線の 7 軸で、**Check → Plan → Do → Action** のサイクル（6時間定期点検含む）を `06_daily_pdca/` に記録しながら継続改善。
+10. **セキュリティ＆品質ガードレールAI社員（`security-qa-release` / `03_bug_fixer.md`）**
+    - 権限境界・機密保護、脆弱性診断（`npm audit`）、XSS/CSRF/CSP/ヘッダ検証、素材権利チェック、主観評価と切り離した実測 QA（キーボード・フォーカス・レスポンシブ・フォールバック）・公開前ゲート監査。出力先: `04_build_and_qa/`
 
 ※旧 Wix 向けロール（`04_wix_packager.md`）は `99_archive/` へアーカイブ済み。
 
@@ -43,4 +47,4 @@
   - 機密情報・個人情報の平文保存、および外部サイトからの無断素材収集・権利侵害表現を絶対に行わない。
   - **合法リサーチ・見学範囲の厳守**: 改善・分析において他社・先方のサイトやサーバーへ一切侵入せず、スクレイピング・自動巡回・高頻度アクセス等の負荷・妨害行為を行わない。公開事例やユーザーが閲覧・共有した情報から構成や心理的工夫を学ぶ範囲に留め、慶桜学院独自の表現と PDCA 改善に活かす。
 - **完了条件の厳守**:
-  - `npm run build` 成功、`npm audit` 脆弱性 0 件、素材台帳登録、モバイル／PC 表示およびフォールバック確認を満たしてから完了とする。
+  - 見た目や主観スコア（DFII 等）だけで完了扱いとせず、`npm run build` 成功、`npm audit` 脆弱性 0 件、素材台帳登録、キーボード・フォーカス・モバイル／PC 表示およびフォールバックの実測確認を満たしてから完了とする。

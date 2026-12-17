@@ -2,11 +2,21 @@
 
 import { useState } from "react";
 import { SITE_LINKS, resolveSafeYouTubeEmbedUrl } from "@/config/siteLinks";
+import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 import { RevealSection } from "@/components/RevealSection";
 
-export function YouTubeIntroSection() {
+interface YouTubeIntroSectionProps {
+  latestVideo?: LatestYouTubeVideo | null;
+}
+
+export function YouTubeIntroSection({
+  latestVideo = null,
+}: YouTubeIntroSectionProps) {
   const [isPlayerLoaded, setIsPlayerLoaded] = useState(false);
-  const embedUrl = resolveSafeYouTubeEmbedUrl(SITE_LINKS.youtubeIntroVideoId);
+  const videoId = latestVideo?.videoId ?? SITE_LINKS.youtubeIntroVideoId;
+  const videoTitle = latestVideo?.title ?? SITE_LINKS.youtubeIntroVideoTitle;
+  const thumbnailUrl = latestVideo?.thumbnailUrl ?? null;
+  const embedUrl = resolveSafeYouTubeEmbedUrl(videoId);
 
   return (
     <RevealSection id="keio-video" className="keio-lp-section" delayMs={45}>
@@ -29,7 +39,7 @@ export function YouTubeIntroSection() {
               <iframe
                 className="keio-video-iframe"
                 src={`${embedUrl}&autoplay=1`}
-                title={SITE_LINKS.youtubeIntroVideoTitle}
+                title={videoTitle}
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -40,16 +50,25 @@ export function YouTubeIntroSection() {
                 type="button"
                 className="keio-video-facade"
                 onClick={() => setIsPlayerLoaded(true)}
-                aria-label={`${SITE_LINKS.youtubeIntroVideoTitle}を再生する`}
+                aria-label={`${videoTitle}を再生する`}
               >
+                {thumbnailUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={thumbnailUrl}
+                    alt=""
+                    className="keio-video-facade-thumb"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <span className="keio-video-facade-scrim" aria-hidden="true" />
                 <span className="keio-video-play-circle" aria-hidden="true">
                   ▶
                 </span>
-                <span className="keio-video-facade-title">
-                  {SITE_LINKS.youtubeIntroVideoTitle}
-                </span>
+                <span className="keio-video-facade-title">{videoTitle}</span>
                 <span className="keio-video-facade-sub">
-                  クリックして動画を再生（プライバシー保護モード）
+                  クリックして音声ありで再生（プライバシー保護モード）
                 </span>
               </button>
             )}
@@ -75,7 +94,7 @@ export function YouTubeIntroSection() {
                 慶桜学院 公式 YouTube チャンネルで最新動画をチェック
               </h3>
               <p className="keio-video-stage-desc">
-                学院の紹介動画や、系統学習・科学探究・キャリア探究（HATSUGA QUEST EDUCATION）の取り組みを順次公開していきます。ぜひチャンネル登録のうえご覧ください。
+                学院の紹介動画や、系統学習・科学探究・キャリア探究（HATSUGA QUEST EDUCATION）の取り組みを順次公開していきます。動画が公開されると、この枠に最新動画が自動で表示されます。
               </p>
               <div className="keio-lp-cta-group">
                 <a
@@ -94,7 +113,7 @@ export function YouTubeIntroSection() {
         {embedUrl && (
           <div className="keio-video-footer-bar">
             <span className="keio-video-footer-text">
-              他の動画・最新情報も公式チャンネルで公開中
+              最新の公開動画を自動表示中（他の動画も公式チャンネルへ）
             </span>
             <a
               href={SITE_LINKS.youtubeChannelUrl}

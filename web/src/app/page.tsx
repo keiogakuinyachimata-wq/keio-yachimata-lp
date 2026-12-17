@@ -1,6 +1,10 @@
 import { KeioLp } from "@/components/KeioLp";
 import { LP_DATA } from "@/data/lpData";
 import { SITE_LINKS } from "@/config/siteLinks";
+import { fetchLatestPublicYouTubeVideo } from "@/lib/youtubeFeed";
+
+// 15分ごとにサーバー側で再検証（YouTube へ動画が公開されたら自動反映）
+export const revalidate = 900;
 
 // 承認済み原稿（LP_DATA）のみから生成する静的な検索エンジン向け構造化データ
 function buildStructuredDataJson(): string {
@@ -41,8 +45,9 @@ function buildStructuredDataJson(): string {
   return JSON.stringify(structuredData).replace(/</g, "\\u003c");
 }
 
-export default function HomePage() {
+export default async function HomePage() {
   const jsonLd = buildStructuredDataJson();
+  const latestVideo = await fetchLatestPublicYouTubeVideo();
 
   return (
     <>
@@ -51,7 +56,7 @@ export default function HomePage() {
         // 静的定数 + Unicode エスケープ済みの構造化データのみ出力（外部入力なし）
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
-      <KeioLp />
+      <KeioLp latestVideo={latestVideo} />
     </>
   );
 }
