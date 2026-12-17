@@ -25,7 +25,7 @@ const securityHeaders = [
   {
     key: "Content-Security-Policy",
     value:
-      "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';",
+      "frame-ancestors 'none'; frame-src 'self' https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; object-src 'none';",
   },
 ];
 

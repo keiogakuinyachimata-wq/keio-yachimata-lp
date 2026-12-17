@@ -1,20 +1,32 @@
 /**
- * 慶桜学院HP 外部・内部リンク設定
+ * 慶桜学院HP 外部・内部リンク＆公式YouTube設定
  *
- * 将来 keio-system の体験申込ページや体験生用アカウントログイン URL を設定する際は、
- * ここに HTTPS URL を指定するだけで全 CTA ボタンに反映されます。
- * 未設定（null）の間はページ内の「体験・入塾までの流れ（#keio-flow）」へ誘導します。
+ * 将来 keio-system の体験申込ページや体験生用アカウントログイン URL、
+ * および公式 YouTube の紹介動画 ID を設定する際は、ここに指定するだけで全画面へ反映されます。
  */
 export interface SiteLinksConfig {
   /** 体験生用アカウント申込・相談 URL（例: "https://..."） */
   trialAccountApplyUrl: string | null;
   /** 体験生用アカウントログイン URL（例: "https://..."） */
   trialAccountLoginUrl: string | null;
+  /** 慶桜学院 公式 YouTube チャンネル URL */
+  youtubeChannelUrl: string;
+  /**
+   * 紹介動画の YouTube 動画 ID（11文字、例: "abc123XYZ_-"）
+   * ※動画が公開・確定したらここに ID を入れると、自動的にプライバシー強化埋め込みプレイヤーが表示されます。
+   */
+  youtubeIntroVideoId: string | null;
+  /** 紹介動画のタイトル（アクセシビリティ用 iframe title） */
+  youtubeIntroVideoTitle: string;
 }
 
 export const SITE_LINKS: SiteLinksConfig = {
   trialAccountApplyUrl: null,
   trialAccountLoginUrl: null,
+  youtubeChannelUrl:
+    "https://www.youtube.com/channel/UCCK7m1LNimaDDqa1YmM54ew",
+  youtubeIntroVideoId: null,
+  youtubeIntroVideoTitle: "理系・文系総合進学塾 慶桜学院 紹介動画",
 };
 
 /**
@@ -37,4 +49,17 @@ export function resolveSafeHref(
     // 不正 URL は安全にフォールバック
   }
   return { href: fallbackAnchor, isExternal: false };
+}
+
+/**
+ * YouTube 動画 ID の厳格なバリデーション（英数字・ハイフン・アンダースコア 11 文字のみ許可）。
+ * 不正文字列による埋め込み URL 改ざんを防止する。
+ */
+export function resolveSafeYouTubeEmbedUrl(videoId: string | null): string | null {
+  if (!videoId) return null;
+  const trimmed = videoId.trim();
+  if (!/^[A-Za-z0-9_-]{11}$/.test(trimmed)) {
+    return null;
+  }
+  return `https://www.youtube-nocookie.com/embed/${trimmed}?rel=0&modestbranding=1`;
 }

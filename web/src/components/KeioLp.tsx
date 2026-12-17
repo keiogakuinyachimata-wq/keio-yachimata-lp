@@ -5,6 +5,7 @@ import { LP_DATA, type AudienceKey } from "@/data/lpData";
 import { SITE_LINKS, resolveSafeHref } from "@/config/siteLinks";
 import { Hero3DStage } from "@/components/web3d/Hero3DStage";
 import { RevealSection } from "@/components/RevealSection";
+import { YouTubeIntroSection } from "@/components/YouTubeIntroSection";
 
 export function KeioLp() {
   const [audience, setAudience] = useState<AudienceKey>("student");
@@ -132,6 +133,28 @@ export function KeioLp() {
           </div>
         </section>
 
+        {/* ② 共感と壁（ストーリーブランディング：主役の不安を受け止める） */}
+        <RevealSection
+          id="keio-empathy"
+          className="keio-lp-section"
+          delayMs={20}
+        >
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">WE UNDERSTAND</span>
+            <h2 className="keio-lp-section-title">{data.empathyHeading}</h2>
+            <p className="keio-section-lead">{data.empathyLead}</p>
+          </div>
+          <div className="keio-empathy-grid">
+            {data.empathyItems.map((item) => (
+              <article key={item.tag} className="keio-empathy-card">
+                <span className="keio-empathy-tag">{item.tag}</span>
+                <p className="keio-empathy-worry">{item.worry}</p>
+                <p className="keio-empathy-answer">{item.guideAnswer}</p>
+              </article>
+            ))}
+          </div>
+        </RevealSection>
+
         {/* 八の字スパイラル学習カリキュラム 視覚ガイド（公式コースロゴ付き） */}
         <RevealSection className="keio-spiral-banner">
           <div className="keio-spiral-node">
@@ -239,6 +262,43 @@ export function KeioLp() {
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
+              </article>
+            ))}
+          </div>
+        </RevealSection>
+
+        {/* 公式 YouTube 紹介動画セクション */}
+        <YouTubeIntroSection />
+
+        {/* ⑤ 変化のビジョン（ストーリーブランディング：Before -> After） */}
+        <RevealSection
+          id="keio-vision"
+          className="keio-lp-section"
+          delayMs={45}
+        >
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">VISION OF CHANGE</span>
+            <h2 className="keio-lp-section-title">{data.visionHeading}</h2>
+            <p className="keio-section-lead">{data.visionLead}</p>
+          </div>
+          <div className="keio-vision-grid">
+            {data.visionItems.map((item) => (
+              <article key={item.beforeText} className="keio-vision-card">
+                <div className="keio-vision-before">
+                  <span className="keio-vision-badge keio-vision-badge--before">
+                    {item.beforeLabel}
+                  </span>
+                  <p>{item.beforeText}</p>
+                </div>
+                <div className="keio-vision-arrow" aria-hidden="true">
+                  ↓
+                </div>
+                <div className="keio-vision-after">
+                  <span className="keio-vision-badge keio-vision-badge--after">
+                    {item.afterLabel}
+                  </span>
+                  <p>{item.afterText}</p>
+                </div>
               </article>
             ))}
           </div>

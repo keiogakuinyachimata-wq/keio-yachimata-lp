@@ -26,6 +26,19 @@ export interface FlowStepItem {
   highlight?: string;
 }
 
+export interface EmpathyItem {
+  tag: string;
+  worry: string;
+  guideAnswer: string;
+}
+
+export interface VisionItem {
+  beforeLabel: string;
+  beforeText: string;
+  afterLabel: string;
+  afterText: string;
+}
+
 export interface AudienceContent {
   badge: string;
   heroTitle: string;
@@ -33,11 +46,17 @@ export interface AudienceContent {
   ctaPrimary: string;
   ctaSecondary: string;
   ctaNote: string;
+  empathyHeading: string;
+  empathyLead: string;
+  empathyItems: EmpathyItem[];
   featuresHeading: string;
   features: FeatureItem[];
   coursesHeading: string;
   coursesLead: string;
   courses: CourseItem[];
+  visionHeading: string;
+  visionLead: string;
+  visionItems: VisionItem[];
   flowHeading: string;
   flowLead: string;
   flowSteps: FlowStepItem[];
@@ -57,6 +76,29 @@ export const LP_DATA: Record<AudienceKey, AudienceContent> = {
     ctaSecondary: "慶桜学院の学びをのぞく",
     ctaNote:
       "※まずは体験生用アカウントで気軽に質問・相談からスタートできます",
+    empathyHeading: "こんなモヤモヤ、抱えていませんか？",
+    empathyLead:
+      "勉強や進路の悩みは、やる気が足りないからではなく「やり方」と「自分とのつながり」が見えていないだけかもしれません。",
+    empathyItems: [
+      {
+        tag: "つまずきの壁",
+        worry: "テスト前になっても、何から手をつければいいかわからない。",
+        guideAnswer:
+          "科学的学習法でつまずき箇所を整理し、自分のペースで解ける道筋を一緒に作ります。",
+      },
+      {
+        tag: "プレッシャーの壁",
+        worry: "塾に行くと宿題や厳しい管理ばかりで苦しくなりそう。",
+        guideAnswer:
+          "押し付けではなく、納得して進められる計画だから部活や学校生活とも両立できます。",
+      },
+      {
+        tag: "将来の壁",
+        worry: "まだ夢や志望学部が決まっていないのに、探究についていけるか不安。",
+        guideAnswer:
+          "最初から決まっていなくて大丈夫。問いを立てて調べる中で「好きの輪郭」が見つかります。",
+      },
+    ],
     featuresHeading: "生徒向け｜学びの3つの特徴",
     features: [
       {
@@ -111,6 +153,29 @@ export const LP_DATA: Record<AudienceKey, AudienceContent> = {
           "大学・学部の比較分析と自己理解で納得の進路選択",
           "総合型選抜・公募制学校型推薦で問われる思考力・表現力を養成",
         ],
+      },
+    ],
+    visionHeading: "慶桜学院の学びで広がる、3つの変化",
+    visionLead:
+      "基礎を固める「系統学習」と、興味を深める「探究学習」を行き来することで、日々の学び方と未来の見え方が少しずつ変わっていきます。",
+    visionItems: [
+      {
+        beforeLabel: "BEFORE",
+        beforeText: "「やらされる勉強」で、テストのたびに焦ってしまう",
+        afterLabel: "AFTER",
+        afterText: "自分のペースで「わかる・解けた」を実感し、学びの手応えがつかめる",
+      },
+      {
+        beforeLabel: "BEFORE",
+        beforeText: "将来や進路のことが漠然としていて、考えるのが怖い",
+        afterLabel: "AFTER",
+        afterText: "高校・大学・社会とのつながりを知り、自分の言葉で進路を描ける",
+      },
+      {
+        beforeLabel: "BEFORE",
+        beforeText: "答えを覚えるだけの暗記が退屈に感じてしまう",
+        afterLabel: "AFTER",
+        afterText: "「なんでだろう？」を形にする探究の面白さが、毎日の勉強につながる",
       },
     ],
     flowHeading: "体験・入塾までの流れ（専用アカウントで個別サポート）",
@@ -169,6 +234,29 @@ export const LP_DATA: Record<AudienceKey, AudienceContent> = {
     ctaSecondary: "カリキュラムの詳細を見る",
     ctaNote:
       "※体験生用アカウントで個別に事前相談・面談日程の調整が可能です（無理な勧誘はいたしません）",
+    empathyHeading: "保護者さまが感じやすい、3つのご不安に寄り添います",
+    empathyLead:
+      "入試方式の変化や学習習慣づくりなど、ご家庭だけで抱えがちな不安を整理し、お子さまに合う伴走の仕組みをご案内します。",
+    empathyItems: [
+      {
+        tag: "基礎学力への不安",
+        worry: "探究学習に力を入れると、定期テストや受験の基礎学力がおろそかにならないか心配。",
+        guideAnswer:
+          "科学的学習法による「系統学習」を土台に据え、探究と八の字スパイラルで両立させます。",
+      },
+      {
+        tag: "入試変化への不安",
+        worry: "一般選抜だけでなく総合型・学校推薦型選抜など、情報が多くて備え方がわからない。",
+        guideAnswer:
+          "従来の学力試験と、これからの総合型・推薦型で問われる思考力・表現力の双方に備えます。",
+      },
+      {
+        tag: "継続への不安",
+        worry: "マイペースな性格なので、厳しい詰め込み塾だと続かないかもしれない。",
+        guideAnswer:
+          "お子さまの生活リズムや八街市周辺からの通塾状況に合わせ、無理なく続けられる計画を設計します。",
+      },
+    ],
     featuresHeading: "保護者向け｜学びの3つの特徴",
     features: [
       {
@@ -223,6 +311,29 @@ export const LP_DATA: Record<AudienceKey, AudienceContent> = {
           "一般選抜にも耐えうる系統的な認知能力の徹底養成",
           "大学・学部比較や社会課題の探究を通じた一生役立つ力の育成",
         ],
+      },
+    ],
+    visionHeading: "慶桜学院の伴走で目指す、お子さまとご家庭の変化",
+    visionLead:
+      "テストの点数だけでなく、変化の激しい社会で自信を持って生き抜く力を、日々の丁寧な指導から育みます。",
+    visionItems: [
+      {
+        beforeLabel: "BEFORE",
+        beforeText: "毎日「勉強しなさい」と声をかけることに、ご家庭も疲れてしまう",
+        afterLabel: "AFTER",
+        afterText: "お子さま自身が納得して計画を立て、主体的に学びへ向かう姿勢が育つ",
+      },
+      {
+        beforeLabel: "BEFORE",
+        beforeText: "受験対策と将来のキャリア教育のバランスが見えず不安が残る",
+        afterLabel: "AFTER",
+        afterText: "基礎学力（系統学習）と探究力（探究学習）を両立し、進路の選択肢が広がる",
+      },
+      {
+        beforeLabel: "BEFORE",
+        beforeText: "子どもの強みや興味をどう伸ばせばよいか分からない",
+        afterLabel: "AFTER",
+        afterText: "キャリア探究を通じて自己理解を深め、自分の言葉で将来を語れるようになる",
       },
     ],
     flowHeading: "体験・ご入塾までの流れ（体験生用アカウントによる個別対応）",

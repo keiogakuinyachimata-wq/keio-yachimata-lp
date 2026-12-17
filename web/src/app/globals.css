@@ -320,6 +320,291 @@ body.keio-lp-body {
   color: var(--keio-muted);
 }
 
+/* ② 共感と壁セクション */
+.keio-empathy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.keio-empathy-card {
+  background: var(--keio-surface);
+  border: 1px solid var(--keio-border);
+  border-radius: var(--keio-radius);
+  padding: 20px;
+  box-shadow: var(--keio-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keio-empathy-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.keio-empathy-worry {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--keio-ink);
+  line-height: 1.55;
+}
+
+.keio-empathy-answer {
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--keio-border);
+  font-size: 13px;
+  color: var(--keio-primary);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* 公式 YouTube 紹介動画セクション */
+.keio-video-card {
+  background: var(--keio-surface);
+  border: 1px solid var(--keio-border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--keio-shadow);
+}
+
+.keio-video-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #09132b;
+}
+
+.keio-video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.keio-video-facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0b1633 0%, #1e3a8a 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+}
+
+.keio-video-play-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(220, 38, 38, 0.45);
+  transition: transform 0.2s ease;
+}
+
+.keio-video-facade:hover .keio-video-play-circle {
+  transform: scale(1.06);
+}
+
+.keio-video-facade-title {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.keio-video-facade-sub {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.keio-video-channel-stage {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 28px;
+  background: linear-gradient(135deg, #0b1633 0%, #162b63 60%, #1e3a8a 100%);
+  color: #ffffff;
+}
+
+.keio-video-stage-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.keio-video-stage-logo {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 4px;
+}
+
+.keio-video-live-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fef3c7;
+  background: rgba(245, 158, 11, 0.24);
+  border: 1px solid rgba(254, 243, 199, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.keio-video-stage-title {
+  margin: 0 0 10px;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.4;
+  font-weight: 800;
+}
+
+.keio-video-stage-desc {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: rgba(241, 245, 255, 0.9);
+}
+
+.keio-lp-btn--youtube {
+  background: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(220, 38, 38, 0.35);
+}
+
+.keio-lp-btn--youtube:hover {
+  background: #b91c1c;
+}
+
+.keio-video-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #f8faff;
+  border-top: 1px solid var(--keio-border);
+  font-size: 13px;
+}
+
+.keio-video-footer-text {
+  color: var(--keio-muted);
+  font-weight: 600;
+}
+
+.keio-video-channel-link {
+  color: var(--keio-primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.keio-video-channel-link:hover {
+  text-decoration: underline;
+}
+
+/* ⑤ 変化のビジョン（Before -> After） */
+.keio-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.keio-vision-card {
+  background: var(--keio-surface);
+  border: 1px solid var(--keio-border);
+  border-radius: var(--keio-radius);
+  padding: 20px;
+  box-shadow: var(--keio-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keio-vision-before,
+.keio-vision-after {
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.keio-vision-before {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.keio-vision-after {
+  background: linear-gradient(135deg, #eff6ff 0%, #fffbeb 100%);
+  border: 1px solid #bfdbfe;
+  flex: 1;
+}
+
+.keio-vision-before p,
+.keio-vision-after p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.keio-vision-before p {
+  color: var(--keio-muted);
+}
+
+.keio-vision-after p {
+  color: var(--keio-ink);
+  font-weight: 700;
+}
+
+.keio-vision-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.keio-vision-badge--before {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.keio-vision-badge--after {
+  background: var(--keio-primary);
+  color: #ffffff;
+}
+
+.keio-vision-arrow {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: #2563eb;
+  line-height: 1;
+}
+
 /* 八の字スパイラル視覚バナー */
 .keio-spiral-banner {
   display: grid;
@@ -846,7 +1131,10 @@ body.keio-lp-body {
 
   .keio-lp-grid,
   .keio-course-grid,
-  .keio-flow-grid {
+  .keio-flow-grid,
+  .keio-empathy-grid,
+  .keio-vision-grid,
+  .keio-video-channel-stage {
     grid-template-columns: 1fr;
   }
 
