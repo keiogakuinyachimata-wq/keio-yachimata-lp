@@ -128,6 +128,7 @@ export function KeioLp() {
                 {data.ctaSecondary}
               </a>
             </div>
+            <p className="keio-cta-note keio-cta-note--hero">{data.ctaNote}</p>
           </div>
         </section>
 
@@ -338,6 +339,9 @@ export function KeioLp() {
                   : "生徒向けのご案内を見る"}
               </button>
             </div>
+            <p className="keio-cta-note keio-cta-note--bottom">
+              {data.ctaNote}
+            </p>
           </div>
         </RevealSection>
       </main>

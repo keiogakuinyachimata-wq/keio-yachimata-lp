@@ -32,6 +32,7 @@ export interface AudienceContent {
   heroSub: string;
   ctaPrimary: string;
   ctaSecondary: string;
+  ctaNote: string;
   featuresHeading: string;
   features: FeatureItem[];
   coursesHeading: string;
@@ -54,6 +55,8 @@ export const LP_DATA: Record<AudienceKey, AudienceContent> = {
       "基礎をしっかり固める「系統学習」と、気になるテーマを深く掘り下げる「探究学習」を行き来しながら、学校のテストも、自分の進路や生き方も、自分のペースで切り拓く力を育てます。",
     ctaPrimary: "まずは体験・相談してみる",
     ctaSecondary: "慶桜学院の学びをのぞく",
+    ctaNote:
+      "※まずは体験生用アカウントで気軽に質問・相談からスタートできます",
     featuresHeading: "生徒向け｜学びの3つの特徴",
     features: [
       {
@@ -164,6 +167,8 @@ export const LP_DATA: Record<AudienceKey, AudienceContent> = {
       "八街市など地域の学びを支えながら、科学的学習法による「系統学習」と、科学的探究・キャリア探究を連動させた「八の字スパイラル学習カリキュラム」で、従来の学力も総合型・学校推薦型選抜で問われる力も着実に養成します。",
     ctaPrimary: "学習相談・説明を申し込む",
     ctaSecondary: "カリキュラムの詳細を見る",
+    ctaNote:
+      "※体験生用アカウントで個別に事前相談・面談日程の調整が可能です（無理な勧誘はいたしません）",
     featuresHeading: "保護者向け｜学びの3つの特徴",
     features: [
       {
