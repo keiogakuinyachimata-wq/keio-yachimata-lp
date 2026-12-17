@@ -15,6 +15,8 @@ const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 
 function getCategoryClass(category: ExamEvent["category"]): string {
   switch (category) {
+    case "入試本番":
+      return "keio-cal-tone--exam";
     case "中学 定期・実力":
       return "keio-cal-tone--jhs";
     case "高校 定期・模試":
@@ -22,6 +24,46 @@ function getCategoryClass(category: ExamEvent["category"]): string {
     case "予備校・外部模試":
       return "keio-cal-tone--prep";
   }
+}
+
+/** 日本時間（Asia/Tokyo）基準で「YYYY-MM-DD」を取得（SSR/クライアント一致） */
+function getTodayJstKey(): string {
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+/** YYYY-MM-DD 同士の日数差（target - base）を算出 */
+function diffDays(baseKey: string, targetKey: string): number {
+  const [by, bm, bd] = baseKey.split("-").map(Number);
+  const [ty, tm, td] = targetKey.split("-").map(Number);
+  const baseUtc = Date.UTC(by, bm - 1, bd);
+  const targetUtc = Date.UTC(ty, tm - 1, td);
+  return Math.round((targetUtc - baseUtc) / 86_400_000);
+}
+
+function getCountdownBadge(
+  todayKey: string,
+  startKey: string,
+  endKey?: string
+): { label: string; daysLeft: number | null; tone: "soon" | "future" | "today" | "past" } {
+  const daysToStart = diffDays(todayKey, startKey);
+  if (daysToStart > 0) {
+    return {
+      label: `あと${daysToStart}日`,
+      daysLeft: daysToStart,
+      tone: daysToStart <= 31 ? "soon" : "future",
+    };
+  }
+  const effectiveEnd = endKey ?? startKey;
+  const daysToEnd = diffDays(todayKey, effectiveEnd);
+  if (daysToEnd >= 0) {
+    return { label: "本日 本番", daysLeft: 0, tone: "today" };
+  }
+  return { label: "実施済み", daysLeft: null, tone: "past" };
 }
 
 function formatDateKey(year: number, monthIndex: number, day: number): string {
@@ -59,19 +101,34 @@ function isEventInMonth(
 }
 
 export function ExamCalendarSection() {
-  const initialDate = new Date();
-  const [currentYear, setCurrentYear] = useState<number>(
-    initialDate.getFullYear()
-  );
-  const [currentMonth, setCurrentMonth] = useState<number>(
-    initialDate.getMonth()
-  );
+  const todayJstKey = getTodayJstKey();
+  const [todayYear, todayMonth] = todayJstKey.split("-").map(Number);
+  const [currentYear, setCurrentYear] = useState<number>(todayYear);
+  const [currentMonth, setCurrentMonth] = useState<number>(todayMonth - 1);
   const [selectedCategory, setSelectedCategory] =
     useState<ExamCategory>("すべて");
   const [selectedJhsSchool, setSelectedJhsSchool] =
     useState<JhsSchoolFilter>("すべての中学校");
   const [viewMode, setViewMode] = useState<"calendar" | "list">("calendar");
   const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
+
+  // カウントダウン対象（千葉県公立高校入試・共通テスト・国公立二次［前・中・後］）
+  const countdownEvents = useMemo(
+    () =>
+      EXAM_CALENDAR_EVENTS.filter((e) => e.isCountdownTarget).sort((a, b) =>
+        a.date.localeCompare(b.date)
+      ),
+    []
+  );
+
+  const handleJumpToEvent = (ev: ExamEvent) => {
+    const [y, m] = ev.date.split("-").map(Number);
+    setViewMode("calendar");
+    setSelectedCategory("すべて");
+    setCurrentYear(y);
+    setCurrentMonth(m - 1);
+    setSelectedDateKey(ev.date);
+  };
 
   const filteredEvents = useMemo(() => {
     const byCategory =
@@ -154,9 +211,9 @@ export function ExamCalendarSection() {
   };
 
   const handleGoToday = () => {
-    const now = new Date();
-    setCurrentYear(now.getFullYear());
-    setCurrentMonth(now.getMonth());
+    const [y, m] = getTodayJstKey().split("-").map(Number);
+    setCurrentYear(y);
+    setCurrentMonth(m - 1);
     setSelectedDateKey(null);
   };
 
@@ -173,11 +230,64 @@ export function ExamCalendarSection() {
       <div className="keio-section-head">
         <span className="keio-section-eyebrow">EXAM & MOCK CALENDAR</span>
         <h2 id="lp-calendar-heading" className="keio-lp-section-title">
-          定期テスト・実力テスト・模試カレンダー
+          入試本番・定期テスト・模試カレンダー
         </h2>
         <p className="keio-section-lead">
-          八街市内の中学校（定期・実力テスト）、近隣高校の定期考査・校内模試、大手予備校・外部模試の日程をまとめて確認できます。
+          千葉県公立高校入試・大学入試（共通テスト／国公立二次［前・中・後］）、八街市内の中学校定期・実力テスト、近隣高校・予備校模試の日程と本番までの残り日数をひと目で確認できます。
         </p>
+      </div>
+
+      {/* 入試本番カウントダウンボード（日本時間基準で毎日自動更新） */}
+      <div
+        className="keio-countdown-board"
+        role="region"
+        aria-label="主要入試 本番カウントダウン"
+      >
+        <div className="keio-countdown-head">
+          <span className="keio-countdown-eyebrow">ENTRANCE EXAM COUNTDOWN</span>
+          <span className="keio-countdown-today">
+            本日：{formatDisplayDate(todayJstKey)} 時点
+          </span>
+        </div>
+        <div className="keio-countdown-grid">
+          {countdownEvents.map((ev) => {
+            const cd = getCountdownBadge(todayJstKey, ev.date, ev.endDate);
+            return (
+              <button
+                key={ev.id}
+                type="button"
+                className={`keio-countdown-card keio-countdown-card--${cd.tone}`}
+                onClick={() => handleJumpToEvent(ev)}
+                aria-label={`${ev.shortTitle ?? ev.title}（${formatDisplayDate(
+                  ev.date,
+                  ev.endDate
+                )}）：${cd.label}。クリックでカレンダーを表示`}
+              >
+                <span className="keio-countdown-name">
+                  {ev.shortTitle ?? ev.title}
+                </span>
+                <span className="keio-countdown-value">
+                  {cd.daysLeft !== null && cd.daysLeft > 0 ? (
+                    <>
+                      <span className="keio-countdown-prefix">本番まであと</span>
+                      <strong className="keio-countdown-num">
+                        {cd.daysLeft}
+                      </strong>
+                      <span className="keio-countdown-unit">日</span>
+                    </>
+                  ) : (
+                    <strong className="keio-countdown-status-text">
+                      {cd.label}
+                    </strong>
+                  )}
+                </span>
+                <span className="keio-countdown-date">
+                  {formatDisplayDate(ev.date, ev.endDate)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* フィルタ＆表示切替コントロール */}
@@ -275,7 +385,7 @@ export function ExamCalendarSection() {
 
       {/* 凡例＆注意書き */}
       <p className="keio-cal-disclaimer">
-        ※「確定」は各中学校公式ホームページ公開の令和8年度年間行事予定表に基づく日程です（八街南中学校の通年予定表は公式Web未公開のため4月分のみ反映）。行事予定は変更される場合があるため、最新の学校だより・テスト範囲表もあわせてご確認ください。「目安・要確認」は例年の実施時期に基づく参考枠です。
+        ※「確定」は千葉県教育委員会・大学入試センター・文部科学省および各中学校公式ホームページ公開の予定表に基づく日程です（八街南中学校の通年予定表は公式Web未公開のため4月分のみ反映）。国公立大学二次試験は大学・学部により日程が異なる場合があるため、最新の募集要項・学校だよりもあわせてご確認ください。「目安・要確認」は例年の実施時期に基づく参考枠です。
       </p>
 
       {viewMode === "calendar" ? (
@@ -402,40 +512,54 @@ export function ExamCalendarSection() {
 
             {displayedMonthEvents.length > 0 ? (
               <ul className="keio-cal-event-list">
-                {displayedMonthEvents.map((ev) => (
-                  <li key={ev.id} className="keio-cal-event-card">
-                    <div className="keio-cal-event-meta">
-                      <span
-                        className={`keio-cal-badge ${getCategoryClass(
-                          ev.category
-                        )}`}
-                      >
-                        {ev.category}
-                      </span>
-                      <span
-                        className={`keio-cal-status ${
-                          ev.status === "confirmed"
-                            ? "is-confirmed"
-                            : "is-tentative"
-                        }`}
-                      >
-                        {ev.status === "confirmed" ? "確定" : "目安・要確認"}
-                      </span>
-                      <span className="keio-cal-event-date">
-                        {formatDisplayDate(ev.date, ev.endDate)}
-                      </span>
-                    </div>
-                    <h4 className="keio-cal-event-title">{ev.title}</h4>
-                    <p className="keio-cal-event-org">
-                      対象：{ev.targetGrades} ／ {ev.schoolOrOrg}
-                    </p>
-                    {ev.advice && (
-                      <p className="keio-cal-event-advice">
-                        対策メモ：{ev.advice}
+                {displayedMonthEvents.map((ev) => {
+                  const cd = getCountdownBadge(
+                    todayJstKey,
+                    ev.date,
+                    ev.endDate
+                  );
+                  return (
+                    <li key={ev.id} className="keio-cal-event-card">
+                      <div className="keio-cal-event-meta">
+                        <span
+                          className={`keio-cal-badge ${getCategoryClass(
+                            ev.category
+                          )}`}
+                        >
+                          {ev.category}
+                        </span>
+                        <span
+                          className={`keio-cal-status ${
+                            ev.status === "confirmed"
+                              ? "is-confirmed"
+                              : "is-tentative"
+                          }`}
+                        >
+                          {ev.status === "confirmed" ? "確定" : "目安・要確認"}
+                        </span>
+                        {cd.tone !== "past" && (
+                          <span
+                            className={`keio-cal-days-badge keio-cal-days-badge--${cd.tone}`}
+                          >
+                            {cd.label}
+                          </span>
+                        )}
+                        <span className="keio-cal-event-date">
+                          {formatDisplayDate(ev.date, ev.endDate)}
+                        </span>
+                      </div>
+                      <h4 className="keio-cal-event-title">{ev.title}</h4>
+                      <p className="keio-cal-event-org">
+                        対象：{ev.targetGrades} ／ {ev.schoolOrOrg}
                       </p>
-                    )}
-                  </li>
-                ))}
+                      {ev.advice && (
+                        <p className="keio-cal-event-advice">
+                          対策メモ：{ev.advice}
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <p className="keio-cal-empty-text">
@@ -453,40 +577,54 @@ export function ExamCalendarSection() {
             <div key={monthLabel} className="keio-cal-annual-group">
               <h3 className="keio-cal-annual-month">{monthLabel}</h3>
               <ul className="keio-cal-event-list">
-                {events.map((ev) => (
-                  <li key={ev.id} className="keio-cal-event-card">
-                    <div className="keio-cal-event-meta">
-                      <span
-                        className={`keio-cal-badge ${getCategoryClass(
-                          ev.category
-                        )}`}
-                      >
-                        {ev.category}
-                      </span>
-                      <span
-                        className={`keio-cal-status ${
-                          ev.status === "confirmed"
-                            ? "is-confirmed"
-                            : "is-tentative"
-                        }`}
-                      >
-                        {ev.status === "confirmed" ? "確定" : "目安・要確認"}
-                      </span>
-                      <span className="keio-cal-event-date">
-                        {formatDisplayDate(ev.date, ev.endDate)}
-                      </span>
-                    </div>
-                    <h4 className="keio-cal-event-title">{ev.title}</h4>
-                    <p className="keio-cal-event-org">
-                      対象：{ev.targetGrades} ／ {ev.schoolOrOrg}
-                    </p>
-                    {ev.advice && (
-                      <p className="keio-cal-event-advice">
-                        対策メモ：{ev.advice}
+                {events.map((ev) => {
+                  const cd = getCountdownBadge(
+                    todayJstKey,
+                    ev.date,
+                    ev.endDate
+                  );
+                  return (
+                    <li key={ev.id} className="keio-cal-event-card">
+                      <div className="keio-cal-event-meta">
+                        <span
+                          className={`keio-cal-badge ${getCategoryClass(
+                            ev.category
+                          )}`}
+                        >
+                          {ev.category}
+                        </span>
+                        <span
+                          className={`keio-cal-status ${
+                            ev.status === "confirmed"
+                              ? "is-confirmed"
+                              : "is-tentative"
+                          }`}
+                        >
+                          {ev.status === "confirmed" ? "確定" : "目安・要確認"}
+                        </span>
+                        {cd.tone !== "past" && (
+                          <span
+                            className={`keio-cal-days-badge keio-cal-days-badge--${cd.tone}`}
+                          >
+                            {cd.label}
+                          </span>
+                        )}
+                        <span className="keio-cal-event-date">
+                          {formatDisplayDate(ev.date, ev.endDate)}
+                        </span>
+                      </div>
+                      <h4 className="keio-cal-event-title">{ev.title}</h4>
+                      <p className="keio-cal-event-org">
+                        対象：{ev.targetGrades} ／ {ev.schoolOrOrg}
                       </p>
-                    )}
-                  </li>
-                ))}
+                      {ev.advice && (
+                        <p className="keio-cal-event-advice">
+                          対策メモ：{ev.advice}
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

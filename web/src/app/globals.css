@@ -758,6 +758,157 @@ body.keio-lp-body {
   margin: 0;
 }
 
+/* 入試本番カウントダウンボード */
+.keio-countdown-board {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(9, 19, 43, 0.96) 0%,
+    rgba(20, 38, 87, 0.96) 58%,
+    rgba(30, 58, 138, 0.95) 100%
+  );
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 44px rgba(9, 19, 43, 0.18);
+}
+
+.keio-countdown-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.keio-countdown-eyebrow {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--keio-accent-soft);
+}
+
+.keio-countdown-today {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(241, 245, 255, 0.88);
+}
+
+.keio-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.keio-countdown-card {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.keio-countdown-card:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(254, 243, 199, 0.55);
+}
+
+.keio-countdown-card:focus-visible {
+  outline: 3px solid var(--keio-accent);
+  outline-offset: 2px;
+}
+
+.keio-countdown-card--soon,
+.keio-countdown-card--today {
+  border-color: rgba(251, 191, 36, 0.65);
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.keio-countdown-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.keio-countdown-value {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.keio-countdown-prefix,
+.keio-countdown-unit {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(241, 245, 255, 0.85);
+}
+
+.keio-countdown-num {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.keio-countdown-status-text {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.keio-countdown-date {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.keio-cal-tone--exam.keio-cal-dot {
+  background: #e11d48;
+}
+
+.keio-cal-tone--exam.keio-cal-pill,
+.keio-cal-tone--exam.keio-cal-badge {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.keio-cal-days-badge {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.keio-cal-days-badge--soon,
+.keio-cal-days-badge--today {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.keio-cal-days-badge--future {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
 /* 定期テスト・実力テスト・模試カレンダー */
 .keio-cal-toolbar {
   display: flex;
@@ -2327,8 +2478,20 @@ body.keio-lp-body {
     display: none;
   }
 
+  .keio-cal-tone--exam.keio-cal-pill {
+    background: #e11d48;
+  }
+
   .keio-cal-tone--jhs.keio-cal-pill {
     background: #2563eb;
+  }
+
+  .keio-countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .keio-countdown-board {
+    padding: 16px 14px;
   }
 
   .keio-cal-tone--hs.keio-cal-pill {

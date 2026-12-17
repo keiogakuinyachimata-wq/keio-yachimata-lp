@@ -9,6 +9,7 @@
 
 export type ExamCategory =
   | "すべて"
+  | "入試本番"
   | "中学 定期・実力"
   | "高校 定期・模試"
   | "予備校・外部模試";
@@ -29,6 +30,10 @@ export interface ExamEvent {
   /** YYYY-MM-DD（複数日にわたるテストの終了日・任意） */
   endDate?: string;
   title: string;
+  /** カウントダウンボード用の短縮タイトル（任意） */
+  shortTitle?: string;
+  /** カウントダウンボードに表示する主要入試かどうか */
+  isCountdownTarget?: boolean;
   category: Exclude<ExamCategory, "すべて">;
   /** 中学校別フィルタ用タグ（中学校イベントのみ設定） */
   jhsSchool?: Exclude<JhsSchoolFilter, "すべての中学校">;
@@ -41,6 +46,7 @@ export interface ExamEvent {
 
 export const EXAM_CATEGORIES: ExamCategory[] = [
   "すべて",
+  "入試本番",
   "中学 定期・実力",
   "高校 定期・模試",
   "予備校・外部模試",
@@ -465,6 +471,92 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     targetGrades: "高3・高卒",
     status: "tentative",
     advice: "本番と同じ時間配分・マーク形式の最終リハーサルとして受験します。",
+  },
+
+  // ================================================================
+  // 2027年1月〜3月（令和9年度 千葉県公立高校入試・大学入試 公式確定日程）
+  // 出典：千葉県教育委員会 / 大学入試センター / 文部科学省
+  // ================================================================
+  {
+    id: "r9-univ-kyotsu",
+    date: "2027-01-16",
+    endDate: "2027-01-17",
+    title: "令和9年度 大学入学共通テスト（本試験）",
+    shortTitle: "大学入学共通テスト",
+    isCountdownTarget: true,
+    category: "入試本番",
+    schoolOrOrg: "大学入試センター（公式発表）",
+    targetGrades: "高3・既卒",
+    status: "confirmed",
+    advice: "直前期は時間配分とマークミス防止を徹底し、本番リズムに合わせて朝型へ整えましょう。",
+  },
+  {
+    id: "r9-univ-kyotsu-makeup",
+    date: "2027-01-23",
+    endDate: "2027-01-24",
+    title: "令和9年度 大学入学共通テスト（追・再試験）",
+    category: "入試本番",
+    schoolOrOrg: "大学入試センター（公式発表）",
+    targetGrades: "高3・既卒",
+    status: "confirmed",
+  },
+  {
+    id: "r9-chiba-hs-exam",
+    date: "2027-02-16",
+    endDate: "2027-02-17",
+    title: "令和9年度 千葉県公立高校入試（本検査）",
+    shortTitle: "千葉県公立高校入試",
+    isCountdownTarget: true,
+    category: "入試本番",
+    schoolOrOrg: "千葉県教育委員会（公式発表）",
+    targetGrades: "中3",
+    status: "confirmed",
+    advice: "過去問演習とリスニング・記述対策の総仕上げ。出願（2/2〜4）・志願変更（2/9〜10）日程も要確認。",
+  },
+  {
+    id: "r9-univ-nat-zenki",
+    date: "2027-02-25",
+    title: "令和9年度 国公立大学 二次試験（前期日程）",
+    shortTitle: "国公立二次［前期］",
+    isCountdownTarget: true,
+    category: "入試本番",
+    schoolOrOrg: "文部科学省（2月25日以降・各大学日程）",
+    targetGrades: "高3・既卒",
+    status: "confirmed",
+    advice: "共通テスト後は志望大学の過去問と記述・論述対策に集中します。各大学の募集要項も必ずご確認ください。",
+  },
+  {
+    id: "r9-chiba-hs-result",
+    date: "2027-03-02",
+    title: "千葉県公立高校入試 入学許可候補者発表（合格発表）",
+    category: "入試本番",
+    schoolOrOrg: "千葉県教育委員会（午前9時発表）",
+    targetGrades: "中3",
+    status: "confirmed",
+  },
+  {
+    id: "r9-univ-pub-chuki",
+    date: "2027-03-08",
+    title: "令和9年度 公立大学 二次試験（中期日程）",
+    shortTitle: "国公立二次［中期］",
+    isCountdownTarget: true,
+    category: "入試本番",
+    schoolOrOrg: "文部科学省（3月8日以降・実施大学日程）",
+    targetGrades: "高3・既卒",
+    status: "confirmed",
+    advice: "公立大学中期日程の出願・受験校ごとの出題傾向を早めに確認しましょう。",
+  },
+  {
+    id: "r9-univ-nat-koki",
+    date: "2027-03-12",
+    title: "令和9年度 国公立大学 二次試験（後期日程）",
+    shortTitle: "国公立二次［後期］",
+    isCountdownTarget: true,
+    category: "入試本番",
+    schoolOrOrg: "文部科学省（3月12日以降・各大学日程）",
+    targetGrades: "高3・既卒",
+    status: "confirmed",
+    advice: "小論文・面接・総合問題など、後期日程特有の配点・出題形式への準備を進めましょう。",
   },
 
   // ================================================================
