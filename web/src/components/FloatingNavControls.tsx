@@ -10,7 +10,7 @@ interface SectionNavItem {
 const SECTION_ITEMS: SectionNavItem[] = [
   { id: "keio-empathy", label: "こんなお悩み・不安に" },
   { id: "keio-quick-info", label: "基本情報・指導方針" },
-  { id: "keio-spiral", label: "八の字カリキュラム" },
+  { id: "keio-spiral", label: "四つ葉スパイラル" },
   { id: "keio-formats", label: "指導形態・サポート" },
   { id: "keio-tuition", label: "授業料一覧" },
   { id: "keio-exam-calendar", label: "テスト・入試日程" },
@@ -166,19 +166,19 @@ export function FloatingNavControls() {
           <span className="keio-sp-bottom-sub" aria-hidden="true">
             ¥
           </span>
-          <span>料金</span>
-        </a>
-        <a href="#keio-formats" className="keio-sp-bottom-btn">
-          <span className="keio-sp-bottom-sub" aria-hidden="true">
-            ◎
-          </span>
-          <span>コース</span>
+          <span>料金・コース</span>
         </a>
         <a href="#keio-exam-calendar" className="keio-sp-bottom-btn">
           <span className="keio-sp-bottom-sub" aria-hidden="true">
-            暦
+            時
           </span>
-          <span>日程・お知らせ</span>
+          <span>時間帯</span>
+        </a>
+        <a href="#keio-notices" className="keio-sp-bottom-btn">
+          <span className="keio-sp-bottom-sub" aria-hidden="true">
+            知
+          </span>
+          <span>お知らせ</span>
         </a>
         <a
           href="#keio-access"

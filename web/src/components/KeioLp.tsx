@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { LP_DATA, type AudienceKey } from "@/data/lpData";
 import { SITE_LINKS, resolveSafeHref } from "@/config/siteLinks";
-import { Hero3DStage } from "@/components/web3d/Hero3DStage";
 import { RevealSection } from "@/components/RevealSection";
 import { YouTubeIntroSection } from "@/components/YouTubeIntroSection";
 import { NoticesBulletinSection } from "@/components/NoticesBulletinSection";
@@ -71,6 +70,26 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               </span>
             </div>
           </div>
+
+          {/* 上部ヘッダー主要4大項目（PC表示・どこからでも選べる導線①） */}
+          <nav className="keio-header-nav" aria-label="主要メニュー">
+            <a href="#keio-tuition" className="keio-header-nav-link">
+              料金・コース
+            </a>
+            <a href="#keio-exam-calendar" className="keio-header-nav-link">
+              時間帯・日程
+            </a>
+            <a href="#keio-notices" className="keio-header-nav-link">
+              お知らせ
+            </a>
+            <a
+              href="#keio-access"
+              className="keio-header-nav-link keio-header-nav-link--cta"
+            >
+              体験・相談
+            </a>
+          </nav>
+
           <div className="keio-lp-tabs" role="tablist">
             <button
               id="tab-student"
@@ -104,55 +123,181 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           <span className="keio-spiral-rail-progress" />
         </div>
 
-        {/* ダイナミック Web3D ヒーローセクション */}
-        <section className="keio-lp-hero" aria-live="polite">
-          <Hero3DStage audience={audience} />
-          <div className="keio-hero-scrim" aria-hidden="true" />
-          <div className="keio-hero-content">
-            <div className="keio-hero-badges">
-              <span id="lp-badge" className="keio-lp-badge">
-                {data.badge}
-              </span>
-              <span className="keio-hero-cert-pill">
-                全国学習塾協会 学習塾認証AAA（{SITE_LINKS.certificationNumber}）取得
-              </span>
-            </div>
-            <h1
-              id="lp-hero-title"
-              ref={titleRef}
-              className="keio-lp-hero-title"
-              tabIndex={-1}
-            >
-              {data.heroTitle}
-            </h1>
-            <p id="lp-hero-sub" className="keio-lp-hero-sub">
-              {data.heroSub}
-            </p>
-            <div className="keio-lp-cta-group">
-              <a
-                id="lp-cta-primary"
-                className="keio-lp-btn keio-lp-btn--primary"
-                href={primaryCtaLink.href}
-                target={primaryCtaLink.isExternal ? "_blank" : undefined}
-                rel={
-                  primaryCtaLink.isExternal ? "noopener noreferrer" : undefined
-                }
-                data-section="flow"
+        {/* ファーストビュー：人の温度感（講師伴走）× 生徒モヤモヤ・保護者3不安の二者導線 */}
+        <section
+          className="keio-lp-hero keio-lp-hero--editorial"
+          aria-live="polite"
+        >
+          <div className="keio-fv-grid">
+            <div className="keio-fv-copy">
+              <div className="keio-hero-badges">
+                <span id="lp-badge" className="keio-fv-badge">
+                  {data.badge}
+                </span>
+                <span className="keio-fv-cert-pill">
+                  全国学習塾協会 学習塾認証AAA（{SITE_LINKS.certificationNumber}）
+                </span>
+              </div>
+
+              <h1
+                id="lp-hero-title"
+                ref={titleRef}
+                className="keio-fv-title"
+                tabIndex={-1}
               >
-                {data.ctaPrimary}
-              </a>
-              <a
-                id="lp-cta-secondary"
-                className="keio-lp-btn keio-lp-btn--secondary"
-                href="#keio-courses"
-                data-section="courses"
+                {audience === "student"
+                  ? "「勉強しなきゃ」と思うのに手が止まる。そのモヤモヤ、一緒にほどきませんか。"
+                  : "月謝・通塾時間・わが子に合うか――保護者さまの3つの不安に、透明にお応えします。"}
+              </h1>
+
+              <p id="lp-hero-sub" className="keio-fv-sub">
+                {audience === "student"
+                  ? "何から手をつければいいかわからない日も大丈夫。講師が隣で伴走し、「わかる」を「自分で解ける」まで一緒に積み上げます。"
+                  : "小・中・高の税込授業料を全公開。無料送迎バス・毎日開放の自習室・3つの指導形態で、お子さまのペースとご家庭の生活リズムを支えます。"}
+              </p>
+
+              {/* 二者導線クイック切替（生徒のモヤモヤ／保護者の3つの不安） */}
+              <div
+                className="keio-fv-path-switch"
+                role="group"
+                aria-label="生徒・保護者別の入口切替"
               >
-                {data.ctaSecondary}
-              </a>
+                <button
+                  type="button"
+                  className={`keio-fv-path-btn ${
+                    audience === "student" ? "is-active" : ""
+                  }`}
+                  onClick={() => handleSelectAudience("student")}
+                >
+                  <span className="keio-fv-path-kicker">生徒の方へ</span>
+                  <span className="keio-fv-path-label">
+                    手が止まる・テストが不安
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`keio-fv-path-btn ${
+                    audience === "parent" ? "is-active" : ""
+                  }`}
+                  onClick={() => handleSelectAudience("parent")}
+                >
+                  <span className="keio-fv-path-kicker">保護者の方へ</span>
+                  <span className="keio-fv-path-label">
+                    費用・通塾時間・相性を確認
+                  </span>
+                </button>
+              </div>
+
+              <div className="keio-lp-cta-group">
+                <a
+                  id="lp-cta-primary"
+                  className="keio-lp-btn keio-lp-btn--primary keio-tap-feedback"
+                  href={primaryCtaLink.href}
+                  target={primaryCtaLink.isExternal ? "_blank" : undefined}
+                  rel={
+                    primaryCtaLink.isExternal ? "noopener noreferrer" : undefined
+                  }
+                  data-section="flow"
+                >
+                  {data.ctaPrimary}
+                </a>
+                <a
+                  id="lp-cta-secondary"
+                  className="keio-lp-btn keio-lp-btn--ghost-dark keio-tap-feedback"
+                  href="#keio-tuition"
+                  data-section="tuition"
+                >
+                  授業料・コースを見る
+                </a>
+              </div>
+              <p className="keio-fv-note">{data.ctaNote}</p>
             </div>
-            <p className="keio-cta-note keio-cta-note--hero">{data.ctaNote}</p>
+
+            <figure className="keio-fv-media">
+              <img
+                src="/images/editorial/hero-mentoring.webp"
+                alt="慶桜学院の教室で、講師が生徒のノートを見ながら笑顔で伴走指導している様子"
+                width={1024}
+                height={768}
+                className="keio-fv-img"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+              <figcaption className="keio-fv-caption">
+                一人ひとりの隣で、「わかる」から「自分で解ける」まで伴走します（教室イメージ）
+              </figcaption>
+            </figure>
           </div>
         </section>
+
+        {/* FV直後：基本情報クイックカード（料金・授業時間帯・コース・最新のお知らせへ最短到達） */}
+        <RevealSection id="keio-quick-info" className="keio-lp-section keio-quick-info-top">
+          <div className="keio-quick-info-head">
+            <span className="keio-section-eyebrow">QUICK GUIDE</span>
+            <h2 className="keio-quick-info-heading">
+              まずは知りたい4つの基本情報
+            </h2>
+          </div>
+
+          <div className="keio-quick-info-grid">
+            <a
+              href="#keio-tuition"
+              className="keio-quick-info-card keio-tap-feedback"
+            >
+              <span className="keio-quick-info-kicker">01 / 料金の目安</span>
+              <h3 className="keio-quick-info-title">
+                小・中・高の税込月謝を全公開
+              </h3>
+              <p className="keio-quick-info-text">
+                HP経由なら入塾費用無料・通常授業料5%引き。無料体験（最大6回）から試せます。
+              </p>
+              <span className="keio-quick-info-link">授業料一覧を見る →</span>
+            </a>
+
+            <a
+              href="#keio-exam-calendar"
+              className="keio-quick-info-card keio-tap-feedback"
+            >
+              <span className="keio-quick-info-kicker">02 / 授業時間帯・日程</span>
+              <h3 className="keio-quick-info-title">
+                テスト対策・無料送迎・自習室
+              </h3>
+              <p className="keio-quick-info-text">
+                定期テスト対策は土日8:55〜17:05（全4日間）。自習室は毎日開放・無料送迎バス完備。
+              </p>
+              <span className="keio-quick-info-link">日程・時間帯を見る →</span>
+            </a>
+
+            <a
+              href="#keio-formats"
+              className="keio-quick-info-card keio-tap-feedback"
+            >
+              <span className="keio-quick-info-kicker">03 / コース・指導形態</span>
+              <h3 className="keio-quick-info-title">
+                個人・個別・少人数の3タイプ
+              </h3>
+              <p className="keio-quick-info-text">
+                完全1対1・個別（1:2〜3）・少人数（1:4〜10）。性格や目標に合わせて選べます。
+              </p>
+              <span className="keio-quick-info-link">指導形態を見る →</span>
+            </a>
+
+            <a
+              href="#keio-notices"
+              className="keio-quick-info-card keio-tap-feedback"
+            >
+              <span className="keio-quick-info-kicker">04 / 最新のお知らせ</span>
+              <h3 className="keio-quick-info-title">
+                講習・テスト対策・模試のご案内
+              </h3>
+              <p className="keio-quick-info-text">
+                八街エリアの中学校定期テスト対策講座や季節講習、模試日程を最新順で掲載中。
+              </p>
+              <span className="keio-quick-info-link">お知らせを見る →</span>
+            </a>
+          </div>
+        </RevealSection>
 
         {/* ページ内クイックナビゲーション（横スクロールなし・メニューボタン一覧） */}
         <nav className="keio-quick-nav" aria-label="ページ内メニュー">
@@ -164,7 +309,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
           <div className="keio-quick-nav-grid">
             <a href="#keio-spiral" className="keio-quick-nav-link">
-              <span>八の字カリキュラム</span>
+              <span>四つ葉カリキュラム</span>
               <span className="keio-quick-nav-arrow" aria-hidden="true">
                 ↓
               </span>
@@ -240,118 +385,88 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </RevealSection>
 
-        {/* 基本情報クイックカード（旧式寄り・迷わず到達）＋ 開閉式「指導方針はコチラ」 */}
-        <RevealSection id="keio-quick-info" className="keio-lp-section">
-          <div className="keio-section-head">
-            <span className="keio-section-eyebrow">QUICK GUIDE</span>
-            <h2 className="keio-lp-section-title">
-              まずは知りたい4つの基本情報
+        {/* 独自メソッド解説：「四つ葉スパイラル学習カリキュラム」図解 ＋ 開閉式「指導方針・4つの学びの詳細はコチラ」 */}
+        <RevealSection id="keio-spiral" className="keio-spiral-banner">
+          <div className="keio-spiral-intro">
+            <span className="keio-section-eyebrow">KEIO ORIGINAL METHOD</span>
+            <h2 className="keio-spiral-title">
+              四つ葉スパイラル学習カリキュラム（系統 × 科学 × キャリア × 自律）
             </h2>
-            <p className="keio-section-lead">
-              料金・指導形態・通いやすさ・最新のお知らせをひと目で確認できます。詳しい指導方針は下のボタンからいつでも開けます。
+            <p className="keio-spiral-lead">
+              慶桜学院の独自メソッド「四つ葉スパイラル学習カリキュラム」では、系統学習・科学的探究・キャリア探究・自律学習の4つを循環させ、一般入試（定期テスト・共通テスト・国公立／私立一般）から総合型選抜・公募推薦・指定校推薦まですべての受験形式に対応する自走する力を育てます。
             </p>
           </div>
 
-          <div className="keio-quick-info-grid">
-            <article className="keio-quick-info-card">
-              <span className="keio-quick-info-kicker">01 / 料金の目安</span>
-              <h3 className="keio-quick-info-title">
-                小・中・高の税込月謝を全公開
-              </h3>
-              <p className="keio-quick-info-text">
-                HP経由なら入塾費用無料・年間通常授業料5%引き。無料体験（最大6回）から始められます。
-              </p>
-              <a href="#keio-tuition" className="keio-quick-info-link">
-                授業料一覧を見る →
-              </a>
-            </article>
+          <figure className="keio-yotsuba-figure">
+            <img
+              src="/images/editorial/yotsuba-spiral-exam.webp"
+              alt="慶桜学院 独自メソッド 四つ葉スパイラル学習カリキュラムと受験・目的のつながり図解（一般入試＝系統学習＋科学的探究＋自律学習、総合型・公募推薦・指定校推薦＝科学的探究＋キャリア探究＋自律学習）"
+              width={1024}
+              height={768}
+              className="keio-yotsuba-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
 
-            <article className="keio-quick-info-card">
-              <span className="keio-quick-info-kicker">02 / 選べる指導形態</span>
-              <h3 className="keio-quick-info-title">
-                個人・個別・少人数の3タイプ
-              </h3>
-              <p className="keio-quick-info-text">
-                完全1対1個人・個別（1:2〜3）・少人数（1:4〜10）。性格や目標に合う形を選べます。
-              </p>
-              <a href="#keio-formats" className="keio-quick-info-link">
-                指導形態・サポートを見る →
-              </a>
-            </article>
-
-            <article className="keio-quick-info-card">
-              <span className="keio-quick-info-kicker">03 / 通いやすさ・対策</span>
-              <h3 className="keio-quick-info-title">
-                送迎バス・毎日自習室・テスト対策
-              </h3>
-              <p className="keio-quick-info-text">
-                無料送迎バス・自習室毎日開放・公式LINE質問対応。各中学の定期テスト対策は土日8:55〜17:05（計4日間）実施。
-              </p>
-              <a href="#keio-exam-calendar" className="keio-quick-info-link">
-                テスト・入試日程を見る →
-              </a>
-            </article>
-
-            <article className="keio-quick-info-card">
-              <span className="keio-quick-info-kicker">04 / 最新のお知らせ</span>
-              <h3 className="keio-quick-info-title">
-                講習・テスト対策・模試のご案内
-              </h3>
-              <p className="keio-quick-info-text">
-                八街エリアの中学校定期テスト対策講座や季節講習、模試日程を最新順に掲載しています。
-              </p>
-              <a href="#keio-notices" className="keio-quick-info-link">
-                お知らせ掲示板を見る →
-              </a>
-            </article>
-          </div>
-
-          {/* 開閉式「指導方針はコチラ」（初期折りたたみ・軽量 details 要素） */}
+          {/* 開閉式「指導方針・4つの学びの詳細はコチラ」（初期折りたたみ・軽量 details 要素） */}
           <details className="keio-policy-accordion">
-            <summary className="keio-policy-summary">
+            <summary className="keio-policy-summary keio-tap-feedback">
               <div className="keio-policy-summary-text">
-                <span className="keio-policy-badge">指導方針はコチラ</span>
+                <span className="keio-policy-badge">タップで展開</span>
                 <strong className="keio-policy-heading">
-                  なぜ慶桜学院は「自分で解ける」まで伸びるのか
+                  指導方針・4つの学びの詳細はコチラ
                 </strong>
                 <span className="keio-policy-oneliner">
-                  定期テスト・入試で得点する「系統学習」と、学ぶ意欲を育てる「探究学習」を行き来する八の字スパイラル学習。
+                  「なぜ学ぶか」が分かるから自ら机に向かう――4つの学びの具体的な進め方と伴走の仕組みをまとめています。
                 </span>
               </div>
               <span className="keio-policy-toggle" aria-hidden="true" />
             </summary>
 
             <div className="keio-policy-body">
-              <div className="keio-policy-points">
+              <div className="keio-policy-points keio-policy-points--4">
                 <div className="keio-policy-point">
-                  <h4>1. 系統学習（基礎学力と「自力再現」）</h4>
+                  <h4>1. 系統学習（基礎学力・受験対策）</h4>
                   <p>
-                    先回りして教えすぎず、「なんとなくわかった」で次へ進みません。科学的学習法と問題解決型指導で、自分の力で解けるまで見届けます。
+                    インプット・解き直し・自力再現の型を徹底。先回りして教えすぎず、「なんとなくわかった」で終わらせずに定期テスト・志望校合格の土台を固めます。
                   </p>
                 </div>
                 <div className="keio-policy-point">
-                  <h4>2. 探究学習（主体性と学ぶ楽しさ）</h4>
+                  <h4>2. 科学的探究（仮説検証・データ分析）</h4>
                   <p>
-                    答えのない問いに挑む科学探究・キャリア探究を通じて、「なぜ？知りたい！」という学ぶ喜びと将来の目標を育てます。
+                    身近な「なぜ？」を言語化し、実験・観察・データ分析を通して論理的で客観的な科学的思考力を養います。
                   </p>
                 </div>
                 <div className="keio-policy-point">
-                  <h4>3. 伴走する面倒見の良さ</h4>
+                  <h4>3. キャリア探究（自己理解・課題解決）</h4>
                   <p>
-                    気合や根性だけに頼らず、学習計画・毎日使える自習室・公式LINE質問・定期テスト対策4日間の「仕組み」で毎日の勉強を支えます。
+                    興味・関心の発見から探究プロジェクト、プレゼン実践まで伴走。総合型選抜・学校推薦型選抜にも直結する表現力を育てます。
+                  </p>
+                </div>
+                <div className="keio-policy-point">
+                  <h4>4. 自律学習（主体性・自走する力）</h4>
+                  <p>
+                    目標・計画設定から自習室・公式LINE質問を活用した自学自習、振り返り改善までを仕組み化し、一生役立つ学習習慣を定着させます。
                   </p>
                 </div>
               </div>
               <div className="keio-policy-next-steps">
-                <a href="#keio-tuition" className="keio-policy-step-link">
+                <a
+                  href="#keio-tuition"
+                  className="keio-policy-step-link keio-tap-feedback"
+                >
                   料金へ戻る
                 </a>
-                <a href="#keio-exam-calendar" className="keio-policy-step-link">
+                <a
+                  href="#keio-exam-calendar"
+                  className="keio-policy-step-link keio-tap-feedback"
+                >
                   テスト日程を見る
                 </a>
                 <a
                   href="#keio-access"
-                  className="keio-policy-step-link keio-policy-step-link--accent"
+                  className="keio-policy-step-link keio-policy-step-link--accent keio-tap-feedback"
                 >
                   体験・相談の日程を確認 →
                 </a>
@@ -360,142 +475,84 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </details>
         </RevealSection>
 
-        {/* 八の字スパイラル学習カリキュラム 視覚ガイド（真円弧3重∞ベルト＋中心一致メダリオン） */}
-        <RevealSection id="keio-spiral" className="keio-spiral-banner">
-          <div className="keio-spiral-intro">
-            <span className="keio-section-eyebrow">LEARNING MODEL</span>
-            <h2 className="keio-spiral-title">
-              「わかる・解ける」と「なぜ？知りたい！」を行き来する、八の字スパイラル学習
+        {/* 系統学習（ノート手元）＆ 科学・キャリア探究（発表・協働）ビジュアル解説 */}
+        <RevealSection id="keio-method-scenes" className="keio-lp-section">
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">LEARNING IN ACTION</span>
+            <h2 className="keio-lp-section-title">
+              「自力再現の型」と「未来につながる探究」の学び方
             </h2>
-            <p className="keio-spiral-lead">
-              テストや入試で確実に得点する「系統学習」と、身近な疑問や将来を考える「探究学習」。
-              この2つを∞（八の字）のように行き来することで、知識がしっかり定着し、「もっと学びたい」という意欲と自分で考える力が自然と育ちます。
+            <p className="keio-section-lead">
+              日々のノートづくりから、地域課題をテーマにした探究発表まで。目に見える具体的な学習ステップで着実に力を伸ばします。
             </p>
           </div>
 
-          <div className="keio-spiral-visual">
-            {/* 真円弧＋接線交差で1pxも歪まない3重「∞（八の字）」軌道SVG（viewBox 960x400） */}
-            <svg
-              className="keio-spiral-svg"
-              viewBox="0 0 960 400"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient
-                  id="keio-infinity-grad-outer"
-                  x1="62"
-                  y1="200"
-                  x2="898"
-                  y2="200"
-                  gradientUnits="userSpaceOnUse"
+          <div className="keio-scene-grid">
+            <article className="keio-scene-card">
+              <figure className="keio-scene-media">
+                <img
+                  src="/images/editorial/note-self-reproduction.webp"
+                  alt="生徒が自力で解けるまで繰り返す付箋と自力再現チェックを記したノートで解き直し演習をしている手元"
+                  width={1024}
+                  height={768}
+                  className="keio-scene-img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div className="keio-scene-body">
+                <span className="keio-scene-tag keio-scene-tag--navy">
+                  系統学習｜中学生・高校生コース
+                </span>
+                <h3 className="keio-scene-title">
+                  「自力再現の型」で、テスト本番で解ける実力を定着
+                </h3>
+                <p className="keio-scene-text">
+                  インプット → 自力再現チェック（解き直し） → 学校ワーク3周のステップを徹底。「解説を聞いてわかったつもり」を防ぎ、自分の手で再現できるまで繰り返し定着させます。
+                </p>
+                <a
+                  href="#keio-courses"
+                  className="keio-quick-info-link keio-tap-feedback"
                 >
-                  <stop offset="0%" stopColor="#8db4e8" stopOpacity="0.52" />
-                  <stop offset="46%" stopColor="#b0c2de" stopOpacity="0.42" />
-                  <stop offset="54%" stopColor="#dfbe83" stopOpacity="0.45" />
-                  <stop offset="100%" stopColor="#efc77a" stopOpacity="0.58" />
-                </linearGradient>
-                <linearGradient
-                  id="keio-infinity-grad-mid"
-                  x1="80"
-                  y1="200"
-                  x2="880"
-                  y2="200"
-                  gradientUnits="userSpaceOnUse"
+                  学年別コースを見る →
+                </a>
+              </div>
+            </article>
+
+            <article className="keio-scene-card">
+              <figure className="keio-scene-media">
+                <img
+                  src="/images/editorial/inquiry-presentation.webp"
+                  alt="八街の環境と科学探究・地域課題とキャリア探究のポスターを用いて、講師の見守りのもと生徒同士がプレゼン・協働している様子"
+                  width={1024}
+                  height={768}
+                  className="keio-scene-img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div className="keio-scene-body">
+                <span className="keio-scene-tag keio-scene-tag--gold">
+                  科学・キャリア探究｜総合型・推薦入試対応
+                </span>
+                <h3 className="keio-scene-title">
+                  地域課題の探究とプレゼンで、主体性と進路の軸を育む
+                </h3>
+                <p className="keio-scene-text">
+                  身近な地域課題や科学テーマについて仮説・データ検証を行い、仲間との対話やプレゼンでアウトプット。総合型選抜・学校推薦型選抜で問われる思考力・表現力へ直結します。
+                </p>
+                <a
+                  href="#keio-access"
+                  className="keio-quick-info-link keio-tap-feedback"
                 >
-                  <stop offset="0%" stopColor="#6c9ce0" stopOpacity="0.65" />
-                  <stop offset="47%" stopColor="#a4b6d4" stopOpacity="0.52" />
-                  <stop offset="53%" stopColor="#dfb97a" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#eab85e" stopOpacity="0.72" />
-                </linearGradient>
-                <linearGradient
-                  id="keio-infinity-grad-inner"
-                  x1="98"
-                  y1="200"
-                  x2="862"
-                  y2="200"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0%" stopColor="#a8c7f0" stopOpacity="0.58" />
-                  <stop offset="50%" stopColor="#d4dce8" stopOpacity="0.42" />
-                  <stop offset="100%" stopColor="#f4d494" stopOpacity="0.64" />
-                </linearGradient>
-              </defs>
-
-              {/* 外側（r=188）・中間（r=170）・内側（r=152）の真円弧∞ベルト */}
-              <path
-                d="M 403.7 91.7 L 556.3 308.3 A 188 188 0 1 0 556.3 91.7 L 403.7 308.3 A 188 188 0 1 1 403.7 91.7 Z"
-                stroke="url(#keio-infinity-grad-outer)"
-                strokeWidth="3.2"
-              />
-              <path
-                d="M 375.7 85.5 L 584.3 314.5 A 170 170 0 1 0 584.3 85.5 L 375.7 314.5 A 170 170 0 1 1 375.7 85.5 Z"
-                stroke="url(#keio-infinity-grad-mid)"
-                strokeWidth="8.5"
-              />
-              <path
-                d="M 350.5 85.9 L 609.5 314.1 A 152 152 0 1 0 609.5 85.9 L 350.5 314.1 A 152 152 0 1 1 350.5 85.9 Z"
-                stroke="url(#keio-infinity-grad-inner)"
-                strokeWidth="3.2"
-              />
-            </svg>
-
-            {/* 左円メダリオン（中心 250/960 = 26.04%, 50%）：系統学習コース */}
-            <div className="keio-spiral-medallion keio-spiral-medallion--blue">
-              <img
-                src="/images/logos/keio-systematic-logo.webp"
-                alt="慶桜学院 系統学習コース ロゴ"
-                width={132}
-                height={132}
-                className="keio-pillar-logo"
-                loading="lazy"
-                decoding="async"
-              />
-              <h3 className="keio-spiral-heading">系統学習コース</h3>
-            </div>
-
-            {/* 中央交差メダリオン（中心 50%, 50%）：∞ 八の字スパイラル */}
-            <div className="keio-spiral-connector" aria-hidden="true">
-              <span className="keio-spiral-orbit">
-                <span className="keio-spiral-infinity">∞</span>
-                <span className="keio-spiral-loop-label">八の字スパイラル</span>
-              </span>
-            </div>
-
-            {/* 右円メダリオン（中心 710/960 = 73.96%, 50%）：科学探究・キャリア探究 */}
-            <div className="keio-spiral-medallion keio-spiral-medallion--gold">
-              <img
-                src="/images/logos/keio-inquiry-logo.webp"
-                alt="慶桜学院 科学探究・キャリア探究 HATSUGA QUEST EDUCATION ロゴ"
-                width={116}
-                height={138}
-                className="keio-pillar-logo keio-pillar-logo--tall"
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="keio-spiral-tag">
-                HATSUGA QUEST EDUCATION
-              </span>
-              <h3 className="keio-spiral-heading">科学探究・キャリア探究</h3>
-            </div>
+                  体験・相談で詳しく聞く →
+                </a>
+              </div>
+            </article>
           </div>
-
-          {/* 下段：2カラム説明カード */}
-          <div className="keio-spiral-desc-grid">
-            <div className="keio-spiral-desc-card keio-spiral-desc-card--blue">
-              <span className="keio-spiral-desc-label">系統学習コース</span>
-              <p className="keio-spiral-desc">
-                科学的学習法 × 問題解決型指導で、「わかる」を「自分で解ける」まで定着させ、定期テスト・入試で揺るがない基礎学力を育てます。
-              </p>
-            </div>
-            <div className="keio-spiral-desc-card keio-spiral-desc-card--gold">
-              <span className="keio-spiral-desc-label">科学探究・キャリア探究</span>
-              <p className="keio-spiral-desc">
-                科学的探究 × キャリア探究で、答えのない問いに粘り強く挑む主体性と、「なぜ？知りたい！」という学ぶ楽しさを育てます。
-              </p>
-            </div>
-          </div>
+          <p className="keio-scene-footnote">
+            ※写真は学習・探究活動の指導イメージです。
+          </p>
         </RevealSection>
 
         {/* 学びの3つの特徴（大きな明朝番号＋横罫線のエディトリアル行） */}

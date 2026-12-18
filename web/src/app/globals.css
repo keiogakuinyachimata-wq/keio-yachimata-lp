@@ -5198,7 +5198,376 @@ body.keio-lp-body {
   .keio-policy-toggle::after,
   .keio-fab-trigger,
   .keio-fab-link,
-  .keio-quick-info-link {
+  .keio-quick-info-link,
+  .keio-tap-feedback {
     transition: none;
+  }
+}
+
+/* =========================================================================
+   広告会社FB反映：上部ヘッダー4大項目・温かみのある2カラムFV・四葉図解・系統＆探究写真
+   ========================================================================= */
+.keio-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.keio-header-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--keio-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.keio-header-nav-link:hover {
+  background: #f1f4f9;
+}
+
+.keio-header-nav-link--cta {
+  background: var(--keio-primary);
+  color: #ffffff;
+}
+
+.keio-header-nav-link--cta:hover {
+  background: #1a2f5c;
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .keio-header-nav {
+    display: none;
+  }
+}
+
+/* エディトリアル2カラム・ファーストビュー（紺色ベタ脱却・人の温度感） */
+.keio-lp-hero--editorial {
+  min-height: auto;
+  margin-bottom: 24px;
+  padding: clamp(24px, 3.6vw, 44px);
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-top: 3px solid var(--keio-primary);
+  border-radius: 4px;
+  color: var(--keio-ink);
+  box-shadow: none;
+}
+
+.keio-fv-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(22px, 3.6vw, 44px);
+  align-items: center;
+}
+
+.keio-fv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: #f3f6fb;
+  border: 1px solid rgba(15, 31, 68, 0.16);
+  color: var(--keio-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.keio-fv-cert-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: #faf5ea;
+  border: 1px solid rgba(154, 107, 36, 0.35);
+  color: var(--keio-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.keio-fv-title {
+  margin: 14px 0 12px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(23px, 2.9vw, 34px);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: 0.02em;
+  color: var(--keio-primary);
+}
+
+.keio-fv-sub {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--keio-muted);
+}
+
+/* 生徒モヤモヤ × 保護者3不安 二者導線スイッチ */
+.keio-fv-path-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.keio-fv-path-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 13px;
+  border-radius: 4px;
+  border: 1px solid var(--keio-border);
+  background: #faf9f6;
+  color: var(--keio-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+}
+
+.keio-fv-path-btn:active {
+  transform: scale(0.98);
+}
+
+.keio-fv-path-btn.is-active {
+  background: #ffffff;
+  border-color: var(--keio-primary);
+  box-shadow: inset 0 2px 0 var(--keio-primary);
+}
+
+.keio-fv-path-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--keio-accent);
+}
+
+.keio-fv-path-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--keio-primary);
+}
+
+.keio-fv-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--keio-muted);
+}
+
+.keio-fv-media {
+  margin: 0;
+}
+
+.keio-fv-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--keio-border);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.keio-fv-caption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--keio-muted);
+  text-align: right;
+}
+
+/* FV直後の基本情報クイックカード（リンク化対応） */
+.keio-quick-info-top {
+  margin-bottom: 36px;
+}
+
+.keio-quick-info-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.keio-quick-info-heading {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--keio-primary);
+}
+
+a.keio-quick-info-card {
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+}
+
+a.keio-quick-info-card:hover {
+  border-color: var(--keio-primary);
+  background: #fdfcf9;
+}
+
+/* 四葉スパイラル図解 ＋ 4項目アコーディオン */
+.keio-yotsuba-figure {
+  margin: 0 auto 22px;
+  max-width: 860px;
+}
+
+.keio-yotsuba-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--keio-border);
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #faf9f6;
+}
+
+.keio-policy-points--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 系統学習＆科学・キャリア探究 2カラム写真カード */
+.keio-scene-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.keio-scene-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.keio-scene-media {
+  margin: 0;
+  border-bottom: 1px solid var(--keio-border);
+}
+
+.keio-scene-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.keio-scene-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.keio-scene-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.keio-scene-tag--navy {
+  background: #f0f4fa;
+  color: var(--keio-primary);
+}
+
+.keio-scene-tag--gold {
+  background: #faf5ea;
+  color: var(--keio-accent);
+}
+
+.keio-scene-title {
+  margin: 0 0 10px;
+  font-family: var(--keio-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--keio-primary);
+}
+
+.keio-scene-text {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--keio-muted);
+  flex: 1;
+}
+
+.keio-scene-footnote {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--keio-muted);
+  text-align: right;
+}
+
+/* タップ時の微細な凹凸（scale 0.98）＋ アンカー移動時の1回点滅ハイライト */
+.keio-tap-feedback {
+  transition: transform 0.12s ease;
+}
+
+.keio-tap-feedback:active {
+  transform: scale(0.98);
+}
+
+@keyframes keio-target-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(154, 107, 36, 0.38);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(154, 107, 36, 0.16);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(154, 107, 36, 0);
+  }
+}
+
+.keio-lp-section:target,
+.keio-spiral-banner:target {
+  animation: keio-target-flash 0.9s ease-out 1;
+}
+
+@media (max-width: 860px) {
+  .keio-fv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .keio-scene-grid,
+  .keio-policy-points--4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .keio-lp-hero--editorial {
+    padding: 18px 16px;
+  }
+
+  .keio-fv-path-switch {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keio-tap-feedback:active,
+  .keio-fv-path-btn:active {
+    transform: none;
+  }
+
+  .keio-lp-section:target,
+  .keio-spiral-banner:target {
+    animation: none;
   }
 }

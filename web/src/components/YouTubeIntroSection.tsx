@@ -28,7 +28,7 @@ export function YouTubeIntroSection({
           動画・SNS で知る、慶桜学院の学びと雰囲気
         </h2>
         <p className="keio-section-lead">
-          「系統学習 × 探究学習の八の字スパイラル」や慶桜学院の日々の発信を、公式 YouTube と公式 Instagram でお届けしています。
+          「系統学習 × 科学的探究 × キャリア探究 × 自律学習の四つ葉スパイラル」や慶桜学院の日々の発信を、公式 YouTube と公式 Instagram でお届けしています。
         </p>
       </div>
 
