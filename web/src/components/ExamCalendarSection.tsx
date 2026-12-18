@@ -123,10 +123,53 @@ export function ExamCalendarSection() {
     []
   );
 
+  // 各中学校の「次回定期テスト初日」カウントダウン（日本時間基準で自動抽出）
+  const jhsRegularCountdowns = useMemo(() => {
+    const schools = JHS_SCHOOL_FILTERS.filter(
+      (s): s is Exclude<JhsSchoolFilter, "すべての中学校"> =>
+        s !== "すべての中学校"
+    );
+
+    return schools.map((school) => {
+      const regularExams = EXAM_CALENDAR_EVENTS.filter(
+        (e) =>
+          e.category === "中学 定期・実力" &&
+          e.jhsSchool === school &&
+          e.title.includes("定期テスト")
+      ).sort((a, b) => a.date.localeCompare(b.date));
+
+      const nextExam =
+        regularExams.find((e) => (e.endDate ?? e.date) >= todayJstKey) ?? null;
+
+      // 次回定期テストに連動する対策講座（初日の1〜20日前に始まる直近2週末）を自動取得
+      const relatedPreps = nextExam
+        ? EXAM_CALENDAR_EVENTS.filter((e) => {
+            if (e.category !== "定期テスト対策" || e.jhsSchool !== school) {
+              return false;
+            }
+            const gap = diffDays(e.date, nextExam.date);
+            return gap >= 1 && gap <= 20;
+          }).sort((a, b) => a.date.localeCompare(b.date))
+        : [];
+
+      const firstPrep = relatedPreps[0] ?? null;
+
+      return {
+        school,
+        nextExam,
+        hasAnyPublishedRegularExam: regularExams.length > 0,
+        firstPrep,
+      };
+    });
+  }, [todayJstKey]);
+
   const handleJumpToEvent = (ev: ExamEvent) => {
     const [y, m] = ev.date.split("-").map(Number);
     setViewMode("calendar");
     setSelectedCategory("すべて");
+    if (ev.jhsSchool) {
+      setSelectedJhsSchool(ev.jhsSchool);
+    }
     setCurrentYear(y);
     setCurrentMonth(m - 1);
     setSelectedDateKey(ev.date);
@@ -293,6 +336,119 @@ export function ExamCalendarSection() {
         </div>
       </div>
 
+      {/* 各中学校 次回定期テスト初日カウントダウン（日本時間基準で自動更新） */}
+      <div
+        className="keio-jhs-countdown-board"
+        role="region"
+        aria-label="各中学校 次回定期テスト初日カウントダウン"
+      >
+        <div className="keio-jhs-countdown-head">
+          <div>
+            <span className="keio-jhs-countdown-eyebrow">
+              REGULAR EXAM COUNTDOWN
+            </span>
+            <h3 className="keio-jhs-countdown-title">
+              各中学校 次回定期テスト初日カウントダウン
+            </h3>
+          </div>
+          <span className="keio-jhs-countdown-note">
+            カードをクリックすると該当月の定期テスト・対策講座を表示します
+          </span>
+        </div>
+
+        <div className="keio-jhs-countdown-grid">
+          {jhsRegularCountdowns.map(
+            ({ school, nextExam, hasAnyPublishedRegularExam, firstPrep }) => {
+              if (!nextExam) {
+                return (
+                  <div
+                    key={school}
+                    className="keio-jhs-countdown-card keio-jhs-countdown-card--pending"
+                  >
+                    <div className="keio-jhs-countdown-school-row">
+                      <span className="keio-jhs-countdown-school">
+                        {school}
+                      </span>
+                      <span className="keio-jhs-countdown-status-chip">
+                        {hasAnyPublishedRegularExam ? "次年度待ち" : "確認中"}
+                      </span>
+                    </div>
+                    <p className="keio-jhs-countdown-pending-text">
+                      {hasAnyPublishedRegularExam
+                        ? "今年度の定期テストは終了しました。次年度日程が公開され次第更新します。"
+                        : "公式年間予定がWeb未公開のため、最新の学校だよりで確認次第反映します。"}
+                    </p>
+                  </div>
+                );
+              }
+
+              const cd = getCountdownBadge(
+                todayJstKey,
+                nextExam.date,
+                nextExam.endDate
+              );
+              const cleanExamTitle = nextExam.title.replace(/^【[^】]+】/, "");
+              const prepStartShort = firstPrep
+                ? `${Number(firstPrep.date.split("-")[1])}/${Number(
+                    firstPrep.date.split("-")[2]
+                  )}`
+                : null;
+
+              return (
+                <button
+                  key={school}
+                  type="button"
+                  className={`keio-jhs-countdown-card keio-jhs-countdown-card--${cd.tone}`}
+                  onClick={() => handleJumpToEvent(nextExam)}
+                  aria-label={`${school} ${cleanExamTitle}（初日 ${formatDisplayDate(
+                    nextExam.date
+                  )}）：${cd.label}。クリックでカレンダーを表示`}
+                >
+                  <div className="keio-jhs-countdown-school-row">
+                    <span className="keio-jhs-countdown-school">{school}</span>
+                    <span className="keio-jhs-countdown-grade">
+                      {nextExam.targetGrades}
+                    </span>
+                  </div>
+
+                  <span className="keio-jhs-countdown-exam-name">
+                    {cleanExamTitle}
+                  </span>
+
+                  <span className="keio-jhs-countdown-value">
+                    {cd.daysLeft !== null && cd.daysLeft > 0 ? (
+                      <>
+                        <span className="keio-jhs-countdown-prefix">
+                          初日まであと
+                        </span>
+                        <strong className="keio-jhs-countdown-num">
+                          {cd.daysLeft}
+                        </strong>
+                        <span className="keio-jhs-countdown-unit">日</span>
+                      </>
+                    ) : (
+                      <strong className="keio-jhs-countdown-today-text">
+                        {cd.label}
+                      </strong>
+                    )}
+                  </span>
+
+                  <span className="keio-jhs-countdown-date">
+                    {formatDisplayDate(nextExam.date, nextExam.endDate)}
+                  </span>
+
+                  {prepStartShort && (
+                    <span className="keio-jhs-countdown-prep">
+                      対策講座：{prepStartShort}〜（土日4日間）
+                    </span>
+                  )}
+                </button>
+              );
+            }
+          )}
+        </div>
+      </div>
+
       {/* フィルタ＆表示切替コントロール */}
       <div className="keio-cal-toolbar">
         <div
@@ -355,8 +511,9 @@ export function ExamCalendarSection() {
         </div>
       </div>
 
-      {/* 中学校別絞り込みバー（「すべて」または「中学 定期・実力」選択時に表示） */}
+      {/* 中学校別絞り込みバー（「すべて」「定期テスト対策」「中学 定期・実力」選択時に表示） */}
       {(selectedCategory === "すべて" ||
+        selectedCategory === "定期テスト対策" ||
         selectedCategory === "中学 定期・実力") && (
         <div
           className="keio-cal-school-bar"

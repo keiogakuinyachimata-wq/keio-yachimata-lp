@@ -4466,3 +4466,206 @@ body.keio-lp-body {
   background: #dcfce7;
   color: #166534;
 }
+
+/* 各中学校 次回定期テスト初日カウントダウン（エディトリアル調・和紙×ネイビー×細線） */
+.keio-jhs-countdown-board {
+  margin-top: 16px;
+  margin-bottom: 24px;
+  padding: 20px 22px 22px;
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-top: 3px solid var(--keio-primary);
+  border-radius: 4px;
+}
+
+.keio-jhs-countdown-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--keio-border);
+}
+
+.keio-jhs-countdown-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--keio-accent);
+  margin-bottom: 3px;
+}
+
+.keio-jhs-countdown-title {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--keio-primary);
+  line-height: 1.4;
+}
+
+.keio-jhs-countdown-note {
+  font-size: 12px;
+  color: var(--keio-muted);
+}
+
+.keio-jhs-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.keio-jhs-countdown-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 15px;
+  text-align: left;
+  background: #faf9f6;
+  border: 1px solid var(--keio-border);
+  border-top: 2px solid var(--keio-primary);
+  border-radius: 4px;
+  color: var(--keio-ink);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.keio-jhs-countdown-card:hover {
+  background: #ffffff;
+  border-color: var(--keio-primary);
+}
+
+.keio-jhs-countdown-card--soon {
+  border-top-color: var(--keio-accent);
+}
+
+.keio-jhs-countdown-card--today {
+  border-top-color: #b91c1c;
+  background: #fef2f2;
+}
+
+.keio-jhs-countdown-card--pending {
+  cursor: default;
+  border-top-color: var(--keio-border);
+  background: #faf9f6;
+}
+
+.keio-jhs-countdown-card--pending:hover {
+  background: #faf9f6;
+  border-color: var(--keio-border);
+}
+
+.keio-jhs-countdown-school-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.keio-jhs-countdown-school {
+  font-family: var(--keio-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--keio-primary);
+}
+
+.keio-jhs-countdown-grade,
+.keio-jhs-countdown-status-chip {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: #eef2f6;
+  color: var(--keio-primary);
+  white-space: nowrap;
+}
+
+.keio-jhs-countdown-status-chip {
+  background: #f3f1eb;
+  color: var(--keio-muted);
+}
+
+.keio-jhs-countdown-exam-name {
+  font-size: 12px;
+  color: var(--keio-muted);
+  line-height: 1.45;
+}
+
+.keio-jhs-countdown-value {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.keio-jhs-countdown-prefix,
+.keio-jhs-countdown-unit {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--keio-muted);
+}
+
+.keio-jhs-countdown-num {
+  font-family: var(--keio-font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--keio-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.keio-jhs-countdown-card--soon .keio-jhs-countdown-num {
+  color: var(--keio-accent);
+}
+
+.keio-jhs-countdown-today-text {
+  font-family: var(--keio-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.keio-jhs-countdown-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--keio-ink);
+}
+
+.keio-jhs-countdown-prep {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #166534;
+  background: #dcfce7;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+.keio-jhs-countdown-pending-text {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--keio-muted);
+}
+
+@media (max-width: 960px) {
+  .keio-jhs-countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .keio-jhs-countdown-board {
+    padding: 16px;
+  }
+
+  .keio-jhs-countdown-grid {
+    grid-template-columns: 1fr;
+  }
+}
