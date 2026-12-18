@@ -11,6 +11,7 @@ import { ExamCalendarSection } from "@/components/ExamCalendarSection";
 import SchoolStrengthsSection from "@/components/SchoolStrengthsSection";
 import TuitionSection from "@/components/TuitionSection";
 import AccessContactSection from "@/components/AccessContactSection";
+import { FloatingNavControls } from "@/components/FloatingNavControls";
 import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 
 interface KeioLpProps {
@@ -237,6 +238,126 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               </article>
             ))}
           </div>
+        </RevealSection>
+
+        {/* 基本情報クイックカード（旧式寄り・迷わず到達）＋ 開閉式「指導方針はコチラ」 */}
+        <RevealSection id="keio-quick-info" className="keio-lp-section">
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">QUICK GUIDE</span>
+            <h2 className="keio-lp-section-title">
+              まずは知りたい4つの基本情報
+            </h2>
+            <p className="keio-section-lead">
+              料金・指導形態・通いやすさ・最新のお知らせをひと目で確認できます。詳しい指導方針は下のボタンからいつでも開けます。
+            </p>
+          </div>
+
+          <div className="keio-quick-info-grid">
+            <article className="keio-quick-info-card">
+              <span className="keio-quick-info-kicker">01 / 料金の目安</span>
+              <h3 className="keio-quick-info-title">
+                小・中・高の税込月謝を全公開
+              </h3>
+              <p className="keio-quick-info-text">
+                HP経由なら入塾費用無料・年間通常授業料5%引き。無料体験（最大6回）から始められます。
+              </p>
+              <a href="#keio-tuition" className="keio-quick-info-link">
+                授業料一覧を見る →
+              </a>
+            </article>
+
+            <article className="keio-quick-info-card">
+              <span className="keio-quick-info-kicker">02 / 選べる指導形態</span>
+              <h3 className="keio-quick-info-title">
+                個人・個別・少人数の3タイプ
+              </h3>
+              <p className="keio-quick-info-text">
+                完全1対1個人・個別（1:2〜3）・少人数（1:4〜10）。性格や目標に合う形を選べます。
+              </p>
+              <a href="#keio-formats" className="keio-quick-info-link">
+                指導形態・サポートを見る →
+              </a>
+            </article>
+
+            <article className="keio-quick-info-card">
+              <span className="keio-quick-info-kicker">03 / 通いやすさ・対策</span>
+              <h3 className="keio-quick-info-title">
+                送迎バス・毎日自習室・テスト対策
+              </h3>
+              <p className="keio-quick-info-text">
+                無料送迎バス・自習室毎日開放・公式LINE質問対応。各中学の定期テスト対策は土日8:55〜17:05（計4日間）実施。
+              </p>
+              <a href="#keio-exam-calendar" className="keio-quick-info-link">
+                テスト・入試日程を見る →
+              </a>
+            </article>
+
+            <article className="keio-quick-info-card">
+              <span className="keio-quick-info-kicker">04 / 最新のお知らせ</span>
+              <h3 className="keio-quick-info-title">
+                講習・テスト対策・模試のご案内
+              </h3>
+              <p className="keio-quick-info-text">
+                八街エリアの中学校定期テスト対策講座や季節講習、模試日程を最新順に掲載しています。
+              </p>
+              <a href="#keio-notices" className="keio-quick-info-link">
+                お知らせ掲示板を見る →
+              </a>
+            </article>
+          </div>
+
+          {/* 開閉式「指導方針はコチラ」（初期折りたたみ・軽量 details 要素） */}
+          <details className="keio-policy-accordion">
+            <summary className="keio-policy-summary">
+              <div className="keio-policy-summary-text">
+                <span className="keio-policy-badge">指導方針はコチラ</span>
+                <strong className="keio-policy-heading">
+                  なぜ慶桜学院は「自分で解ける」まで伸びるのか
+                </strong>
+                <span className="keio-policy-oneliner">
+                  定期テスト・入試で得点する「系統学習」と、学ぶ意欲を育てる「探究学習」を行き来する八の字スパイラル学習。
+                </span>
+              </div>
+              <span className="keio-policy-toggle" aria-hidden="true" />
+            </summary>
+
+            <div className="keio-policy-body">
+              <div className="keio-policy-points">
+                <div className="keio-policy-point">
+                  <h4>1. 系統学習（基礎学力と「自力再現」）</h4>
+                  <p>
+                    先回りして教えすぎず、「なんとなくわかった」で次へ進みません。科学的学習法と問題解決型指導で、自分の力で解けるまで見届けます。
+                  </p>
+                </div>
+                <div className="keio-policy-point">
+                  <h4>2. 探究学習（主体性と学ぶ楽しさ）</h4>
+                  <p>
+                    答えのない問いに挑む科学探究・キャリア探究を通じて、「なぜ？知りたい！」という学ぶ喜びと将来の目標を育てます。
+                  </p>
+                </div>
+                <div className="keio-policy-point">
+                  <h4>3. 伴走する面倒見の良さ</h4>
+                  <p>
+                    気合や根性だけに頼らず、学習計画・毎日使える自習室・公式LINE質問・定期テスト対策4日間の「仕組み」で毎日の勉強を支えます。
+                  </p>
+                </div>
+              </div>
+              <div className="keio-policy-next-steps">
+                <a href="#keio-tuition" className="keio-policy-step-link">
+                  料金へ戻る
+                </a>
+                <a href="#keio-exam-calendar" className="keio-policy-step-link">
+                  テスト日程を見る
+                </a>
+                <a
+                  href="#keio-access"
+                  className="keio-policy-step-link keio-policy-step-link--accent"
+                >
+                  体験・相談の日程を確認 →
+                </a>
+              </div>
+            </div>
+          </details>
         </RevealSection>
 
         {/* 八の字スパイラル学習カリキュラム 視覚ガイド（真円弧3重∞ベルト＋中心一致メダリオン） */}
@@ -658,6 +779,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           © {new Date().getFullYear()} 慶桜学院（千葉県八街市）
         </p>
       </footer>
+
+      {/* どこからでも選べる導線：スマホ下部固定バー ＋ 右下クイックメニュー */}
+      <FloatingNavControls />
     </div>
   );
 }
