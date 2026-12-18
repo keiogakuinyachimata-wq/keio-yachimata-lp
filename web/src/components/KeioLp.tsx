@@ -212,6 +212,17 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
 
         {/* 八の字スパイラル学習カリキュラム 視覚ガイド（真円弧3重∞ベルト＋中心一致メダリオン） */}
         <RevealSection id="keio-spiral" className="keio-spiral-banner">
+          <div className="keio-spiral-intro">
+            <span className="keio-section-eyebrow">LEARNING MODEL</span>
+            <h2 className="keio-spiral-title">
+              「わかる・解ける」と「なぜ？知りたい！」を行き来する、八の字スパイラル学習
+            </h2>
+            <p className="keio-spiral-lead">
+              テストや入試で確実に得点する「系統学習」と、身近な疑問や将来を考える「探究学習」。
+              この2つを∞（八の字）のように行き来することで、知識がしっかり定着し、「もっと学びたい」という意欲と自分で考える力が自然と育ちます。
+            </p>
+          </div>
+
           <div className="keio-spiral-visual">
             {/* 真円弧＋接線交差で1pxも歪まない3重「∞（八の字）」軌道SVG（viewBox 960x400） */}
             <svg
@@ -291,7 +302,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 loading="lazy"
                 decoding="async"
               />
-              <h2 className="keio-spiral-heading">系統学習コース</h2>
+              <h3 className="keio-spiral-heading">系統学習コース</h3>
             </div>
 
             {/* 中央交差メダリオン（中心 50%, 50%）：∞ 八の字スパイラル */}
@@ -316,7 +327,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               <span className="keio-spiral-tag">
                 HATSUGA QUEST EDUCATION
               </span>
-              <h2 className="keio-spiral-heading">科学探究・キャリア探究</h2>
+              <h3 className="keio-spiral-heading">科学探究・キャリア探究</h3>
             </div>
           </div>
 
@@ -325,13 +336,13 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             <div className="keio-spiral-desc-card keio-spiral-desc-card--blue">
               <span className="keio-spiral-desc-label">系統学習コース</span>
               <p className="keio-spiral-desc">
-                科学的学習法 × 問題解決型指導で、揺るがない基礎学力と認知能力を養成。
+                科学的学習法 × 問題解決型指導で、「わかる」を「自分で解ける」まで定着させ、定期テスト・入試で揺るがない基礎学力を育てます。
               </p>
             </div>
             <div className="keio-spiral-desc-card keio-spiral-desc-card--gold">
               <span className="keio-spiral-desc-label">科学探究・キャリア探究</span>
               <p className="keio-spiral-desc">
-                科学的探究 × キャリア探究で、答えのない問いに挑む主体性と非認知能力を養成。
+                科学的探究 × キャリア探究で、答えのない問いに粘り強く挑む主体性と、「なぜ？知りたい！」という学ぶ楽しさを育てます。
               </p>
             </div>
           </div>
