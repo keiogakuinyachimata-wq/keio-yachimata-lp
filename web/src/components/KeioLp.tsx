@@ -181,27 +181,30 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </a>
         </nav>
 
-        {/* ② 共感と壁（ストーリーブランディング：主役の不安を受け止める） */}
+        {/* ② 共感と壁（非対称2カラム・箱を排したエディトリアル構成） */}
         <RevealSection
           id="keio-empathy"
-          className="keio-lp-section"
+          className="keio-lp-section keio-ed-split-section"
           delayMs={20}
         >
-          <div className="keio-section-head">
+          <div className="keio-ed-split-head">
             <span className="keio-section-eyebrow">WE UNDERSTAND</span>
             <h2 className="keio-lp-section-title">{data.empathyHeading}</h2>
             <p className="keio-section-lead">{data.empathyLead}</p>
           </div>
-          <div className="keio-empathy-grid">
+          <div className="keio-ed-empathy-list">
             {data.empathyItems.map((item, idx) => (
-              <article
-                key={item.tag}
-                className="keio-empathy-card"
-                style={{ transitionDelay: `${idx * 100}ms` }}
-              >
-                <span className="keio-empathy-tag">{item.tag}</span>
-                <p className="keio-empathy-worry">{item.worry}</p>
-                <p className="keio-empathy-answer">{item.guideAnswer}</p>
+              <article key={item.tag} className="keio-ed-empathy-row">
+                <div className="keio-ed-empathy-meta">
+                  <span className="keio-ed-index" aria-hidden="true">
+                    0{idx + 1}
+                  </span>
+                  <span className="keio-ed-tag">{item.tag}</span>
+                </div>
+                <div className="keio-ed-empathy-body">
+                  <p className="keio-ed-worry">{item.worry}</p>
+                  <p className="keio-ed-answer">{item.guideAnswer}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -334,7 +337,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </RevealSection>
 
-        {/* 学びの3つの特徴 */}
+        {/* 学びの3つの特徴（大きな明朝番号＋横罫線のエディトリアル行） */}
         <RevealSection id="keio-features" className="keio-lp-section">
           <div className="keio-section-head">
             <span className="keio-section-eyebrow">CURRICULUM FEATURES</span>
@@ -342,19 +345,19 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               {data.featuresHeading}
             </h2>
           </div>
-          <div id="lp-features-grid" className="keio-lp-grid">
+          <div id="lp-features-grid" className="keio-ed-features-list">
             {data.features.map((item, idx) => (
-              <article
-                key={item.title}
-                className="keio-lp-card"
-                style={{ transitionDelay: `${idx * 100}ms` }}
-              >
-                <span className="keio-card-index" aria-hidden="true">
+              <article key={item.title} className="keio-ed-feature-row">
+                <div className="keio-ed-feature-num" aria-hidden="true">
                   0{idx + 1}
-                </span>
-                <h3 className="keio-lp-card-title">{item.title}</h3>
-                <p>{item.p1}</p>
-                <p>{item.p2}</p>
+                </div>
+                <div className="keio-ed-feature-content">
+                  <h3 className="keio-ed-feature-title">{item.title}</h3>
+                  <div className="keio-ed-feature-texts">
+                    <p>{item.p1}</p>
+                    <p>{item.p2}</p>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
@@ -411,7 +414,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
         {/* 公式 YouTube 紹介動画セクション（公開動画を自動検出） */}
         <YouTubeIntroSection latestVideo={latestVideo} />
 
-        {/* ⑤ 変化のビジョン（ストーリーブランディング：Before -> After） */}
+        {/* ⑤ 変化のビジョン（横並び Before → After エディトリアル対比リスト） */}
         <RevealSection
           id="keio-vision"
           className="keio-lp-section"
@@ -422,24 +425,20 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             <h2 className="keio-lp-section-title">{data.visionHeading}</h2>
             <p className="keio-section-lead">{data.visionLead}</p>
           </div>
-          <div className="keio-vision-grid">
+          <div className="keio-ed-vision-list">
             {data.visionItems.map((item, idx) => (
-              <article
-                key={item.beforeText}
-                className="keio-vision-card"
-                style={{ transitionDelay: `${idx * 100}ms` }}
-              >
-                <div className="keio-vision-before">
-                  <span className="keio-vision-badge keio-vision-badge--before">
-                    {item.beforeLabel}
+              <article key={item.beforeText} className="keio-ed-vision-row">
+                <div className="keio-ed-vision-before">
+                  <span className="keio-ed-vision-label">
+                    0{idx + 1}｜{item.beforeLabel}
                   </span>
                   <p>{item.beforeText}</p>
                 </div>
-                <div className="keio-vision-arrow" aria-hidden="true">
-                  ↓
+                <div className="keio-ed-vision-arrow" aria-hidden="true">
+                  →
                 </div>
-                <div className="keio-vision-after">
-                  <span className="keio-vision-badge keio-vision-badge--after">
+                <div className="keio-ed-vision-after">
+                  <span className="keio-ed-vision-label keio-ed-vision-label--after">
                     {item.afterLabel}
                   </span>
                   <p>{item.afterText}</p>
@@ -491,20 +490,27 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           )}
         </RevealSection>
 
-        {/* よくある質問 */}
+        {/* よくある質問（1px罫線エディトリアル・アコーディオン） */}
         <RevealSection id="keio-faq" className="keio-lp-section" delayMs={60}>
           <div className="keio-section-head">
-            <span className="keio-section-eyebrow">QUESTIONS & ANSWERS</span>
+            <span className="keio-section-eyebrow">QUESTIONS &amp; ANSWERS</span>
             <h2 id="lp-faq-heading" className="keio-lp-section-title">
               {data.faqHeading}
             </h2>
           </div>
-          <div id="lp-faq-list" className="keio-lp-faq-list">
-            {data.faqs.map((faq) => (
-              <div key={faq.q} className="keio-lp-faq-item">
-                <h3 className="keio-lp-faq-q">{faq.q}</h3>
-                <p className="keio-lp-faq-a">{faq.a}</p>
-              </div>
+          <div id="lp-faq-list" className="keio-ed-faq-list">
+            {data.faqs.map((faq, idx) => (
+              <details
+                key={faq.q}
+                className="keio-ed-faq-item"
+                open={idx === 0}
+              >
+                <summary className="keio-ed-faq-q">
+                  <span>{faq.q}</span>
+                  <span className="keio-ed-faq-plus" aria-hidden="true" />
+                </summary>
+                <p className="keio-ed-faq-a">{faq.a}</p>
+              </details>
             ))}
           </div>
         </RevealSection>

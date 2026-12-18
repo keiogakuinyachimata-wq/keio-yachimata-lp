@@ -127,11 +127,11 @@ export default function SchoolStrengthsSection() {
         </div>
 
         <div className="keio-support-grid">
-          {SUPPORT_PILLARS.map((item) => (
+          {SUPPORT_PILLARS.map((item, idx) => (
             <article key={item.id} className="keio-support-card">
               <div className="keio-support-top">
-                <span className="keio-support-icon" aria-hidden="true">
-                  {item.icon}
+                <span className="keio-support-num" aria-hidden="true">
+                  0{idx + 1}
                 </span>
                 <span className="keio-support-tag">{item.tag}</span>
               </div>

@@ -3671,3 +3671,786 @@ body.keio-lp-body {
     padding: 20px 18px;
   }
 }
+
+
+/* ============================================================
+   Editorial Art Direction System v2（引き算と構造美・AIくささ徹底排除）
+   ベース：和紙オフホワイト #faf9f6 / サーフェス：純白 #ffffff
+   メイン：慶桜ネイビー #0f1f44 / アクセント：抑制ゴールド #9a6b24
+   ============================================================ */
+
+:root {
+  --keio-bg: #faf9f6;
+  --keio-surface: #ffffff;
+  --keio-glass-bg: #ffffff;
+  --keio-ink: #141c2c;
+  --keio-muted: #525e73;
+  --keio-primary: #0f1f44;
+  --keio-primary-deep: #09132b;
+  --keio-accent: #9a6b24;
+  --keio-accent-soft: #f6efe2;
+  --keio-border: #e3e0d8;
+  --keio-radius: 6px;
+  --keio-shadow: none;
+  --keio-shadow-hover: 0 6px 20px rgba(15, 31, 68, 0.06);
+}
+
+body.keio-lp-body {
+  background-color: var(--keio-bg);
+  color: var(--keio-ink);
+  font-feature-settings: "palt" 1;
+}
+
+.keio-page-shell {
+  padding: 0 0 72px;
+}
+
+/* 1. 画面全幅の端正なエディトリアル・ヘッダー（浮遊カプセル廃止） */
+.keio-header {
+  top: 0;
+  max-width: none;
+  margin: 0 0 36px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--keio-border);
+}
+
+.keio-lp-audience-bar {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  padding: 12px 24px;
+  box-shadow: none;
+}
+
+.keio-lp-tabs {
+  background: #f1efe9;
+  border-radius: 4px;
+  padding: 3px;
+}
+
+.keio-lp-tab {
+  border-radius: 3px;
+  padding: 7px 16px;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+
+.keio-lp-tab[aria-selected="true"] {
+  background: var(--keio-primary);
+  box-shadow: none;
+}
+
+/* メインコンテナ */
+.keio-lp-wrap {
+  max-width: 1100px;
+  padding: 0 24px;
+}
+
+/* 2. 建築的シルエットのヒーロー（過剰角丸・過剰オーラを排し明朝見出しを主役に） */
+.keio-lp-hero {
+  border-radius: 6px;
+  background: linear-gradient(125deg, #0b1630 0%, #10224a 65%, #162e61 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+  padding: clamp(44px, 6vw, 78px) clamp(28px, 5vw, 64px);
+  margin-bottom: 0;
+}
+
+.keio-lp-hero::before {
+  opacity: 0.22;
+}
+
+.keio-lp-badge {
+  border-radius: 2px;
+  background: transparent;
+  border: none;
+  border-left: 2px solid #d4af63;
+  padding: 2px 0 2px 10px;
+  backdrop-filter: none;
+  color: #e9d5a6;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.keio-hero-cert-pill {
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 99, 0.45);
+  color: #f3e4c0;
+  font-size: 11px;
+  padding: 3px 10px;
+}
+
+.keio-lp-hero-title {
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.42;
+  letter-spacing: 0.02em;
+}
+
+.keio-lp-btn {
+  border-radius: 4px;
+  box-shadow: none !important;
+  letter-spacing: 0.03em;
+}
+
+/* 3. クイックナビ（カプセル羅列を廃止 → 端正な下線テキストナビ帯へ） */
+.keio-quick-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  gap: 0;
+  margin: 0 0 56px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--keio-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.keio-quick-nav-link {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--keio-muted);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.keio-quick-nav-link:hover {
+  background: transparent;
+  color: var(--keio-primary);
+  border-bottom-color: var(--keio-primary);
+}
+
+.keio-quick-nav-link--accent {
+  margin-left: auto;
+  background: transparent;
+  color: var(--keio-accent);
+  border-bottom-color: var(--keio-accent);
+}
+
+/* セクション見出しの品格強化 */
+.keio-lp-section {
+  margin-bottom: clamp(64px, 8vw, 92px);
+}
+
+.keio-section-eyebrow {
+  color: var(--keio-accent);
+  letter-spacing: 0.18em;
+  font-size: 10.5px;
+  margin-bottom: 8px;
+}
+
+.keio-lp-section-title {
+  border-left: none;
+  padding-left: 0;
+  font-size: clamp(22px, 2.8vw, 30px);
+  line-height: 1.38;
+  letter-spacing: 0.02em;
+  color: var(--keio-primary);
+}
+
+.keio-section-lead {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--keio-muted);
+}
+
+/* 4. 共感セクション：非対称2カラム（箱なし・1px横罫線） */
+.keio-ed-split-section {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: start;
+  padding-top: 8px;
+}
+
+.keio-ed-split-head {
+  position: sticky;
+  top: 84px;
+}
+
+.keio-ed-empathy-list {
+  border-top: 1px solid var(--keio-primary);
+}
+
+.keio-ed-empathy-row {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--keio-border);
+}
+
+.keio-ed-empathy-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.keio-ed-index {
+  font-family: var(--keio-font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--keio-accent);
+}
+
+.keio-ed-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--keio-muted);
+  letter-spacing: 0.04em;
+}
+
+.keio-ed-worry {
+  margin: 0 0 10px;
+  font-family: var(--keio-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--keio-ink);
+}
+
+.keio-ed-answer {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--keio-muted);
+}
+
+/* 5. 八の字スパイラル枠の引き算（静かな白紙キャンバス） */
+.keio-spiral-banner {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--keio-border);
+  border-radius: 6px;
+  box-shadow: none;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 44px);
+  margin-bottom: clamp(64px, 8vw, 92px);
+}
+
+.keio-spiral-desc-card {
+  border-radius: 4px;
+  border: none;
+  border-top: 2px solid var(--keio-primary);
+  background: #faf9f6;
+  padding: 18px 20px;
+}
+
+.keio-spiral-desc-card--gold {
+  border-top-color: var(--keio-accent);
+  background: #faf8f3;
+}
+
+/* 6. 学びの3つの特徴（大きな明朝番号＋横罫線エディトリアル行・箱なし） */
+.keio-ed-features-list {
+  border-top: 1px solid var(--keio-primary);
+}
+
+.keio-ed-feature-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 24px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--keio-border);
+  align-items: start;
+}
+
+.keio-ed-feature-num {
+  font-family: var(--keio-font-display);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(15, 31, 68, 0.22);
+  letter-spacing: -0.02em;
+}
+
+.keio-ed-feature-title {
+  margin: 0 0 12px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(18px, 2.1vw, 22px);
+  font-weight: 700;
+  color: var(--keio-primary);
+  line-height: 1.45;
+}
+
+.keio-ed-feature-texts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.keio-ed-feature-texts p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--keio-muted);
+}
+
+/* 7. コース・指導形態・特別講座・志望校（角丸と影を削ぎ落とし上端2pxアクセント線へ統一） */
+.keio-course-card,
+.keio-format-card,
+.keio-special-card,
+.keio-target-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--keio-border);
+  border-top: 2px solid var(--keio-primary);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.keio-course-grade,
+.keio-format-ratio,
+.keio-target-badge {
+  border-radius: 2px;
+  background: var(--keio-primary);
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.keio-course-tag,
+.keio-special-badge {
+  border-radius: 2px;
+  background: var(--keio-accent-soft);
+  color: var(--keio-accent);
+}
+
+.keio-target-chip {
+  border-radius: 2px;
+  background: #faf9f6;
+  border: 1px solid var(--keio-border);
+  color: var(--keio-ink);
+  font-weight: 600;
+}
+
+/* 8. AAA 認証プレート（派手な金丸エンブレム廃止 → 格調高いネイビー×細線ゴールド） */
+.keio-aaa-banner {
+  border-radius: 4px;
+  background: #0f1f44;
+  border: 1px solid rgba(212, 175, 99, 0.45);
+  box-shadow: none;
+  padding: 28px 32px;
+  margin-bottom: 44px;
+}
+
+.keio-aaa-emblem {
+  width: 82px;
+  height: 82px;
+  border-radius: 2px;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 99, 0.72);
+  outline: 1px solid rgba(212, 175, 99, 0.28);
+  outline-offset: 4px;
+  color: #f0d799;
+  box-shadow: none;
+}
+
+.keio-aaa-grade {
+  font-family: var(--keio-font-display);
+  font-size: 24px;
+  letter-spacing: 0.06em;
+}
+
+.keio-aaa-sub {
+  color: rgba(240, 215, 153, 0.85);
+}
+
+/* 9. 5つの安心サポート（絵文字廃止・箱なし・番号＋細い上罫線のクリーン設計） */
+.keio-support-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px 28px;
+}
+
+.keio-support-card {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-top: 1px solid var(--keio-primary);
+  border-radius: 0;
+  padding: 18px 0 8px;
+  box-shadow: none;
+}
+
+.keio-support-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: var(--keio-accent);
+}
+
+.keio-support-top {
+  gap: 12px;
+  margin-bottom: 10px;
+  align-items: baseline;
+}
+
+.keio-support-num {
+  font-family: var(--keio-font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--keio-accent);
+}
+
+.keio-support-tag {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--keio-muted);
+}
+
+.keio-support-title {
+  font-family: var(--keio-font-display);
+  font-size: 17px;
+  color: var(--keio-primary);
+}
+
+/* 10. 生徒の声・合格体験談（落ち着いた白紙＋左ゴールドアクセント） */
+.keio-voice-card {
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-left: 4px solid var(--keio-accent);
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 28px 32px;
+}
+
+.keio-voice-badge {
+  border-radius: 2px;
+  background: var(--keio-primary);
+}
+
+.keio-voice-metric {
+  background: #faf9f6;
+  border: 1px solid var(--keio-border);
+  border-radius: 4px;
+}
+
+/* 11. 授業料＆HP特典＆スカラシップ（派手な黄色を引き算） */
+.keio-campaign-box {
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-top: 3px solid var(--keio-accent);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.keio-campaign-pill {
+  border-radius: 2px;
+  background: var(--keio-accent);
+}
+
+.keio-campaign-title {
+  color: var(--keio-primary);
+}
+
+.keio-campaign-card {
+  background: #faf9f6;
+  border: 1px solid var(--keio-border);
+  border-radius: 4px;
+}
+
+.keio-tuition-tab {
+  border-radius: 4px;
+  border: 1px solid var(--keio-border);
+  background: #ffffff;
+}
+
+.keio-tuition-tab.is-active {
+  background: var(--keio-primary);
+  border-color: var(--keio-primary);
+  box-shadow: none;
+}
+
+.keio-tuition-table-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1px solid var(--keio-border);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.keio-tuition-scroll {
+  border-radius: 2px;
+  border-color: var(--keio-border);
+}
+
+.keio-tuition-table thead th {
+  background: #f5f3ee;
+}
+
+.keio-tuition-table thead th.is-accent {
+  background: #eae6dc;
+  color: var(--keio-primary);
+}
+
+.keio-tuition-price.is-accent {
+  background: #faf9f6;
+}
+
+.keio-scholarship-box {
+  background: #0f1f44;
+  border: 1px solid rgba(212, 175, 99, 0.45);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.keio-scholarship-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 99, 0.35);
+  border-radius: 4px;
+}
+
+.keio-tuition-notes-box,
+.keio-tuition-cta-bridge {
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+}
+
+/* 12. 変化のビジョン：横並び Before → After エディトリアル対比行 */
+.keio-ed-vision-list {
+  border-top: 1px solid var(--keio-primary);
+}
+
+.keio-ed-vision-row {
+  display: grid;
+  grid-template-columns: 1fr 48px 1.15fr;
+  gap: 16px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--keio-border);
+}
+
+.keio-ed-vision-label {
+  display: inline-block;
+  font-family: var(--keio-font-eyebrow);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--keio-muted);
+  margin-bottom: 6px;
+}
+
+.keio-ed-vision-label--after {
+  color: var(--keio-accent);
+}
+
+.keio-ed-vision-before p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--keio-muted);
+}
+
+.keio-ed-vision-arrow {
+  text-align: center;
+  font-size: 20px;
+  color: var(--keio-accent);
+}
+
+.keio-ed-vision-after {
+  padding-left: 20px;
+  border-left: 2px solid var(--keio-primary);
+}
+
+.keio-ed-vision-after p {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--keio-primary);
+}
+
+/* 13. 体験の流れ・お知らせ・カレンダー・アクセス・フッターの統一 */
+.keio-flow-card,
+.keio-notice-card,
+.keio-access-info-card,
+.keio-recruit-bar {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--keio-border);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.keio-contact-channel {
+  border-radius: 4px;
+  box-shadow: none !important;
+}
+
+.keio-contact-channel--line {
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-left: 4px solid #06c755;
+  color: var(--keio-ink);
+}
+
+.keio-contact-channel--phone {
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-left: 4px solid var(--keio-primary);
+  color: var(--keio-ink);
+}
+
+.keio-contact-channel--mail {
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-left: 4px solid var(--keio-accent);
+  color: var(--keio-ink);
+}
+
+.keio-countdown-board {
+  border-radius: 4px;
+  background: #0f1f44;
+  box-shadow: none;
+}
+
+.keio-countdown-card {
+  border-radius: 4px;
+}
+
+.keio-bottom-cta {
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-top: 3px solid var(--keio-primary);
+  box-shadow: none;
+}
+
+/* 14. FAQ：1px 罫線アコーディオン */
+.keio-ed-faq-list {
+  border-top: 1px solid var(--keio-primary);
+}
+
+.keio-ed-faq-item {
+  border-bottom: 1px solid var(--keio-border);
+}
+
+.keio-ed-faq-q {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 4px;
+  font-family: var(--keio-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--keio-primary);
+  line-height: 1.5;
+}
+
+.keio-ed-faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.keio-ed-faq-plus {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.keio-ed-faq-plus::before,
+.keio-ed-faq-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 1.5px;
+  background: var(--keio-accent);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.keio-ed-faq-plus::after {
+  transform: rotate(90deg);
+}
+
+.keio-ed-faq-item[open] .keio-ed-faq-plus::after {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.keio-ed-faq-a {
+  margin: 0;
+  padding: 0 28px 22px 4px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--keio-muted);
+}
+
+/* エディトリアル新構造 レスポンシブ */
+@media (max-width: 860px) {
+  .keio-ed-split-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .keio-ed-split-head {
+    position: static;
+  }
+
+  .keio-ed-feature-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 0;
+  }
+
+  .keio-ed-feature-texts {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .keio-ed-vision-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .keio-ed-vision-arrow {
+    text-align: left;
+    transform: rotate(90deg);
+    width: fit-content;
+  }
+
+  .keio-ed-vision-after {
+    padding-left: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .keio-lp-audience-bar,
+  .keio-lp-wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .keio-ed-empathy-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
