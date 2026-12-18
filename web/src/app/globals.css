@@ -3799,48 +3799,117 @@ body.keio-lp-body {
   letter-spacing: 0.03em;
 }
 
-/* 3. クイックナビ（カプセル羅列を廃止 → 端正な下線テキストナビ帯へ） */
+/* 3. クイックナビ（横スクロールなし・PC4列／スマホ2列のメニューボタン一覧） */
 .keio-quick-nav {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  gap: 0;
-  margin: 0 0 56px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--keio-border);
-  border-radius: 0;
+  display: block;
+  overflow: visible;
+  margin: 0 0 52px;
+  padding: 18px 20px 20px;
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-top: 2px solid var(--keio-primary);
+  border-radius: 4px;
   box-shadow: none;
 }
 
-.keio-quick-nav-link {
-  flex: 0 0 auto;
-  min-height: 48px;
-  padding: 12px 18px;
-  border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: transparent;
+.keio-quick-nav-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+}
+
+.keio-quick-nav-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--keio-accent);
+}
+
+.keio-quick-nav-caption {
+  font-size: 12px;
   color: var(--keio-muted);
+}
+
+.keio-quick-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.keio-quick-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--keio-border);
+  border-radius: 4px;
+  background: #faf9f6;
+  color: var(--keio-primary);
   font-size: 13px;
   font-weight: 700;
-  white-space: nowrap;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  line-height: 1.35;
+  white-space: normal;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .keio-quick-nav-link:hover {
-  background: transparent;
+  background: #ffffff;
   color: var(--keio-primary);
-  border-bottom-color: var(--keio-primary);
+  border-color: var(--keio-primary);
+}
+
+.keio-quick-nav-arrow {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--keio-accent);
 }
 
 .keio-quick-nav-link--accent {
-  margin-left: auto;
-  background: transparent;
-  color: var(--keio-accent);
-  border-bottom-color: var(--keio-accent);
+  grid-column: span 2;
+  margin-left: 0;
+  background: var(--keio-primary);
+  border-color: var(--keio-primary);
+  color: #ffffff;
+}
+
+.keio-quick-nav-link--accent .keio-quick-nav-arrow {
+  color: #f3e4c0;
+}
+
+.keio-quick-nav-link--accent:hover {
+  background: #1a2f5c;
+  border-color: #1a2f5c;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .keio-quick-nav {
+    margin-bottom: 40px;
+    padding: 14px;
+  }
+
+  .keio-quick-nav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .keio-quick-nav-link {
+    min-height: 46px;
+    padding: 10px 11px;
+    font-size: 12.5px;
+  }
+
+  .keio-quick-nav-link--accent {
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: 10px;
+  }
 }
 
 /* セクション見出しの品格強化 */

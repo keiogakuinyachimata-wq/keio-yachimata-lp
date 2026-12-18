@@ -153,32 +153,61 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </section>
 
-        {/* ページ内クイックナビゲーション（モバイル44pxタップ最適化・JSゼロ） */}
-        <nav className="keio-quick-nav" aria-label="ページ内ショートカット">
-          <a href="#keio-spiral" className="keio-quick-nav-link">
-            八の字カリキュラム
-          </a>
-          <a href="#keio-formats" className="keio-quick-nav-link">
-            指導形態・サポート
-          </a>
-          <a href="#keio-tuition" className="keio-quick-nav-link">
-            授業料一覧
-          </a>
-          <a href="#keio-voices" className="keio-quick-nav-link">
-            合格体験談
-          </a>
-          <a href="#keio-exam-calendar" className="keio-quick-nav-link">
-            テスト・入試日程
-          </a>
-          <a href="#keio-notices" className="keio-quick-nav-link">
-            お知らせ
-          </a>
-          <a
-            href="#keio-access"
-            className="keio-quick-nav-link keio-quick-nav-link--accent"
-          >
-            アクセス・相談
-          </a>
+        {/* ページ内クイックナビゲーション（横スクロールなし・メニューボタン一覧） */}
+        <nav className="keio-quick-nav" aria-label="ページ内メニュー">
+          <div className="keio-quick-nav-head">
+            <span className="keio-quick-nav-eyebrow">MENU</span>
+            <span className="keio-quick-nav-caption">
+              知りたい項目をタップして移動できます
+            </span>
+          </div>
+          <div className="keio-quick-nav-grid">
+            <a href="#keio-spiral" className="keio-quick-nav-link">
+              <span>八の字カリキュラム</span>
+              <span className="keio-quick-nav-arrow" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+            <a href="#keio-formats" className="keio-quick-nav-link">
+              <span>指導形態・サポート</span>
+              <span className="keio-quick-nav-arrow" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+            <a href="#keio-tuition" className="keio-quick-nav-link">
+              <span>授業料一覧</span>
+              <span className="keio-quick-nav-arrow" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+            <a href="#keio-voices" className="keio-quick-nav-link">
+              <span>合格体験談</span>
+              <span className="keio-quick-nav-arrow" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+            <a href="#keio-exam-calendar" className="keio-quick-nav-link">
+              <span>テスト・入試日程</span>
+              <span className="keio-quick-nav-arrow" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+            <a href="#keio-notices" className="keio-quick-nav-link">
+              <span>お知らせ</span>
+              <span className="keio-quick-nav-arrow" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+            <a
+              href="#keio-access"
+              className="keio-quick-nav-link keio-quick-nav-link--accent"
+            >
+              <span>アクセス・無料相談</span>
+              <span className="keio-quick-nav-arrow" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+          </div>
         </nav>
 
         {/* ② 共感と壁（非対称2カラム・箱を排したエディトリアル構成） */}
