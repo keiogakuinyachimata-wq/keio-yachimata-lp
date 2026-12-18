@@ -4454,3 +4454,15 @@ body.keio-lp-body {
     gap: 8px;
   }
 }
+
+
+/* 定期テスト対策講座カテゴリ（カレンダー専用フォレストグリーン） */
+.keio-cal-tone--study.keio-cal-dot {
+  background: #15803d;
+}
+
+.keio-cal-tone--study.keio-cal-pill,
+.keio-cal-tone--study.keio-cal-badge {
+  background: #dcfce7;
+  color: #166534;
+}

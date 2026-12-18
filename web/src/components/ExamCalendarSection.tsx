@@ -17,6 +17,8 @@ function getCategoryClass(category: ExamEvent["category"]): string {
   switch (category) {
     case "入試本番":
       return "keio-cal-tone--exam";
+    case "定期テスト対策":
+      return "keio-cal-tone--study";
     case "中学 定期・実力":
       return "keio-cal-tone--jhs";
     case "高校 定期・模試":
@@ -140,7 +142,8 @@ export function ExamCalendarSection() {
         ? byCategory
         : byCategory.filter(
             (e) =>
-              e.category !== "中学 定期・実力" ||
+              (e.category !== "中学 定期・実力" &&
+                e.category !== "定期テスト対策") ||
               e.jhsSchool === selectedJhsSchool
           );
     return [...bySchool].sort((a, b) => a.date.localeCompare(b.date));
