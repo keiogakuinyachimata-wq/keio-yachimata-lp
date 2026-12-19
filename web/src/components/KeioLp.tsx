@@ -47,30 +47,38 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
 
   return (
     <div className="keio-page-shell">
-      {/* スティッキー表示対象切替バー */}
-      <header className="keio-header">
-        <div
-          className="keio-lp-audience-bar"
-          role="region"
-          aria-label="表示対象の切り替え"
-        >
-          <a href="#" className="keio-brand-block keio-brand-home-link">
-            <img
-              src="/images/logos/keio-main-logo.webp"
-              alt="理系・文系総合進学塾 慶桜学院 ロゴ"
-              width={640}
-              height={366}
-              className="keio-header-logo keio-header-logo--plate"
-              decoding="async"
-            />
-            <div className="keio-brand-texts">
-              <span className="keio-brand-sub">理系・文系総合進学塾</span>
-              <strong className="keio-brand-main-name">
-                慶桜学院<span className="keio-brand-area-inline">（千葉県八街市）</span>
-              </strong>
-            </div>
+      {/* ヘッダー：上段に中央ロゴ帯（PC/スマホ共通）、下段に主要ナビ＆対象切替 */}
+      <header className="keio-header keio-header--centered">
+        <div className="keio-header-banner-band">
+          <a
+            href="#"
+            className="keio-header-banner-link"
+            aria-label="理系・文系総合進学塾 慶桜学院 八街校 トップへ"
+          >
+            <picture>
+              <source
+                media="(max-width: 768px)"
+                srcSet="/images/logos/keio-main-logo.webp"
+              />
+              <img
+                src="/images/logos/keio-header-banner.webp"
+                alt="理系・文系総合進学塾 慶桜学院 KEIO GAKUIN 八街校"
+                width={1600}
+                height={333}
+                className="keio-header-banner-img"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
           </a>
+        </div>
 
+        <div
+          className="keio-lp-audience-bar keio-header-utility-bar"
+          role="region"
+          aria-label="主要メニューと表示対象の切り替え"
+        >
           {/* 上部ヘッダー主要4大項目（PC表示・どこからでも選べる導線①） */}
           <nav className="keio-header-nav" aria-label="主要メニュー">
             <a href="#keio-tuition" className="keio-header-nav-link">
@@ -130,26 +138,12 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
         >
           <div className="keio-fv-grid">
             <div className="keio-fv-copy">
-              {/* 一目で「慶桜学院」とわかるブランドプレート */}
-              <div className="keio-fv-brand-row">
-                <img
-                  src="/images/logos/keio-main-logo.webp"
-                  alt="理系・文系総合進学塾 慶桜学院"
-                  width={640}
-                  height={366}
-                  className="keio-fv-logo-plate"
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                />
-                <span className="keio-fv-cert-pill">
-                  全国学習塾協会 学習塾認証AAA（{SITE_LINKS.certificationNumber}）
-                </span>
-              </div>
-
               <div className="keio-hero-badges">
                 <span id="lp-badge" className="keio-fv-badge">
                   {data.badge}
+                </span>
+                <span className="keio-fv-cert-pill">
+                  全国学習塾協会 学習塾認証AAA（{SITE_LINKS.certificationNumber}）
                 </span>
               </div>
 
@@ -799,9 +793,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
         <div className="keio-footer-brand">
           <img
             src="/images/logos/keio-main-logo.webp"
-            alt="理系・文系総合進学塾 慶桜学院 ロゴ"
-            width={640}
-            height={366}
+            alt="理系・文系総合進学塾 慶桜学院 KEIO GAKUIN 八街校"
+            width={900}
+            height={407}
             className="keio-footer-logo keio-footer-logo--plate"
             loading="lazy"
             decoding="async"
