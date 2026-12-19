@@ -11,8 +11,6 @@ import SchoolStrengthsSection from "@/components/SchoolStrengthsSection";
 import TuitionSection from "@/components/TuitionSection";
 import AccessContactSection from "@/components/AccessContactSection";
 import { FloatingNavControls } from "@/components/FloatingNavControls";
-import { YotsubaSpiral3DStage } from "@/components/web3d/YotsubaSpiral3DStage";
-import { SpiralSunriseFeature } from "@/components/web3d/SpiralSunriseFeature";
 import { UNIFIED_MENU_ITEMS } from "@/config/navItems";
 import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 
@@ -379,12 +377,6 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               慶桜学院の独自メソッド「四つ葉スパイラル学習カリキュラム」では、系統学習・科学的探究・キャリア探究・自律学習の4つを循環させ、一般入試（定期テスト・共通テスト・国公立／私立一般）から総合型選抜・公募推薦・指定校推薦まですべての受験形式に対応する自走する力を育てます。
             </p>
           </div>
-
-          {/* 3DCG インタラクティブ・四つ葉スパイラルモデル */}
-          <YotsubaSpiral3DStage />
-
-          {/* 承認済み C5→C6 朝焼け四つ葉ビジュアル（MEDIA-C5C6-001） */}
-          <SpiralSunriseFeature />
 
           <figure className="keio-yotsuba-figure">
             <img
