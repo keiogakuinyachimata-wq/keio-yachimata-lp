@@ -54,7 +54,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           role="region"
           aria-label="表示対象の切り替え"
         >
-          <div className="keio-brand-block">
+          <a href="#" className="keio-brand-block keio-brand-home-link">
             <img
               src="/images/logos/keio-main-logo.webp"
               alt="理系・文系総合進学塾 慶桜学院 ロゴ"
@@ -63,8 +63,13 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               className="keio-header-logo keio-header-logo--plate"
               decoding="async"
             />
-            <span className="keio-brand-area-tag">千葉県八街市</span>
-          </div>
+            <div className="keio-brand-texts">
+              <span className="keio-brand-sub">理系・文系総合進学塾</span>
+              <strong className="keio-brand-main-name">
+                慶桜学院<span className="keio-brand-area-inline">（千葉県八街市）</span>
+              </strong>
+            </div>
+          </a>
 
           {/* 上部ヘッダー主要4大項目（PC表示・どこからでも選べる導線①） */}
           <nav className="keio-header-nav" aria-label="主要メニュー">
@@ -125,12 +130,26 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
         >
           <div className="keio-fv-grid">
             <div className="keio-fv-copy">
+              {/* 一目で「慶桜学院」とわかるブランドプレート */}
+              <div className="keio-fv-brand-row">
+                <img
+                  src="/images/logos/keio-main-logo.webp"
+                  alt="理系・文系総合進学塾 慶桜学院"
+                  width={640}
+                  height={366}
+                  className="keio-fv-logo-plate"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <span className="keio-fv-cert-pill">
+                  全国学習塾協会 学習塾認証AAA（{SITE_LINKS.certificationNumber}）
+                </span>
+              </div>
+
               <div className="keio-hero-badges">
                 <span id="lp-badge" className="keio-fv-badge">
                   {data.badge}
-                </span>
-                <span className="keio-fv-cert-pill">
-                  全国学習塾協会 学習塾認証AAA（{SITE_LINKS.certificationNumber}）
                 </span>
               </div>
 
