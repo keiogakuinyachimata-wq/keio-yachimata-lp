@@ -9,6 +9,7 @@ export interface SiteNavItem {
 }
 
 export const UNIFIED_MENU_ITEMS: SiteNavItem[] = [
+  { id: "keio-greeting", label: "塾長からのご挨拶" },
   { id: "keio-spiral", label: "四つ葉スパイラル" },
   { id: "keio-formats", label: "指導形態・コース" },
   { id: "keio-tuition", label: "授業料一覧" },

@@ -10,6 +10,7 @@ import { ExamCalendarSection } from "@/components/ExamCalendarSection";
 import SchoolStrengthsSection from "@/components/SchoolStrengthsSection";
 import TuitionSection from "@/components/TuitionSection";
 import AccessContactSection from "@/components/AccessContactSection";
+import { PrincipalGreetingSection } from "@/components/PrincipalGreetingSection";
 import { FloatingNavControls } from "@/components/FloatingNavControls";
 import { UNIFIED_MENU_ITEMS } from "@/config/navItems";
 import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
@@ -365,6 +366,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             ))}
           </div>
         </RevealSection>
+
+        {/* 塾長からのご挨拶（動画＋メッセージ：共感の直後に人の温度感と安心を届ける） */}
+        <PrincipalGreetingSection />
 
         {/* 独自メソッド解説：「四つ葉スパイラル学習カリキュラム」図解 ＋ 開閉式「指導方針・4つの学びの詳細はコチラ」 */}
         <RevealSection id="keio-spiral" className="keio-spiral-banner">

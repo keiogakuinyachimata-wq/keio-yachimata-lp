@@ -5766,8 +5766,8 @@ a.keio-quick-info-card:hover {
   }
 
   .keio-quick-nav--top .keio-quick-nav-link {
-    min-height: 38px;
-    padding: 7px 10px;
+    min-height: 44px;
+    padding: 8px 10px;
     font-size: 12.5px;
   }
 
@@ -6161,5 +6161,149 @@ a.keio-quick-info-card:hover {
 @media (prefers-reduced-motion: reduce) {
   .keio-sunrise-c6-card {
     animation: none;
+  }
+}
+
+/* =========================================================================
+   塾長からのご挨拶セクション（縦型9:16動画 × 慶桜ネイビー・和紙エディトリアル）
+   ========================================================================= */
+.keio-greeting-section {
+  background: #ffffff;
+  border: 1px solid var(--keio-border);
+  border-top: 3px solid var(--keio-primary);
+  border-radius: 6px;
+  padding: clamp(22px, 3.6vw, 40px);
+}
+
+.keio-greeting-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: clamp(22px, 3.6vw, 44px);
+  align-items: center;
+}
+
+.keio-greeting-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.keio-greeting-video-frame {
+  width: 100%;
+  max-width: 296px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(154, 107, 36, 0.5);
+  background: #0f1f44;
+  box-shadow: 0 12px 28px rgba(15, 31, 68, 0.14);
+}
+
+.keio-greeting-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #0f1f44;
+}
+
+.keio-greeting-video-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--keio-muted);
+  text-align: center;
+}
+
+.keio-greeting-title {
+  margin: 6px 0 12px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--keio-primary);
+}
+
+.keio-greeting-lead {
+  margin: 0 0 12px;
+  font-family: var(--keio-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--keio-ink);
+}
+
+.keio-greeting-text {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--keio-muted);
+}
+
+.keio-greeting-promises {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keio-greeting-promises li {
+  padding: 11px 14px;
+  border-radius: 4px;
+  background: #faf9f6;
+  border: 1px solid var(--keio-border);
+  border-left: 3px solid var(--keio-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.keio-greeting-promises strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--keio-primary);
+}
+
+.keio-greeting-promises span {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--keio-muted);
+}
+
+.keio-greeting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.keio-greeting-actions .keio-lp-btn {
+  min-height: 44px;
+}
+
+@media (max-width: 820px) {
+  .keio-greeting-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .keio-greeting-video-frame {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 560px) {
+  .keio-greeting-section {
+    padding: 18px 14px;
+  }
+
+  .keio-greeting-actions {
+    flex-direction: column;
+  }
+
+  .keio-greeting-actions .keio-lp-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
