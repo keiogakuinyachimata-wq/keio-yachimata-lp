@@ -1,26 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-interface SectionNavItem {
-  id: string;
-  label: string;
-}
-
-const SECTION_ITEMS: SectionNavItem[] = [
-  { id: "keio-empathy", label: "こんなお悩み・不安に" },
-  { id: "keio-quick-info", label: "基本情報・指導方針" },
-  { id: "keio-spiral", label: "四つ葉スパイラル" },
-  { id: "keio-formats", label: "指導形態・サポート" },
-  { id: "keio-tuition", label: "授業料一覧" },
-  { id: "keio-exam-calendar", label: "テスト・入試日程" },
-  { id: "keio-notices", label: "お知らせ" },
-  { id: "keio-access", label: "アクセス・無料相談" },
-];
+import { UNIFIED_MENU_ITEMS } from "@/config/navItems";
 
 export function FloatingNavControls() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("keio-empathy");
+  const [activeId, setActiveId] = useState<string>(UNIFIED_MENU_ITEMS[0].id);
   const menuWrapRef = useRef<HTMLDivElement | null>(null);
 
   // 現在閲覧中のセクションを軽量 IntersectionObserver で検知
@@ -29,7 +14,7 @@ export function FloatingNavControls() {
       return;
     }
 
-    const targets = SECTION_ITEMS.map((item) =>
+    const targets = UNIFIED_MENU_ITEMS.map((item) =>
       document.getElementById(item.id)
     ).filter((el): el is HTMLElement => el !== null);
 
@@ -97,11 +82,11 @@ export function FloatingNavControls() {
   };
 
   const activeLabel =
-    SECTION_ITEMS.find((item) => item.id === activeId)?.label ?? "トップ";
+    UNIFIED_MENU_ITEMS.find((item) => item.id === activeId)?.label ?? "トップ";
 
   return (
     <>
-      {/* 右下クイックメニュー（開閉式・PC/スマホ共通） */}
+      {/* 右下クイックメニュー（開閉式・ページ上部メニューと完全統一） */}
       <div className="keio-fab-menu" ref={menuWrapRef}>
         {menuOpen && (
           <div
@@ -115,13 +100,15 @@ export function FloatingNavControls() {
               <span className="keio-fab-current-label">{activeLabel}</span>
             </div>
             <ul className="keio-fab-list">
-              {SECTION_ITEMS.map((item) => {
+              {UNIFIED_MENU_ITEMS.map((item) => {
                 const isCurrent = item.id === activeId;
                 return (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className={`keio-fab-link ${isCurrent ? "is-current" : ""}`}
+                      className={`keio-fab-link ${isCurrent ? "is-current" : ""} ${
+                        item.accent ? "is-accent" : ""
+                      }`}
                       onClick={() => setMenuOpen(false)}
                     >
                       <span>{item.label}</span>
@@ -172,7 +159,7 @@ export function FloatingNavControls() {
           <span className="keio-sp-bottom-sub" aria-hidden="true">
             時
           </span>
-          <span>時間帯</span>
+          <span>時間帯・日程</span>
         </a>
         <a href="#keio-notices" className="keio-sp-bottom-btn">
           <span className="keio-sp-bottom-sub" aria-hidden="true">

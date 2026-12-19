@@ -11,6 +11,8 @@ import SchoolStrengthsSection from "@/components/SchoolStrengthsSection";
 import TuitionSection from "@/components/TuitionSection";
 import AccessContactSection from "@/components/AccessContactSection";
 import { FloatingNavControls } from "@/components/FloatingNavControls";
+import { YotsubaSpiral3DStage } from "@/components/web3d/YotsubaSpiral3DStage";
+import { UNIFIED_MENU_ITEMS } from "@/config/navItems";
 import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 
 interface KeioLpProps {
@@ -131,6 +133,35 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           <span className="keio-spiral-rail-progress" />
         </div>
 
+        {/* ページ上部・統一メニュー（右下クイックメニューと項目・順序を完全統一） */}
+        <nav
+          className="keio-quick-nav keio-quick-nav--top"
+          aria-label="ページ内メニュー"
+        >
+          <div className="keio-quick-nav-head">
+            <span className="keio-quick-nav-eyebrow">MENU</span>
+            <span className="keio-quick-nav-caption">
+              知りたい項目をタップしてすぐ移動できます
+            </span>
+          </div>
+          <div className="keio-quick-nav-grid">
+            {UNIFIED_MENU_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`keio-quick-nav-link keio-tap-feedback ${
+                  item.accent ? "keio-quick-nav-link--accent" : ""
+                }`}
+              >
+                <span>{item.label}</span>
+                <span className="keio-quick-nav-arrow" aria-hidden="true">
+                  ↓
+                </span>
+              </a>
+            ))}
+          </div>
+        </nav>
+
         {/* ファーストビュー：人の温度感（講師伴走）× 生徒モヤモヤ・保護者3不安の二者導線 */}
         <section
           className="keio-lp-hero keio-lp-hero--editorial"
@@ -161,7 +192,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               <p id="lp-hero-sub" className="keio-fv-sub">
                 {audience === "student"
                   ? "何から手をつければいいかわからない日も大丈夫。講師が隣で伴走し、「わかる」を「自分で解ける」まで一緒に積み上げます。"
-                  : "小・中・高の税込授業料を全公開。無料送迎バス・毎日開放の自習室・3つの指導形態で、お子さまのペースとご家庭の生活リズムを支えます。"}
+                  : "小・中・高の税込授業料を全公開。無料送迎車・毎日開放の自習室・3つの指導形態で、お子さまのペースとご家庭の生活リズムを支えます。"}
               </p>
 
               {/* 二者導線クイック切替（生徒のモヤモヤ／保護者の3つの不安） */}
@@ -272,7 +303,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 テスト対策・無料送迎・自習室
               </h3>
               <p className="keio-quick-info-text">
-                定期テスト対策は土日8:55〜17:05（全4日間）。自習室は毎日開放・無料送迎バス完備。
+                定期テスト対策は土日8:55〜17:05（全4日間）。自習室は毎日開放・無料送迎車完備。
               </p>
               <span className="keio-quick-info-link">日程・時間帯を見る →</span>
             </a>
@@ -306,63 +337,6 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             </a>
           </div>
         </RevealSection>
-
-        {/* ページ内クイックナビゲーション（横スクロールなし・メニューボタン一覧） */}
-        <nav className="keio-quick-nav" aria-label="ページ内メニュー">
-          <div className="keio-quick-nav-head">
-            <span className="keio-quick-nav-eyebrow">MENU</span>
-            <span className="keio-quick-nav-caption">
-              知りたい項目をタップして移動できます
-            </span>
-          </div>
-          <div className="keio-quick-nav-grid">
-            <a href="#keio-spiral" className="keio-quick-nav-link">
-              <span>四つ葉カリキュラム</span>
-              <span className="keio-quick-nav-arrow" aria-hidden="true">
-                ↓
-              </span>
-            </a>
-            <a href="#keio-formats" className="keio-quick-nav-link">
-              <span>指導形態・サポート</span>
-              <span className="keio-quick-nav-arrow" aria-hidden="true">
-                ↓
-              </span>
-            </a>
-            <a href="#keio-tuition" className="keio-quick-nav-link">
-              <span>授業料一覧</span>
-              <span className="keio-quick-nav-arrow" aria-hidden="true">
-                ↓
-              </span>
-            </a>
-            <a href="#keio-voices" className="keio-quick-nav-link">
-              <span>合格体験談</span>
-              <span className="keio-quick-nav-arrow" aria-hidden="true">
-                ↓
-              </span>
-            </a>
-            <a href="#keio-exam-calendar" className="keio-quick-nav-link">
-              <span>テスト・入試日程</span>
-              <span className="keio-quick-nav-arrow" aria-hidden="true">
-                ↓
-              </span>
-            </a>
-            <a href="#keio-notices" className="keio-quick-nav-link">
-              <span>お知らせ</span>
-              <span className="keio-quick-nav-arrow" aria-hidden="true">
-                ↓
-              </span>
-            </a>
-            <a
-              href="#keio-access"
-              className="keio-quick-nav-link keio-quick-nav-link--accent"
-            >
-              <span>アクセス・無料相談</span>
-              <span className="keio-quick-nav-arrow" aria-hidden="true">
-                ↓
-              </span>
-            </a>
-          </div>
-        </nav>
 
         {/* ② 共感と壁（非対称2カラム・箱を排したエディトリアル構成） */}
         <RevealSection
@@ -404,6 +378,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               慶桜学院の独自メソッド「四つ葉スパイラル学習カリキュラム」では、系統学習・科学的探究・キャリア探究・自律学習の4つを循環させ、一般入試（定期テスト・共通テスト・国公立／私立一般）から総合型選抜・公募推薦・指定校推薦まですべての受験形式に対応する自走する力を育てます。
             </p>
           </div>
+
+          {/* 3DCG インタラクティブ・四つ葉スパイラルモデル */}
+          <YotsubaSpiral3DStage />
 
           <figure className="keio-yotsuba-figure">
             <img

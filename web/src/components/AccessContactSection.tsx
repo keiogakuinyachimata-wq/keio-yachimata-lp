@@ -14,7 +14,7 @@ export default function AccessContactSection() {
         <span className="keio-section-eyebrow">ACCESS &amp; CONTACT</span>
         <h2 className="keio-lp-section-title">教室アクセス・お問い合わせ</h2>
         <p className="keio-section-lead">
-          体験授業・学習相談・送迎バスのルート確認・季節講習のお問い合わせは、公式LINE・お電話・メールからいつでもお気軽にご連絡ください。
+          体験授業・学習相談・送迎車のルート確認・季節講習のお問い合わせは、公式LINE・お電話・メールからいつでもお気軽にご連絡ください。
         </p>
       </div>
 
@@ -57,7 +57,7 @@ export default function AccessContactSection() {
             </div>
             <div className="keio-access-row">
               <dt>通塾支援</dt>
-              <dd>無料送迎バス運行／自習室毎日開放／iPad無料貸出</dd>
+              <dd>無料送迎車運行／自習室毎日開放／iPad無料貸出</dd>
             </div>
           </dl>
 
@@ -99,7 +99,7 @@ export default function AccessContactSection() {
               お電話でのお問い合わせ：{SITE_LINKS.phoneDisplay}
             </strong>
             <span className="keio-channel-desc">
-              スマートフォンからはタップですぐ発信できます。学習状況や送迎バスについてもお気軽にご質問ください。
+              スマートフォンからはタップですぐ発信できます。学習状況や送迎車についてもお気軽にご質問ください。
             </span>
           </a>
 

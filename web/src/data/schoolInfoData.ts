@@ -168,11 +168,11 @@ export const TARGET_SCHOOL_GROUPS: TargetSchoolGroup[] = [
 export const SUPPORT_PILLARS: SupportPillarItem[] = [
   {
     id: "bus",
-    icon: "🚌",
+    icon: "🚗",
     tag: "通塾サポート",
-    title: "無料送迎バス完備",
+    title: "無料送迎車完備",
     description:
-      "お仕事やご家庭の事情で送り迎えが難しい保護者さまのために、無料送迎バスを運行しています。安心・安全に通塾いただけます。",
+      "お仕事やご家庭の事情で送り迎えが難しい保護者さまのために、無料送迎車を運行しています。安心・安全に通塾いただけます。",
   },
   {
     id: "ipad",
