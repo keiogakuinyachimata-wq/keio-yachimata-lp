@@ -197,9 +197,11 @@ export const LP_DATA: Record<AudienceKey, AudienceContent> = {
       },
       {
         stepNumber: "STEP 03",
-        title: "個別面談・体験学習",
+        title: "個別面談・自力再現体験",
         description:
-          "専用アカウントでのやり取りをもとに、現在のつまずきや興味に合わせて個別面談・体験学習を実施します。",
+          "今のつまずきを整理し、先回りして教えすぎず「自分の手で解き直せる」感覚を確かめる体験指導を行います。無理な勧誘は一切ありません。",
+        highlight:
+          "「わかったつもり」で終わらせず、自分の力で解ける小さな成功体験を持ち帰れます",
       },
       {
         stepNumber: "STEP 04",
@@ -364,9 +366,11 @@ export const LP_DATA: Record<AudienceKey, AudienceContent> = {
       },
       {
         stepNumber: "STEP 03",
-        title: "個別面談・体験指導",
+        title: "個別学習相談・体験指導",
         description:
-          "お子さまの学習状況や八街市周辺からの通塾ペースを踏まえ、個別に面談および体験指導を行います。",
+          "お子さまの学習習慣や八街市周辺からの通塾ペースに寄り添い、自力再現指導を体験していただきます。強引な入塾勧誘は一切行いませんのでご安心ください。",
+        highlight:
+          "現状の課題と科学的アプローチを客観的にお伝えし、ご家庭でじっくりご検討いただけます",
       },
       {
         stepNumber: "STEP 04",

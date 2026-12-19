@@ -580,25 +580,48 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             <p className="keio-section-lead">{data.coursesLead}</p>
           </div>
           <div className="keio-course-grid">
-            {data.courses.map((course, idx) => (
-              <article
-                key={course.gradeLabel}
-                className="keio-course-card"
-                style={{ transitionDelay: `${idx * 100}ms` }}
-              >
-                <div className="keio-course-top">
-                  <span className="keio-course-grade">{course.gradeLabel}</span>
-                  <span className="keio-course-tag">{course.focusTag}</span>
-                </div>
-                <h3 className="keio-course-title">{course.title}</h3>
-                <p className="keio-course-summary">{course.summary}</p>
-                <ul className="keio-course-points">
-                  {course.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+            {data.courses.map((course, idx) => {
+              const isJuniorHigh = course.gradeLabel.includes("中学生");
+              return (
+                <article
+                  key={course.gradeLabel}
+                  className={`keio-course-card ${
+                    isJuniorHigh ? "keio-course-card--featured" : ""
+                  }`}
+                  style={{ transitionDelay: `${idx * 100}ms` }}
+                >
+                  <div className="keio-course-top">
+                    <span className="keio-course-grade">
+                      {course.gradeLabel}
+                    </span>
+                    <span className="keio-course-tag">{course.focusTag}</span>
+                  </div>
+                  <h3 className="keio-course-title">{course.title}</h3>
+                  <p className="keio-course-summary">{course.summary}</p>
+                  <ul className="keio-course-points">
+                    {course.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  <div className="keio-course-links">
+                    {isJuniorHigh && (
+                      <a
+                        href="#keio-exam-calendar"
+                        className="keio-course-link keio-course-link--primary keio-tap-feedback"
+                      >
+                        八街4中のテスト対策日程を見る →
+                      </a>
+                    )}
+                    <a
+                      href="#keio-tuition"
+                      className="keio-course-link keio-tap-feedback"
+                    >
+                      {course.gradeLabel}の月謝一覧を見る →
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </RevealSection>
 
@@ -730,6 +753,22 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 ? "自分のペースで、「わかる」と「おもしろい」を始めよう。"
                 : "基礎学力と将来の主体性、どちらも大切にする学びをご案内します。"}
             </h2>
+            {/* 最新PDCA反映：最下部 CTA 直上の3つの安心保証（リスクリバーサル） */}
+            <div
+              className="keio-bottom-guarantee-row"
+              role="list"
+              aria-label="体験・相談時の3つの安心"
+            >
+              <span className="keio-guarantee-pill" role="listitem">
+                ✓ 強引な勧誘・営業電話は一切なし
+              </span>
+              <span className="keio-guarantee-pill" role="listitem">
+                ✓ 志望校・進路が未定でも相談可能
+              </span>
+              <span className="keio-guarantee-pill" role="listitem">
+                ✓ 専用アカウントで相談履歴が残り安心
+              </span>
+            </div>
             <div className="keio-lp-cta-group keio-bottom-cta-actions">
               <a
                 className="keio-lp-btn keio-lp-btn--line"

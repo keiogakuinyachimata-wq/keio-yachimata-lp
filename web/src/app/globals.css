@@ -5928,3 +5928,86 @@ a.keio-quick-info-card:hover {
     padding: 12px 12px 14px;
   }
 }
+
+/* =========================================================================
+   最新PDCA反映：コースカード内アンカー導線 ＆ 最下部CTA「3つの安心保証」
+   ========================================================================= */
+.keio-course-card--featured {
+  border-top: 3px solid var(--keio-accent);
+  background: #fdfcf9;
+}
+
+.keio-course-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--keio-border);
+}
+
+.keio-course-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--keio-border);
+  background: #ffffff;
+  color: var(--keio-primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.keio-course-link:hover {
+  border-color: var(--keio-primary);
+  background: #f3f6fb;
+}
+
+.keio-course-link--primary {
+  background: #faf5ea;
+  border-color: rgba(154, 107, 36, 0.45);
+  color: var(--keio-primary);
+}
+
+.keio-course-link--primary:hover {
+  background: #f3ead6;
+  border-color: var(--keio-accent);
+}
+
+.keio-bottom-guarantee-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  margin: 0 auto 22px;
+}
+
+.keio-guarantee-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: #f3f6fb;
+  border: 1px solid rgba(15, 31, 68, 0.18);
+  color: var(--keio-primary);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+@media (max-width: 560px) {
+  .keio-bottom-guarantee-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .keio-guarantee-pill {
+    justify-content: center;
+    font-size: 12.5px;
+  }
+}
