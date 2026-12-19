@@ -140,6 +140,101 @@ export default function SchoolStrengthsSection() {
             </article>
           ))}
         </div>
+
+        {/* 実際の教室・自習室・学習環境ギャラリー（実写2枚＋学習イメージ3枚） */}
+        <div className="keio-gallery-wrap">
+          <div className="keio-special-head">
+            <span className="keio-section-eyebrow">CLASSROOM &amp; STUDY SPACE</span>
+            <h3 className="keio-special-title">
+              集中できる教室・個別自習ブースと学びの環境
+            </h3>
+          </div>
+
+          <div className="keio-gallery-primary">
+            <figure className="keio-gallery-card">
+              <img
+                src="/images/gallery/classroom-real.webp"
+                alt="慶桜学院の実際の教室風景（プロジェクター対応ホワイトボードと落ち着いた木目調の学習机）"
+                width={960}
+                height={720}
+                className="keio-gallery-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="keio-gallery-cap">
+                <strong>実際の教室風景</strong>
+                <span>
+                  プロジェクター対応ホワイトボードを備え、対話しながら理解を深める少人数・個別指導空間です。
+                </span>
+              </figcaption>
+            </figure>
+
+            <figure className="keio-gallery-card">
+              <img
+                src="/images/gallery/self-study-booth.webp"
+                alt="慶桜学院の実際の個別自習ブース（木目調の仕切りと個別デスクライトで集中できる自習環境）"
+                width={960}
+                height={720}
+                className="keio-gallery-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="keio-gallery-cap">
+                <strong>毎日使える個別自習ブース</strong>
+                <span>
+                  仕切りとデスクライト付きの静かな自習ブース。授業がない日も学校ワークやテスト勉強に集中できます。
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="keio-gallery-secondary">
+            <figure className="keio-gallery-subcard">
+              <img
+                src="/images/gallery/science-data-study.webp"
+                alt="科学的探究・データ分析の学習イメージ（研究データと文献資料）"
+                width={960}
+                height={720}
+                className="keio-gallery-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="keio-gallery-subcap">
+                科学的探究・データ読解（イメージ）
+              </figcaption>
+            </figure>
+
+            <figure className="keio-gallery-subcard">
+              <img
+                src="/images/gallery/exam-daruma-study.webp"
+                alt="志望校合格に向けた英語・受験学習のイメージ（英和辞書と赤だるま）"
+                width={960}
+                height={720}
+                className="keio-gallery-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="keio-gallery-subcap">
+                志望校合格への着実な演習（イメージ）
+              </figcaption>
+            </figure>
+
+            <figure className="keio-gallery-subcard">
+              <img
+                src="/images/gallery/daily-notebook.webp"
+                alt="日々のノートづくりと自走する学習習慣のイメージ"
+                width={960}
+                height={720}
+                className="keio-gallery-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="keio-gallery-subcap">
+                毎日の学習習慣と振り返り（イメージ）
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </RevealSection>
 
       {/* 3. 生徒の声・合格体験談 */}

@@ -116,6 +116,46 @@ export default function AccessContactSection() {
         </div>
       </div>
 
+      {/* 初めての方も迷わない：教室外観・道路沿い看板（実写） */}
+      <div className="keio-access-photos">
+        <figure className="keio-access-photo-card">
+          <img
+            src="/images/gallery/exterior-building.webp"
+            alt="慶桜学院が入る大平商店（大平のピーナツ・甘納豆）の建物外観。2階が教室です"
+            width={960}
+            height={720}
+            className="keio-gallery-img"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption className="keio-gallery-cap">
+            <strong>教室外観（大平商店 2F）</strong>
+            <span>
+              1階「大平のピーナツ・甘納豆」の建物2階が慶桜学院の教室です。
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure className="keio-access-photo-card">
+          <img
+            src="/images/gallery/exterior-signboard.webp"
+            alt="道路沿いにある慶桜学院と大平のピーナツの目印看板"
+            width={960}
+            height={720}
+            className="keio-gallery-img"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption className="keio-gallery-cap">
+            <strong>道路沿いの目印看板</strong>
+            <span>
+              お車・自転車でお越しの際はこちらの看板を目印にしてください（※現在のお問い合わせ電話番号は{" "}
+              {SITE_LINKS.phoneDisplay} です）。
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+
       {/* 講師募集コンパクト案内バー */}
       <div className="keio-recruit-bar">
         <div className="keio-recruit-text">

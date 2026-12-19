@@ -17,6 +17,8 @@ function getCategoryClass(category: ExamEvent["category"]): string {
   switch (category) {
     case "入試本番":
       return "keio-cal-tone--exam";
+    case "季節講習・塾内テスト":
+      return "keio-cal-tone--keio";
     case "定期テスト対策":
       return "keio-cal-tone--study";
     case "中学 定期・実力":

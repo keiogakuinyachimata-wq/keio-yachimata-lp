@@ -58,17 +58,12 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             <img
               src="/images/logos/keio-main-logo.webp"
               alt="理系・文系総合進学塾 慶桜学院 ロゴ"
-              width={40}
-              height={40}
-              className="keio-header-logo"
+              width={640}
+              height={366}
+              className="keio-header-logo keio-header-logo--plate"
               decoding="async"
             />
-            <div className="keio-brand-texts">
-              <span className="keio-brand-sub">理系・文系総合進学塾</span>
-              <span className="keio-lp-audience-label">
-                慶桜学院（八街市エリア対応）
-              </span>
-            </div>
+            <span className="keio-brand-area-tag">千葉県八街市</span>
           </div>
 
           {/* 上部ヘッダー主要4大項目（PC表示・どこからでも選べる導線①） */}
@@ -786,13 +781,12 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           <img
             src="/images/logos/keio-main-logo.webp"
             alt="理系・文系総合進学塾 慶桜学院 ロゴ"
-            width={48}
-            height={48}
-            className="keio-footer-logo"
+            width={640}
+            height={366}
+            className="keio-footer-logo keio-footer-logo--plate"
             loading="lazy"
             decoding="async"
           />
-          <p className="keio-footer-name">理系・文系総合進学塾 慶桜学院</p>
         </div>
         <p className="keio-footer-meta">
           {SITE_LINKS.address} ／ TEL:{" "}
