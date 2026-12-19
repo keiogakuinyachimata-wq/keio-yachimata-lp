@@ -12,6 +12,7 @@ import TuitionSection from "@/components/TuitionSection";
 import AccessContactSection from "@/components/AccessContactSection";
 import { FloatingNavControls } from "@/components/FloatingNavControls";
 import { YotsubaSpiral3DStage } from "@/components/web3d/YotsubaSpiral3DStage";
+import { SpiralSunriseFeature } from "@/components/web3d/SpiralSunriseFeature";
 import { UNIFIED_MENU_ITEMS } from "@/config/navItems";
 import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 
@@ -381,6 +382,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
 
           {/* 3DCG インタラクティブ・四つ葉スパイラルモデル */}
           <YotsubaSpiral3DStage />
+
+          {/* 承認済み C5→C6 朝焼け四つ葉ビジュアル（MEDIA-C5C6-001） */}
+          <SpiralSunriseFeature />
 
           <figure className="keio-yotsuba-figure">
             <img

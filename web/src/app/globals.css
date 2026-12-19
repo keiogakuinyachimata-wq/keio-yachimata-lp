@@ -6011,3 +6011,155 @@ a.keio-quick-info-card:hover {
     font-size: 12.5px;
   }
 }
+
+/* =========================================================================
+   MEDIA-C5C6-001: C5→C6 朝焼け四つ葉ビジュアル＆キャッチコピー定着セクション
+   ========================================================================= */
+.keio-sunrise-c5c6 {
+  margin: 0 auto 24px;
+  max-width: 860px;
+}
+
+.keio-sunrise-media-frame {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(154, 107, 36, 0.45);
+  background: #1b263b;
+  box-shadow: 0 12px 28px rgba(15, 31, 68, 0.14);
+}
+
+.keio-sunrise-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.keio-sunrise-overlay {
+  position: relative;
+  padding: 20px 22px 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(27, 38, 59, 0.92) 0%,
+    rgba(15, 26, 51, 0.98) 100%
+  );
+  border-top: 1px solid rgba(255, 179, 107, 0.38);
+  color: #f8fafc;
+}
+
+.keio-sunrise-c6-card {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  animation: keio-c6-settle 0.9s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes keio-c6-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.keio-sunrise-logo {
+  display: block;
+  width: auto;
+  height: 54px;
+  margin: 0 auto 12px;
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+.keio-sunrise-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffb36b;
+}
+
+.keio-sunrise-catchcopy {
+  margin: 0 0 8px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 700;
+  line-height: 1.38;
+  color: #ffffff;
+}
+
+.keio-sunrise-sub {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(241, 245, 249, 0.9);
+}
+
+.keio-sunrise-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.keio-sunrise-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.keio-sunrise-btn--gold {
+  background: #ffb36b;
+  color: #0f1f44;
+  border: 1px solid #ffb36b;
+}
+
+.keio-sunrise-btn--gold:hover {
+  background: #ffc48a;
+}
+
+.keio-sunrise-btn--ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.keio-sunrise-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 560px) {
+  .keio-sunrise-overlay {
+    padding: 16px 14px 18px;
+  }
+
+  .keio-sunrise-logo {
+    height: 46px;
+  }
+
+  .keio-sunrise-actions {
+    flex-direction: column;
+  }
+
+  .keio-sunrise-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keio-sunrise-c6-card {
+    animation: none;
+  }
+}
