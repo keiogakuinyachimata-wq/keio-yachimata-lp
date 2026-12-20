@@ -77,7 +77,7 @@ export function YouTubeIntroSection({
           <div className="keio-video-channel-stage">
             <div className="keio-video-stage-visual">
               <img
-                src="/images/logos/keio-main-logo.webp"
+                src="/images/logos/keio-emblem-logo.webp"
                 alt="理系・文系総合進学塾 慶桜学院 公式ロゴ"
                 width={76}
                 height={76}

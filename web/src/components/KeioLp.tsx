@@ -844,11 +844,11 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
       <footer className="keio-footer">
         <div className="keio-footer-brand">
           <img
-            src="/images/logos/keio-main-logo.webp"
-            alt="理系・文系総合進学塾 慶桜学院 KEIO GAKUIN 八街校"
-            width={900}
-            height={407}
-            className="keio-footer-logo keio-footer-logo--plate"
+            src="/images/logos/keio-emblem-logo.webp"
+            alt="理系・文系総合進学塾 慶桜学院 桜紋章ロゴ"
+            width={512}
+            height={512}
+            className="keio-footer-logo keio-footer-logo--emblem"
             loading="lazy"
             decoding="async"
           />

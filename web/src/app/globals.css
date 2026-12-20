@@ -5714,6 +5714,17 @@ a.keio-quick-info-card:hover {
   object-fit: contain;
 }
 
+.keio-footer-logo--emblem {
+  width: 96px !important;
+  height: 96px !important;
+  border-radius: 10px;
+  background: #fefce8;
+  border: 1px solid var(--keio-border);
+  padding: 4px;
+  object-fit: contain;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
 @media (max-width: 960px) {
   .keio-header-utility-bar {
     justify-content: center;
@@ -5731,6 +5742,11 @@ a.keio-quick-info-card:hover {
 
   .keio-footer-logo--plate {
     height: 76px !important;
+  }
+
+  .keio-footer-logo--emblem {
+    width: 84px !important;
+    height: 84px !important;
   }
 }
 
