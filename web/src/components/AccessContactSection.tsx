@@ -88,6 +88,9 @@ export default function AccessContactSection() {
             <span className="keio-channel-desc">
               友だち追加後、トーク画面から「体験希望」「相談したい」と送るだけでスムーズにご案内します。
             </span>
+            <span className="keio-channel-night-note">
+              ※ 夜間・早朝でも24時間いつでも気兼ねなく送信いただけます（返信は営業時間内に順次丁寧にお送りします）。
+            </span>
           </a>
 
           <a

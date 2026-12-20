@@ -436,6 +436,39 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                   </p>
                 </div>
               </div>
+
+              {/* 経営理念一次正本 Rule：慶桜学院が絶対にやらない3つの約束 */}
+              <div
+                className="keio-policy-never-box"
+                aria-label="慶桜学院が絶対にやらない3つの約束"
+              >
+                <h4 className="keio-policy-never-title">
+                  慶桜学院が絶対にやらない「3つの約束」
+                </h4>
+                <ul className="keio-policy-never-list">
+                  <li>
+                    <strong>1. 答えや手順を先回りして教えすぎない</strong>
+                    <span>
+                      生徒自ら考える筋道を丁寧にガイドし、「自分の手で解けた」自力再現の感覚を育てます。
+                    </span>
+                  </li>
+                  <li>
+                    <strong>
+                      2. 「なんとなくわかった」で次のステップへ進ませない
+                    </strong>
+                    <span>
+                      わかったつもりを放置せず、類題の解き直し演習を通じて確実に定着するまで見届けます。
+                    </span>
+                  </li>
+                  <li>
+                    <strong>3. 気合や根性の精神論だけで終わらせない</strong>
+                    <span>
+                      「次は気をつけよう」で終わらせず、ノートの書き方・学習計画・確認テストの仕組みに落とし込みます。
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
               <div className="keio-policy-next-steps">
                 <a
                   href="#keio-tuition"
@@ -800,6 +833,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             </div>
             <p className="keio-cta-note keio-cta-note--bottom">
               {data.ctaNote}
+              <span className="keio-cta-night-sub">
+                ※ 公式LINEは夜間・早朝でも24時間送信いただけます。お名前や学年だけでもお気軽にご相談ください。
+              </span>
             </p>
           </div>
         </RevealSection>
