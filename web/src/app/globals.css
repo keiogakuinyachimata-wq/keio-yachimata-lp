@@ -7581,7 +7581,7 @@ body,
   overflow-wrap: anywhere;
 }
 
-/* 1. Hero：サブコピー＆塾長クッキー30秒動画（9:16 アスペクト比固定・reduced-motion対応） */
+/* 1. Hero：サブコピー＆塾長30秒動画（9:16 アスペクト比固定・reduced-motion対応） */
 .keio-fv-grid--video {
   grid-template-columns: minmax(0, 1.35fr) minmax(240px, 300px);
   align-items: center;
@@ -8118,4 +8118,9 @@ body,
   .keio-inq-acc-panel {
     padding: 14px 14px 18px;
   }
+}
+
+/* 統合後の四つ葉スパイラルセクション内の余白リズム調整 */
+.keio-spiral-banner .keio-pillars-grid {
+  margin-top: 24px;
 }

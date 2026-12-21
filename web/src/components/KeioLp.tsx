@@ -184,7 +184,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </nav>
 
-        {/* 1. Hero：最重要メッセージ ＋ 塾長クッキーの30秒動画（prefers-reduced-motion静止画フォールバック） ＋ 体験予約CTA */}
+        {/* 1. Hero：最重要メッセージ ＋ 塾長の30秒動画（prefers-reduced-motion静止画フォールバック） ＋ 体験予約CTA */}
         <section
           id="keio-greeting"
           className="keio-lp-hero keio-lp-hero--editorial"
@@ -279,17 +279,17 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               <p className="keio-fv-note">{data.ctaNote}</p>
             </div>
 
-            {/* 塾長クッキーの30秒動画（prefers-reduced-motion時は静止画ポスターフォールバック） */}
+            {/* 塾長の30秒動画（prefers-reduced-motion時は静止画ポスターフォールバック） */}
             <aside
               className="keio-fv-video-card"
-              aria-label="塾長クッキーからの30秒ご挨拶動画"
+              aria-label="塾長からの30秒ご挨拶動画"
             >
               <div className="keio-fv-video-head">
                 <span className="keio-fv-video-eyebrow">
                   PRINCIPAL MESSAGE｜30秒動画
                 </span>
                 <strong className="keio-fv-video-title">
-                  塾長クッキーからのご挨拶
+                  塾長からのご挨拶
                 </strong>
               </div>
 
@@ -332,23 +332,60 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </section>
 
-        {/* 2. Four Pillars（四つ葉スパイラル：2×2グリッド 4カード） */}
+        {/* 2. 共感と壁（生徒モヤモヤ／保護者3不安：Heroの切替タブ直後に表示） */}
         <RevealSection
-          id="keio-four-pillars"
-          className="keio-lp-section"
-          delayMs={20}
+          id="keio-empathy"
+          className="keio-lp-section keio-ed-split-section"
+          delayMs={15}
         >
-          <div className="keio-section-head">
+          <div className="keio-ed-split-head">
+            <span className="keio-section-eyebrow">WE UNDERSTAND</span>
+            <h2 className="keio-lp-section-title">{data.empathyHeading}</h2>
+            <p className="keio-section-lead">{data.empathyLead}</p>
+          </div>
+          <div className="keio-ed-empathy-list">
+            {data.empathyItems.map((item, idx) => (
+              <article key={item.tag} className="keio-ed-empathy-row">
+                <div className="keio-ed-empathy-meta">
+                  <span className="keio-ed-index" aria-hidden="true">
+                    0{idx + 1}
+                  </span>
+                  <span className="keio-ed-tag">{item.tag}</span>
+                </div>
+                <div className="keio-ed-empathy-body">
+                  <p className="keio-ed-worry">{item.worry}</p>
+                  <p className="keio-ed-answer">{item.guideAnswer}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </RevealSection>
+
+        {/* 3. 四つ葉スパイラル統合セクション（理系・文系総合進学塾の理由 ＋ 図解 ＋ 4つの学び2×2 ＋ HQE導線 ＋ 3つの約束） */}
+        <RevealSection id="keio-spiral" className="keio-spiral-banner" delayMs={20}>
+          <div className="keio-spiral-intro">
             <span className="keio-section-eyebrow">
-              FOUR PILLARS｜四つ葉スパイラル
+              KEIO ORIGINAL METHOD｜理系・文系総合進学塾の学び方
             </span>
-            <h2 className="keio-lp-section-title">
-              4つの学びが循環する「四つ葉スパイラル」
+            <h2 className="keio-spiral-title">
+              理系も文系もつながる、4つの学び「四つ葉スパイラル」
             </h2>
-            <p className="keio-section-lead">
-              系統学習・科学的探究・キャリア探究・自律学習の4つを切り離さず循環させることで、丸暗記に頼らない一生モノの思考力と確かな受験突破力を育てます。
+            <p className="keio-spiral-lead">
+              数学・理科の「筋道を立てて考える力」と、国語・英語・社会の「読み解き・言葉にする力」を両方まとめて伸ばせるのが、理系・文系総合進学塾である慶桜学院の強みです。次の4つの学びをぐるぐる回すことで、定期テストや入試の点数だけでなく、一生役立つ「自分で考える力」を育てます。
             </p>
           </div>
+
+          <figure className="keio-yotsuba-figure">
+            <img
+              src={MEDIA_ASSETS.yotsubaSpiralDiagram.src}
+              alt={MEDIA_ASSETS.yotsubaSpiralDiagram.alt}
+              width={MEDIA_ASSETS.yotsubaSpiralDiagram.width}
+              height={MEDIA_ASSETS.yotsubaSpiralDiagram.height}
+              className="keio-yotsuba-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
 
           <div className="keio-pillars-grid">
             {FOUR_PILLARS.map((pillar) => (
@@ -379,6 +416,126 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               </article>
             ))}
           </div>
+
+          {/* 科学的探究（HQE Jr. / Sr.）専用アコーディオンページへの直通カード */}
+          <div className="keio-hqe-spotlight">
+            <img
+              src={MEDIA_ASSETS.hqeLogo.src}
+              alt={MEDIA_ASSETS.hqeLogo.alt}
+              width={88}
+              height={132}
+              className="keio-hqe-spotlight-logo"
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="keio-hqe-spotlight-body">
+              <span className="keio-hqe-spotlight-eyebrow">
+                INQUIRY ACCORDION｜科学的探究（HATSUGA QUEST EDUCATION）
+              </span>
+              <h3 className="keio-hqe-spotlight-title">
+                HQE Jr. / Sr. の違い・専門用語を項目別に開いて確認できます
+              </h3>
+              <p className="keio-hqe-spotlight-desc">
+                専用ページでは4つの項目ごとに要点を整理しています。知りたいところだけすぐ開いてご覧いただけます。
+              </p>
+              <div className="keio-hqe-hash-links">
+                <Link href="/inquiry#hqe-jr" className="keio-hqe-hash-pill">
+                  ① HQE Jr.（小・中学生）
+                </Link>
+                <Link href="/inquiry#hqe-sr" className="keio-hqe-hash-pill">
+                  ② HQE Sr.（高校生・既卒）
+                </Link>
+                <Link
+                  href="/inquiry#yotsuba-spiral"
+                  className="keio-hqe-hash-pill"
+                >
+                  ③ 四つ葉スパイラルとの両輪
+                </Link>
+                <Link
+                  href="/inquiry#research-terms"
+                  className="keio-hqe-hash-pill"
+                >
+                  ④ 研究作法・専門用語
+                </Link>
+              </div>
+            </div>
+            <Link
+              href="/inquiry"
+              className="keio-lp-btn keio-lp-btn--primary keio-hqe-spotlight-cta"
+            >
+              科学的探究ページを見る →
+            </Link>
+          </div>
+
+          {/* 開閉式「慶桜学院が絶対にやらない3つの約束」（初期折りたたみ） */}
+          <details className="keio-policy-accordion">
+            <summary className="keio-policy-summary keio-tap-feedback">
+              <div className="keio-policy-summary-text">
+                <span className="keio-policy-badge">タップで展開</span>
+                <strong className="keio-policy-heading">
+                  指導方針・絶対にやらない「3つの約束」はコチラ
+                </strong>
+                <span className="keio-policy-oneliner">
+                  答えを急がない・ごまかさない・気合いや勘に頼らない――日々の伴走ルールをまとめています。
+                </span>
+              </div>
+              <span className="keio-policy-toggle" aria-hidden="true" />
+            </summary>
+
+            <div className="keio-policy-body">
+              <div
+                className="keio-policy-never-box"
+                aria-label="慶桜学院が絶対にやらない3つの約束"
+              >
+                <h4 className="keio-policy-never-title">
+                  慶桜学院が絶対にやらない「3つの約束」
+                </h4>
+                <ul className="keio-policy-never-list">
+                  <li>
+                    <strong>1. 答えや手順を先回りして教えすぎない</strong>
+                    <span>
+                      生徒自ら考える筋道を丁寧にガイドし、「自分の手で解けた」自力再現の感覚を育てます。
+                    </span>
+                  </li>
+                  <li>
+                    <strong>
+                      2. 「なんとなくわかった」で次のステップへ進ませない
+                    </strong>
+                    <span>
+                      わかったつもりを放置せず、類題の解き直し演習を通じて確実に定着するまで見届けます。
+                    </span>
+                  </li>
+                  <li>
+                    <strong>3. 気合や根性の精神論だけで終わらせない</strong>
+                    <span>
+                      「次は気をつけよう」で終わらせず、ノートの書き方・学習計画・確認テストの仕組みに落とし込みます。
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="keio-policy-next-steps">
+                <a
+                  href="#keio-tuition"
+                  className="keio-policy-step-link keio-tap-feedback"
+                >
+                  料金を見る
+                </a>
+                <a
+                  href="#keio-exam-calendar"
+                  className="keio-policy-step-link keio-tap-feedback"
+                >
+                  テスト日程を見る
+                </a>
+                <a
+                  href="#keio-access"
+                  className="keio-policy-step-link keio-policy-step-link--accent keio-tap-feedback"
+                >
+                  体験・相談の日程を確認 →
+                </a>
+              </div>
+            </div>
+          </details>
         </RevealSection>
 
         {/* 3. Grade Cards（幼児・小学生 HQE Jr. ／ 中学生 ／ 高校生・既卒 HQE Sr. の3カード） */}
@@ -525,182 +682,6 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </RevealSection>
 
-        {/* 5. Method & Spiral：「理系・文系総合進学塾」を根拠とした四つ葉スパイラル図解 ＋ 探究アコーディオン導線 */}
-        <RevealSection id="keio-spiral" className="keio-spiral-banner">
-          <div className="keio-spiral-intro">
-            <span className="keio-section-eyebrow">
-              METHOD &amp; SPIRAL｜理系・文系総合進学塾の根拠
-            </span>
-            <h2 className="keio-spiral-title">
-              「理系・文系総合進学塾」だから実現できる、四つ葉スパイラル
-            </h2>
-            <p className="keio-spiral-lead">
-              理系科目の論理・データ分析力と、文系科目の読解・言語化・社会理解を切り離さず一体で指導する「理系・文系総合進学塾」だからこそ、系統学習・科学的探究・キャリア探究・自律学習の4つを循環させる四つ葉スパイラルが機能します。
-            </p>
-          </div>
-
-          <figure className="keio-yotsuba-figure">
-            <img
-              src={MEDIA_ASSETS.yotsubaSpiralDiagram.src}
-              alt={MEDIA_ASSETS.yotsubaSpiralDiagram.alt}
-              width={MEDIA_ASSETS.yotsubaSpiralDiagram.width}
-              height={MEDIA_ASSETS.yotsubaSpiralDiagram.height}
-              className="keio-yotsuba-img"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-
-          {/* 6. Inquiry Accordion 誘導：科学的探究（HQE Jr. / Sr.）専用アコーディオンページへの直通カード */}
-          <div className="keio-hqe-spotlight">
-            <img
-              src={MEDIA_ASSETS.hqeLogo.src}
-              alt={MEDIA_ASSETS.hqeLogo.alt}
-              width={88}
-              height={132}
-              className="keio-hqe-spotlight-logo"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="keio-hqe-spotlight-body">
-              <span className="keio-hqe-spotlight-eyebrow">
-                INQUIRY ACCORDION｜科学的探究（HATSUGA QUEST EDUCATION）
-              </span>
-              <h3 className="keio-hqe-spotlight-title">
-                HQE Jr. / Sr. の違い・専門用語（DOE・帰無仮説など）を項目別に開いて確認
-              </h3>
-              <p className="keio-hqe-spotlight-desc">
-                専用ページでは4つのアコーディオン項目ごとに要点を整理しています。知りたい項目だけすぐ開いてご覧いただけます。
-              </p>
-              <div className="keio-hqe-hash-links">
-                <Link href="/inquiry#hqe-jr" className="keio-hqe-hash-pill">
-                  ① HQE Jr.（小・中学生）
-                </Link>
-                <Link href="/inquiry#hqe-sr" className="keio-hqe-hash-pill">
-                  ② HQE Sr.（高校生・既卒）
-                </Link>
-                <Link
-                  href="/inquiry#yotsuba-spiral"
-                  className="keio-hqe-hash-pill"
-                >
-                  ③ 四つ葉スパイラルとの両輪
-                </Link>
-                <Link
-                  href="/inquiry#research-terms"
-                  className="keio-hqe-hash-pill"
-                >
-                  ④ 研究作法・専門用語
-                </Link>
-              </div>
-            </div>
-            <Link
-              href="/inquiry"
-              className="keio-lp-btn keio-lp-btn--primary keio-hqe-spotlight-cta"
-            >
-              科学的探究ページを見る →
-            </Link>
-          </div>
-
-          {/* 開閉式「指導方針・絶対にやらない3つの約束」（初期折りたたみ） */}
-          <details className="keio-policy-accordion">
-            <summary className="keio-policy-summary keio-tap-feedback">
-              <div className="keio-policy-summary-text">
-                <span className="keio-policy-badge">タップで展開</span>
-                <strong className="keio-policy-heading">
-                  指導方針・絶対にやらない「3つの約束」はコチラ
-                </strong>
-                <span className="keio-policy-oneliner">
-                  答えを急がない・ごまかさない・気合いや勘に頼らない――日々の伴走ルールをまとめています。
-                </span>
-              </div>
-              <span className="keio-policy-toggle" aria-hidden="true" />
-            </summary>
-
-            <div className="keio-policy-body">
-              <div
-                className="keio-policy-never-box"
-                aria-label="慶桜学院が絶対にやらない3つの約束"
-              >
-                <h4 className="keio-policy-never-title">
-                  慶桜学院が絶対にやらない「3つの約束」
-                </h4>
-                <ul className="keio-policy-never-list">
-                  <li>
-                    <strong>1. 答えや手順を先回りして教えすぎない</strong>
-                    <span>
-                      生徒自ら考える筋道を丁寧にガイドし、「自分の手で解けた」自力再現の感覚を育てます。
-                    </span>
-                  </li>
-                  <li>
-                    <strong>
-                      2. 「なんとなくわかった」で次のステップへ進ませない
-                    </strong>
-                    <span>
-                      わかったつもりを放置せず、類題の解き直し演習を通じて確実に定着するまで見届けます。
-                    </span>
-                  </li>
-                  <li>
-                    <strong>3. 気合や根性の精神論だけで終わらせない</strong>
-                    <span>
-                      「次は気をつけよう」で終わらせず、ノートの書き方・学習計画・確認テストの仕組みに落とし込みます。
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="keio-policy-next-steps">
-                <a
-                  href="#keio-tuition"
-                  className="keio-policy-step-link keio-tap-feedback"
-                >
-                  料金を見る
-                </a>
-                <a
-                  href="#keio-exam-calendar"
-                  className="keio-policy-step-link keio-tap-feedback"
-                >
-                  テスト日程を見る
-                </a>
-                <a
-                  href="#keio-access"
-                  className="keio-policy-step-link keio-policy-step-link--accent keio-tap-feedback"
-                >
-                  体験・相談の日程を確認 →
-                </a>
-              </div>
-            </div>
-          </details>
-        </RevealSection>
-
-        {/* 共感と壁（生徒モヤモヤ／保護者3不安：切替タブ連動） */}
-        <RevealSection
-          id="keio-empathy"
-          className="keio-lp-section keio-ed-split-section"
-          delayMs={20}
-        >
-          <div className="keio-ed-split-head">
-            <span className="keio-section-eyebrow">WE UNDERSTAND</span>
-            <h2 className="keio-lp-section-title">{data.empathyHeading}</h2>
-            <p className="keio-section-lead">{data.empathyLead}</p>
-          </div>
-          <div className="keio-ed-empathy-list">
-            {data.empathyItems.map((item, idx) => (
-              <article key={item.tag} className="keio-ed-empathy-row">
-                <div className="keio-ed-empathy-meta">
-                  <span className="keio-ed-index" aria-hidden="true">
-                    0{idx + 1}
-                  </span>
-                  <span className="keio-ed-tag">{item.tag}</span>
-                </div>
-                <div className="keio-ed-empathy-body">
-                  <p className="keio-ed-worry">{item.worry}</p>
-                  <p className="keio-ed-answer">{item.guideAnswer}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </RevealSection>
-
         {/* 信頼の学習塾認証AAA・3つの指導形態・特別講座・志望校ターゲット・5大サポート・合格体験談 */}
         <SchoolStrengthsSection />
 
@@ -712,9 +693,6 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
 
         {/* 定期テスト・実力テスト・模試カレンダー */}
         <ExamCalendarSection />
-
-        {/* 公式 YouTube 紹介動画セクション（公開動画を自動検出） */}
-        <YouTubeIntroSection latestVideo={latestVideo} />
 
         {/* 体験・入塾までの流れ（体験生用アカウント連携） */}
         <RevealSection id="keio-flow" className="keio-lp-section" delayMs={50}>
@@ -782,6 +760,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             ))}
           </div>
         </RevealSection>
+
+        {/* 公式 YouTube 紹介動画セクション（公開動画を自動検出） */}
+        <YouTubeIntroSection latestVideo={latestVideo} />
 
         {/* 教室アクセス・お問い合わせ（公式LINE / 電話 / メール）・講師募集 */}
         <AccessContactSection />

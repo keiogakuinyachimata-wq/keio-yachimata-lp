@@ -66,7 +66,7 @@ export const VIDEO_ASSETS = {
   principalGreeting: {
     src: "/media/principal-greeting.mp4",
     poster: "/media/principal-greeting-poster.webp",
-    posterAlt: "慶桜学院 塾長クッキーからのご挨拶（静止画サムネイル）",
-    ariaLabel: "慶桜学院 塾長クッキーからのご挨拶動画（約30〜44秒・音声あり）",
+    posterAlt: "慶桜学院 塾長からのご挨拶（静止画サムネイル）",
+    ariaLabel: "慶桜学院 塾長からのご挨拶動画（約30〜44秒・音声あり）",
   },
 } as const;
