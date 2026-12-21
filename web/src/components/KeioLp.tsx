@@ -9,6 +9,7 @@ import {
   type AudienceKey,
 } from "@/data/lpData";
 import { AdmissionsSugorokuRoadmap } from "@/components/AdmissionsSugorokuRoadmap";
+import { HqeInquiryAccordion } from "@/components/HqeInquiryAccordion";
 import { MEDIA_ASSETS, VIDEO_ASSETS } from "@/config/mediaAssets";
 import { SITE_LINKS, resolveSafeHref } from "@/config/siteLinks";
 import { RevealSection } from "@/components/RevealSection";
@@ -103,11 +104,11 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           role="region"
           aria-label="主要メニューと表示対象の切り替え"
         >
-          {/* 上部ヘッダー主要4大項目（PC表示・どこからでも選べる導線①） */}
+          {/* 上部ヘッダー主要メニュー（PC表示・どこからでも選べる導線①） */}
           <nav className="keio-header-nav" aria-label="主要メニュー">
-            <Link href="/inquiry" className="keio-header-nav-link">
-              科学的探究(HQE)
-            </Link>
+            <a href="#keio-hqe" className="keio-header-nav-link">
+              HQE Jr./Sr.
+            </a>
             <a href="#keio-tuition" className="keio-header-nav-link">
               料金・コース
             </a>
@@ -412,64 +413,23 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 </ul>
                 {pillar.linkHref && pillar.linkLabel && (
                   <div className="keio-pillar-footer">
-                    <Link
+                    <a
                       href={pillar.linkHref}
                       className="keio-pillar-link keio-tap-feedback"
                     >
                       {pillar.linkLabel}
-                    </Link>
+                    </a>
                   </div>
                 )}
               </article>
             ))}
           </div>
 
-          {/* 科学的探究（HQE Jr. / Sr.）専用アコーディオンページへの直通カード */}
-          <div className="keio-hqe-spotlight">
-            <img
-              src={MEDIA_ASSETS.hqeLogo.src}
-              alt={MEDIA_ASSETS.hqeLogo.alt}
-              width={88}
-              height={132}
-              className="keio-hqe-spotlight-logo"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="keio-hqe-spotlight-body">
-              <span className="keio-hqe-spotlight-eyebrow">
-                INQUIRY ACCORDION｜科学的探究（HATSUGA QUEST EDUCATION）
-              </span>
-              <h3 className="keio-hqe-spotlight-title">
-                HQE Jr. / Sr. の違い・受講メリットを項目別に確認できます
-              </h3>
-              <p className="keio-hqe-spotlight-desc">
-                専用ページでは4つの項目ごとに要点をわかりやすく整理しています。知りたいところだけすぐ開いてご覧いただけます。
-              </p>
-              <div className="keio-hqe-hash-links">
-                <Link href="/inquiry#hqe-jr" className="keio-hqe-hash-pill">
-                  ① HQE Jr.（小・中学生）
-                </Link>
-                <Link href="/inquiry#hqe-sr" className="keio-hqe-hash-pill">
-                  ② HQE Sr.（高校生・既卒）
-                </Link>
-                <Link
-                  href="/inquiry#yotsuba-spiral"
-                  className="keio-hqe-hash-pill"
-                >
-                  ③ 5教科との両立
-                </Link>
-                <Link href="/inquiry#hqe-why" className="keio-hqe-hash-pill">
-                  ④ 他塾との違い・体験案内
-                </Link>
-              </div>
-            </div>
-            <Link
-              href="/inquiry"
-              className="keio-lp-btn keio-lp-btn--primary keio-hqe-spotlight-cta"
-            >
-              科学的探究ページを見る →
-            </Link>
-          </div>
+          {/* 科学的探究（HQE Jr. / Sr.）アコーディオン（別ページに飛ばさずトップページ内へ組み込み） */}
+          <HqeInquiryAccordion
+            sectionId="keio-hqe"
+            contactSectionId="keio-access"
+          />
 
           {/* 開閉式「慶桜学院が絶対にやらない3つの約束」（初期折りたたみ） */}
           <details className="keio-policy-accordion">
@@ -583,12 +543,12 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                   </ul>
                   <div className="keio-course-links">
                     {isElem && (
-                      <Link
-                        href="/inquiry#hqe-jr"
+                      <a
+                        href="#hqe-jr"
                         className="keio-course-link keio-course-link--primary keio-tap-feedback"
                       >
                         HQE Jr.（小・中学生探究）を見る →
-                      </Link>
+                      </a>
                     )}
                     {isJuniorHigh && (
                       <a
@@ -599,12 +559,12 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                       </a>
                     )}
                     {isHigh && (
-                      <Link
-                        href="/inquiry#hqe-sr"
+                      <a
+                        href="#hqe-sr"
                         className="keio-course-link keio-course-link--primary keio-tap-feedback"
                       >
                         HQE Sr.（高校・既卒探究）を見る →
-                      </Link>
+                      </a>
                     )}
                     <a
                       href="#keio-tuition"

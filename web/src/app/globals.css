@@ -8639,3 +8639,74 @@ body,
     align-self: flex-end;
   }
 }
+
+/* =========================================================================
+   トップページ（四つ葉スパイラル内）組み込み HQE アコーディオン（.keio-hqe-inline-*）
+   ========================================================================= */
+.keio-hqe-inline-wrap {
+  --inq-bg: #fdfaf3;
+  --inq-surface: #ffffff;
+  --inq-navy: #172554;
+  --inq-navy-soft: #1e3a8a;
+  --inq-gold: #b89448;
+  --inq-gold-soft: rgba(184, 148, 72, 0.35);
+  --inq-ink: #1e293b;
+  --inq-muted: #475569;
+  scroll-margin-top: 150px;
+  margin-top: 28px;
+  padding: 24px 22px;
+  border-radius: 12px;
+  background: var(--inq-bg);
+  border: 1px solid var(--inq-gold-soft);
+  border-top: 4px solid var(--inq-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.keio-hqe-inline-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--inq-gold-soft);
+}
+
+.keio-hqe-inline-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.keio-hqe-inline-bulk {
+  justify-content: flex-end;
+}
+
+.keio-hqe-hash-pill--btn {
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.keio-hqe-inline-wrap .keio-inq-spiral-step h5 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--inq-navy);
+}
+
+@media (max-width: 768px) {
+  .keio-hqe-inline-wrap {
+    padding: 18px 14px;
+  }
+
+  .keio-hqe-inline-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .keio-hqe-inline-bulk {
+    justify-content: flex-start;
+  }
+}

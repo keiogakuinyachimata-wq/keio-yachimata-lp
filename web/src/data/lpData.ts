@@ -110,8 +110,8 @@ export const FOUR_PILLARS: FourPillarItem[] = [
       "HQE Jr.（小・中学生）：身近な疑問を実験・観察・グラフで確かめるグループ探究",
       "HQE Sr.（高校生・既卒）：実験計画やデータ分析を用いた本格的な個人探究",
     ],
-    linkHref: "/inquiry",
-    linkLabel: "科学的探究（HQE Jr./Sr.）を詳しく見る →",
+    linkHref: "#keio-hqe",
+    linkLabel: "下のHQE Jr./Sr. 詳細アコーディオンを見る ↓",
   },
   {
     id: "career-inquiry",

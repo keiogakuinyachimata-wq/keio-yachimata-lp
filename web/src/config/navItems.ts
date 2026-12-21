@@ -22,7 +22,6 @@ export const UNIFIED_MENU_ITEMS: SiteNavItem[] = [
   {
     id: "keio-hqe",
     label: "HQE Jr./Sr.",
-    href: "/inquiry",
     highlight: true,
   },
   { id: "keio-formats", label: "指導形態・コース" },
