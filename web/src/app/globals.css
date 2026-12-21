@@ -8124,3 +8124,490 @@ body,
 .keio-spiral-banner .keio-pillars-grid {
   margin-top: 24px;
 }
+
+
+/* =========================================================================
+   高1 → 高2 → 高3｜すごろく × 漫画コマ風 3段階ロードマップ（.keio-sgrk-*）
+   ========================================================================= */
+.keio-sgrk-wrap {
+  margin-top: 24px;
+  padding: 24px 22px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fdfaf3 0%, #f8f1df 100%);
+  border: 2px dashed rgba(184, 148, 72, 0.72);
+  box-shadow: 0 8px 24px rgba(23, 37, 84, 0.05);
+}
+
+.keio-sgrk-head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.keio-sgrk-start-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #172554;
+  color: #f2d28b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.keio-sgrk-title {
+  margin: 0 0 6px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(18px, 2.2vw, 23px);
+  line-height: 1.4;
+  color: #172554;
+}
+
+.keio-sgrk-lead {
+  margin: 0 auto;
+  max-width: 700px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.keio-sgrk-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.keio-sgrk-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 漫画のコマ枠 */
+.keio-sgrk-panel {
+  background: #ffffff;
+  border: 2px solid #172554;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  box-shadow: 4px 4px 0 rgba(23, 37, 84, 0.14);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.keio-sgrk-panel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 2px dotted rgba(184, 148, 72, 0.65);
+}
+
+.keio-sgrk-masu {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #b89448;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.keio-sgrk-grade {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #172554;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.keio-sgrk-event {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #825e18;
+}
+
+.keio-sgrk-visual-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.keio-sgrk-illust-box {
+  background: #fdfaf3;
+  border: 1.5px solid rgba(184, 148, 72, 0.5);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.keio-sgrk-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.keio-sgrk-phase-box {
+  min-width: 0;
+}
+
+.keio-sgrk-phase {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #825e18;
+  margin-bottom: 3px;
+}
+
+.keio-sgrk-panel-title {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: #172554;
+}
+
+/* 漫画の吹き出し */
+.keio-sgrk-bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keio-sgrk-bubble {
+  position: relative;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.keio-sgrk-bubble p {
+  margin: 0;
+}
+
+.keio-sgrk-speaker {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.keio-sgrk-bubble--student {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #1e293b;
+  margin-right: 10px;
+}
+
+.keio-sgrk-bubble--student .keio-sgrk-speaker {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.keio-sgrk-bubble--teacher {
+  background: #fdfaf3;
+  border: 1.5px solid #b89448;
+  color: #172554;
+  margin-left: 10px;
+}
+
+.keio-sgrk-bubble--teacher .keio-sgrk-speaker {
+  background: #172554;
+  color: #f2d28b;
+}
+
+/* このマスで手に入る成果物 */
+.keio-sgrk-loot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1.5px dashed rgba(184, 148, 72, 0.55);
+}
+
+.keio-sgrk-loot-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #825e18;
+  margin-bottom: 5px;
+}
+
+.keio-sgrk-loot-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+/* すごろく進行コネクタ（PCは右へ、スマホは下へ） */
+.keio-sgrk-connector {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keio-sgrk-connector-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: #172554;
+  color: #f2d28b;
+  border: 2px solid #fdfaf3;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 8px rgba(23, 37, 84, 0.2);
+}
+
+/* GOAL マス */
+.keio-sgrk-goal {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: #172554;
+  border: 2px solid #b89448;
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: left;
+}
+
+.keio-sgrk-goal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #b89448;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.keio-sgrk-goal-text {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.keio-sgrk-goal-text strong {
+  font-family: var(--keio-font-display);
+  font-size: 15.5px;
+  color: #f2d28b;
+}
+
+.keio-sgrk-goal-text span {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 980px) {
+  .keio-sgrk-wrap {
+    padding: 18px 14px;
+  }
+
+  .keio-sgrk-board {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .keio-sgrk-connector {
+    position: static;
+    transform: none;
+    margin-top: 10px;
+  }
+
+  .keio-sgrk-goal {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =========================================================================
+   HQE特設ページ改善：ボタン操作性向上・開閉ピル・他塾との違い・体験限定公開枠
+   ========================================================================= */
+.keio-inq-cta-box,
+.keio-inq-acc-card {
+  scroll-margin-top: 156px;
+}
+
+.keio-inq-bulk-controls {
+  align-items: center;
+}
+
+.keio-inq-bulk-status {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #475569;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f8f1df;
+  border: 1px solid rgba(184, 148, 72, 0.4);
+}
+
+.keio-inq-bulk-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.keio-inq-acc-action-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #172554;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.keio-inq-acc-card.is-open .keio-inq-acc-action-pill {
+  background: #f8f1df;
+  color: #172554;
+  border: 1px solid rgba(184, 148, 72, 0.65);
+}
+
+.keio-inq-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.keio-inq-diff-card {
+  background: #ffffff;
+  border: 1px solid rgba(184, 148, 72, 0.42);
+  border-top: 3px solid #172554;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.keio-inq-diff-num {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #825e18;
+}
+
+.keio-inq-diff-title {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: #172554;
+}
+
+.keio-inq-diff-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.72;
+  color: #334155;
+}
+
+.keio-inq-private-box {
+  background: #ffffff;
+  border: 1.5px solid rgba(184, 148, 72, 0.65);
+  border-left: 5px solid #172554;
+  border-radius: 10px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keio-inq-private-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #f8f1df;
+  color: #825e18;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.keio-inq-private-title {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 17px;
+  line-height: 1.45;
+  color: #172554;
+}
+
+.keio-inq-private-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #334155;
+}
+
+.keio-inq-private-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.keio-inq-copy-btn {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+@media (max-width: 900px) {
+  .keio-inq-diff-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .keio-inq-acc-trigger {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .keio-inq-acc-action-pill {
+    align-self: flex-end;
+  }
+}

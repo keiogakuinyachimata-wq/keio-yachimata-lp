@@ -8,7 +8,7 @@ import {
   UNIVERSITY_ADMISSIONS_TRACKS,
   type AudienceKey,
 } from "@/data/lpData";
-import { ADMISSIONS_ROADMAP_STEPS } from "@/data/inquiryLpData";
+import { AdmissionsSugorokuRoadmap } from "@/components/AdmissionsSugorokuRoadmap";
 import { MEDIA_ASSETS, VIDEO_ASSETS } from "@/config/mediaAssets";
 import { SITE_LINKS, resolveSafeHref } from "@/config/siteLinks";
 import { RevealSection } from "@/components/RevealSection";
@@ -433,10 +433,10 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 INQUIRY ACCORDION｜科学的探究（HATSUGA QUEST EDUCATION）
               </span>
               <h3 className="keio-hqe-spotlight-title">
-                HQE Jr. / Sr. の違い・専門用語を項目別に開いて確認できます
+                HQE Jr. / Sr. の違い・受講メリットを項目別に確認できます
               </h3>
               <p className="keio-hqe-spotlight-desc">
-                専用ページでは4つの項目ごとに要点を整理しています。知りたいところだけすぐ開いてご覧いただけます。
+                専用ページでは4つの項目ごとに要点をわかりやすく整理しています。知りたいところだけすぐ開いてご覧いただけます。
               </p>
               <div className="keio-hqe-hash-links">
                 <Link href="/inquiry#hqe-jr" className="keio-hqe-hash-pill">
@@ -449,13 +449,10 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                   href="/inquiry#yotsuba-spiral"
                   className="keio-hqe-hash-pill"
                 >
-                  ③ 四つ葉スパイラルとの両輪
+                  ③ 5教科との両立
                 </Link>
-                <Link
-                  href="/inquiry#research-terms"
-                  className="keio-hqe-hash-pill"
-                >
-                  ④ 研究作法・専門用語
+                <Link href="/inquiry#hqe-why" className="keio-hqe-hash-pill">
+                  ④ 他塾との違い・体験案内
                 </Link>
               </div>
             </div>
@@ -658,28 +655,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             ))}
           </div>
 
-          <div className="keio-roadmap-wrap">
-            <h3 className="keio-roadmap-subhead">
-              高1 → 高2 → 高3｜二刀流を実現する3段階ロードマップ
-            </h3>
-            <ol className="keio-inq-roadmap-grid">
-              {ADMISSIONS_ROADMAP_STEPS.map((step) => (
-                <li key={step.grade} className="keio-inq-roadmap-card">
-                  <div className="keio-inq-roadmap-head">
-                    <span className="keio-inq-roadmap-grade">{step.grade}</span>
-                    <span className="keio-inq-roadmap-phase">{step.phase}</span>
-                  </div>
-                  <h4 className="keio-inq-roadmap-title">{step.title}</h4>
-                  <p className="keio-inq-roadmap-desc">{step.description}</p>
-                  <ul className="keio-inq-roadmap-outputs">
-                    {step.outputs.map((out) => (
-                      <li key={out}>{out}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <AdmissionsSugorokuRoadmap headingLevel="h3" />
         </RevealSection>
 
         {/* 信頼の学習塾認証AAA・3つの指導形態・特別講座・志望校ターゲット・5大サポート・合格体験談 */}
