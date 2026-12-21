@@ -34,8 +34,29 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
   const [audience, setAudience] = useState<AudienceKey>("student");
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [showReducedVideo, setShowReducedVideo] = useState(false);
+  const [hqeParentOpen, setHqeParentOpen] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const data = LP_DATA[audience];
+
+  // HQE関連ハッシュ（#keio-hqe / #hqe-jr / #hqe-sr / #yotsuba-spiral / #hqe-why）で親アコーディオンを自動展開
+  useEffect(() => {
+    const syncHqeHash = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (
+        hash === "keio-hqe" ||
+        hash === "hqe-jr" ||
+        hash === "hqe-sr" ||
+        hash === "yotsuba-spiral" ||
+        hash === "hqe-why" ||
+        hash === "research-terms"
+      ) {
+        setHqeParentOpen(true);
+      }
+    };
+    syncHqeHash();
+    window.addEventListener("hashchange", syncHqeHash);
+    return () => window.removeEventListener("hashchange", syncHqeHash);
+  }, []);
 
   // prefers-reduced-motion 検知（有効時は塾長動画を静止画ポスターへフォールバック）
   useEffect(() => {
@@ -106,7 +127,11 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
         >
           {/* 上部ヘッダー主要メニュー（PC表示・どこからでも選べる導線①） */}
           <nav className="keio-header-nav" aria-label="主要メニュー">
-            <a href="#keio-hqe" className="keio-header-nav-link">
+            <a
+              href="#keio-hqe"
+              className="keio-header-nav-link"
+              onClick={() => setHqeParentOpen(true)}
+            >
               HQE Jr./Sr.
             </a>
             <a href="#keio-tuition" className="keio-header-nav-link">
@@ -178,6 +203,11 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 <Link
                   key={item.id}
                   href={href}
+                  onClick={
+                    item.id === "keio-hqe"
+                      ? () => setHqeParentOpen(true)
+                      : undefined
+                  }
                   className={`keio-quick-nav-link keio-tap-feedback ${
                     item.accent ? "keio-quick-nav-link--accent" : ""
                   } ${item.highlight ? "keio-quick-nav-link--hqe" : ""}`}
@@ -396,40 +426,85 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </figure>
 
           <div className="keio-pillars-grid">
-            {FOUR_PILLARS.map((pillar) => (
-              <article key={pillar.id} className="keio-pillar-card">
-                <div className="keio-pillar-top">
-                  <span className="keio-pillar-num" aria-hidden="true">
-                    {pillar.number}
-                  </span>
-                  <span className="keio-pillar-sub">{pillar.subtitle}</span>
-                </div>
-                <h3 className="keio-pillar-title">{pillar.title}</h3>
-                <p className="keio-pillar-summary">{pillar.summary}</p>
-                <ul className="keio-pillar-points">
-                  {pillar.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-                {pillar.linkHref && pillar.linkLabel && (
-                  <div className="keio-pillar-footer">
-                    <a
-                      href={pillar.linkHref}
-                      className="keio-pillar-link keio-tap-feedback"
-                    >
-                      {pillar.linkLabel}
-                    </a>
+            {FOUR_PILLARS.map((pillar) => {
+              const isHqePillar = pillar.id === "scientific-inquiry";
+              return (
+                <article
+                  key={pillar.id}
+                  id={isHqePillar ? "keio-hqe" : undefined}
+                  className={`keio-pillar-card ${
+                    isHqePillar && hqeParentOpen
+                      ? "keio-pillar-card--expanded"
+                      : ""
+                  }`}
+                >
+                  <div className="keio-pillar-top">
+                    <span className="keio-pillar-num" aria-hidden="true">
+                      {pillar.number}
+                    </span>
+                    <span className="keio-pillar-sub">{pillar.subtitle}</span>
                   </div>
-                )}
-              </article>
-            ))}
-          </div>
+                  <h3 className="keio-pillar-title">{pillar.title}</h3>
+                  <p className="keio-pillar-summary">{pillar.summary}</p>
+                  <ul className="keio-pillar-points">
+                    {pillar.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
 
-          {/* 科学的探究（HQE Jr. / Sr.）アコーディオン（別ページに飛ばさずトップページ内へ組み込み） */}
-          <HqeInquiryAccordion
-            sectionId="keio-hqe"
-            contactSectionId="keio-access"
-          />
+                  {isHqePillar ? (
+                    <div className="keio-pillar-footer keio-pillar-footer--hqe">
+                      <button
+                        type="button"
+                        className={`keio-hqe-parent-trigger keio-tap-feedback ${
+                          hqeParentOpen ? "is-open" : ""
+                        }`}
+                        aria-expanded={hqeParentOpen}
+                        aria-controls="keio-hqe-child-panel"
+                        onClick={() => setHqeParentOpen((prev) => !prev)}
+                      >
+                        <span>
+                          {hqeParentOpen
+                            ? "HQE Jr. / Sr. の違い・受講メリットを閉じる"
+                            : "HQE Jr. / Sr. の違い・受講メリットを見る"}
+                        </span>
+                        <span
+                          className="keio-hqe-parent-trigger-pill"
+                          aria-hidden="true"
+                        >
+                          {hqeParentOpen ? "閉じる −" : "開く ＋"}
+                        </span>
+                      </button>
+
+                      {hqeParentOpen && (
+                        <div
+                          id="keio-hqe-child-panel"
+                          className="keio-hqe-child-panel"
+                        >
+                          <HqeInquiryAccordion
+                            nestedInCard
+                            contactSectionId="keio-access"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    pillar.linkHref &&
+                    pillar.linkLabel && (
+                      <div className="keio-pillar-footer">
+                        <a
+                          href={pillar.linkHref}
+                          className="keio-pillar-link keio-tap-feedback"
+                        >
+                          {pillar.linkLabel}
+                        </a>
+                      </div>
+                    )
+                  )}
+                </article>
+              );
+            })}
+          </div>
 
           {/* 開閉式「慶桜学院が絶対にやらない3つの約束」（初期折りたたみ） */}
           <details className="keio-policy-accordion">
@@ -545,6 +620,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                     {isElem && (
                       <a
                         href="#hqe-jr"
+                        onClick={() => setHqeParentOpen(true)}
                         className="keio-course-link keio-course-link--primary keio-tap-feedback"
                       >
                         HQE Jr.（小・中学生探究）を見る →
@@ -561,6 +637,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                     {isHigh && (
                       <a
                         href="#hqe-sr"
+                        onClick={() => setHqeParentOpen(true)}
                         className="keio-course-link keio-course-link--primary keio-tap-feedback"
                       >
                         HQE Sr.（高校・既卒探究）を見る →

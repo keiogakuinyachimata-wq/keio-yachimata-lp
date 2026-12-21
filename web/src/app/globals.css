@@ -8710,3 +8710,83 @@ body,
     justify-content: flex-start;
   }
 }
+
+/* 02 科学的探究（親）→ HQE詳細（子）の親子アコーディオン構造 */
+#keio-hqe {
+  scroll-margin-top: 150px;
+}
+
+.keio-pillar-card--expanded {
+  grid-column: 1 / -1;
+  border-top-color: #b89448;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.08);
+}
+
+.keio-pillar-footer--hqe {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.keio-hqe-parent-trigger {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #172554;
+  background: #172554;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.keio-hqe-parent-trigger:hover,
+.keio-hqe-parent-trigger:focus-visible {
+  background: #1e3a8a;
+}
+
+.keio-hqe-parent-trigger.is-open {
+  background: #fdfaf3;
+  color: #172554;
+  border-color: #b89448;
+}
+
+.keio-hqe-parent-trigger-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #b89448;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.keio-hqe-parent-trigger.is-open .keio-hqe-parent-trigger-pill {
+  background: #172554;
+  color: #f2d28b;
+}
+
+.keio-hqe-child-panel {
+  width: 100%;
+}
+
+.keio-hqe-inline-wrap--nested {
+  margin-top: 2px;
+  padding: 20px 18px;
+  border-top-width: 3px;
+}
+
+@media (max-width: 768px) {
+  .keio-hqe-inline-wrap--nested {
+    padding: 14px 12px;
+  }
+}

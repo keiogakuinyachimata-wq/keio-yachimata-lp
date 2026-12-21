@@ -35,10 +35,12 @@ function resolveAccordionHash(raw: string): HqeAccordionId | null {
 }
 
 interface HqeInquiryAccordionProps {
-  /** セクションのアンカーID（例: "keio-hqe"） */
+  /** セクションのアンカーID（親カードにIDを置く場合は省略可能） */
   sectionId?: string;
   /** お問い合わせ・アクセス誘導ボタンの移動先アンカーID */
   contactSectionId?: string;
+  /** 02科学的探究カードの「子」として内包表示するか */
+  nestedInCard?: boolean;
 }
 
 /**
@@ -50,8 +52,9 @@ interface HqeInquiryAccordionProps {
  * - 保護者にわかりやすい平易な表現＆独自ノウハウのネタバレ防止（体験・面談で直接ご案内）
  */
 export function HqeInquiryAccordion({
-  sectionId = "keio-hqe",
+  sectionId,
   contactSectionId = "keio-access",
+  nestedInCard = false,
 }: HqeInquiryAccordionProps) {
   const modalRef = useRef<HTMLDialogElement | null>(null);
   const modalTitleId = useId();
@@ -201,7 +204,12 @@ export function HqeInquiryAccordion({
   const srCourse = HQE_COURSES[1];
 
   return (
-    <div id={sectionId} className="keio-hqe-inline-wrap">
+    <div
+      id={sectionId}
+      className={`keio-hqe-inline-wrap ${
+        nestedInCard ? "keio-hqe-inline-wrap--nested" : ""
+      }`}
+    >
       {/* ヘッダー帯：HQEロゴ ＋ タイトル ＋ クイック切替ピル ＋ 一括開閉 */}
       <div className="keio-hqe-inline-head">
         <div className="keio-hqe-inline-brand">
