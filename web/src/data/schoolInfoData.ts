@@ -8,6 +8,8 @@ export interface InstructionFormatItem {
   ratioBadge: string;
   title: string;
   subtitle: string;
+  /** 2026-12-21 PDCA反映：保護者が迷わず選べる学年別おすすめ活用例 */
+  gradeTargetNote?: string;
   description: string;
   bestFor: string[];
 }
@@ -53,6 +55,8 @@ export const INSTRUCTION_FORMATS: InstructionFormatItem[] = [
     ratioBadge: "講師 1 ： 生徒 1",
     title: "完全1対1個人指導",
     subtitle: "完全オーダーメイド学習",
+    gradeTargetNote:
+      "【おすすめ】高校生の総合型選抜・難関大対策／中学生のピンポイント弱点克服",
     description:
       "学力・理解度・性格に合わせて学習計画を最適化。苦手科目の徹底克服から難関校対策、総合型選抜・学校推薦型選抜の個別対策まで柔軟に対応します。",
     bestFor: [
@@ -66,6 +70,8 @@ export const INSTRUCTION_FORMATS: InstructionFormatItem[] = [
     ratioBadge: "講師 1 ： 生徒 2〜3",
     title: "個別指導",
     subtitle: "解説 × 実践演習の黄金比",
+    gradeTargetNote:
+      "【おすすめ】中学生の八街市内4中定期テスト対策／小・中学生の自力再現演習",
     description:
       "「わかる」だけで終わらせず、自力で「解ける」ようになる問題演習時間をしっかり確保。解説と実践演習を交互に行うことで得点力を着実に定着させます。",
     bestFor: [
@@ -79,6 +85,8 @@ export const INSTRUCTION_FORMATS: InstructionFormatItem[] = [
     ratioBadge: "講師 1 ： 生徒 4〜10",
     title: "少人数グループ集団指導",
     subtitle: "協働学習 × 先取り＆反復",
+    gradeTargetNote:
+      "【おすすめ】中学生の高校入試5教科対策／小学生の知的好奇心を刺激する基礎学習",
     description:
       "目が届く少人数クラスで、先取り学習と反復復習を実施。アクティブラーニングや協働学習を取り入れ、仲間と切磋琢磨しながら高い目標へ挑みます。",
     bestFor: [

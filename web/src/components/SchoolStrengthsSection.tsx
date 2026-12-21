@@ -58,6 +58,9 @@ export default function SchoolStrengthsSection() {
                 <span className="keio-format-sub">{fmt.subtitle}</span>
               </div>
               <h3 className="keio-format-title">{fmt.title}</h3>
+              {fmt.gradeTargetNote && (
+                <p className="keio-format-target-note">{fmt.gradeTargetNote}</p>
+              )}
               <p className="keio-format-desc">{fmt.description}</p>
               <ul className="keio-format-points">
                 {fmt.bestFor.map((point) => (

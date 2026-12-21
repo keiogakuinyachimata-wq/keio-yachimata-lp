@@ -6408,3 +6408,1150 @@ a.keio-quick-info-card:hover {
     font-size: 14.5px;
   }
 }
+
+
+/* =========================================================================
+   2026-12-21 PDCA 提案2：指導形態カード「学年別おすすめ活用例」＆ HQE誘導カード
+   ========================================================================= */
+.keio-format-target-note {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  background: #fdfaf3;
+  border: 1px solid rgba(184, 148, 72, 0.45);
+  border-left: 3px solid #b89448;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #172554;
+}
+
+.keio-hqe-spotlight {
+  margin: 22px 0 18px;
+  padding: 20px 22px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fdfaf3 0%, #f9f3e3 100%);
+  border: 1px solid rgba(184, 148, 72, 0.55);
+  border-top: 3px solid #b89448;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 6px 20px rgba(23, 37, 84, 0.06);
+}
+
+.keio-hqe-spotlight-logo {
+  width: 76px;
+  height: auto;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 4px;
+  border: 1px solid rgba(184, 148, 72, 0.35);
+  object-fit: contain;
+}
+
+.keio-hqe-spotlight-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8f6b24;
+  margin-bottom: 4px;
+}
+
+.keio-hqe-spotlight-title {
+  margin: 0 0 6px;
+  font-family: var(--keio-font-display);
+  font-size: 17px;
+  line-height: 1.45;
+  color: #172554;
+}
+
+.keio-hqe-spotlight-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.keio-hqe-spotlight-cta {
+  white-space: nowrap;
+  min-height: 44px;
+}
+
+@media (max-width: 820px) {
+  .keio-hqe-spotlight {
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: 14px;
+  }
+
+  .keio-hqe-spotlight-logo {
+    width: 68px;
+  }
+
+  .keio-hqe-spotlight-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* =========================================================================
+   科学的探究（HQE Jr. / Sr.）専用サブページ（/inquiry）
+   カラー：クリームアイボリー背景 / ディープネイビー見出し / ゴールドアクセント罫線
+   ========================================================================= */
+.keio-inq-shell {
+  --inq-bg: #fdfaf3;
+  --inq-surface: #ffffff;
+  --inq-navy: #172554;
+  --inq-navy-soft: #1e3a8a;
+  --inq-gold: #b89448;
+  --inq-gold-soft: rgba(184, 148, 72, 0.32);
+  --inq-ink: #1e293b;
+  --inq-muted: #475569;
+  background: var(--inq-bg);
+  color: var(--inq-ink);
+}
+
+.keio-inq-header {
+  border-bottom: 2px solid var(--inq-gold);
+}
+
+.keio-inq-topbar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.keio-inq-back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--inq-navy);
+  text-decoration: none;
+  border: 1px solid var(--inq-gold-soft);
+  background: var(--inq-bg);
+}
+
+.keio-inq-back-link:hover,
+.keio-inq-back-link:focus-visible {
+  background: #f5edd8;
+}
+
+.keio-inq-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.keio-inq-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--inq-navy);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.keio-inq-nav-link:hover,
+.keio-inq-nav-link:focus-visible {
+  background: rgba(23, 37, 84, 0.08);
+}
+
+.keio-inq-nav-link--cta {
+  background: var(--inq-navy);
+  color: #ffffff;
+}
+
+.keio-inq-nav-link--cta:hover,
+.keio-inq-nav-link--cta:focus-visible {
+  background: var(--inq-navy-soft);
+  color: #ffffff;
+}
+
+.keio-inq-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* 1. Hero */
+.keio-inq-hero {
+  background: var(--inq-surface);
+  border: 1px solid var(--inq-gold-soft);
+  border-top: 4px solid var(--inq-gold);
+  border-radius: 12px;
+  padding: 36px 32px 30px;
+  box-shadow: 0 10px 30px rgba(23, 37, 84, 0.05);
+}
+
+.keio-inq-hero-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.keio-inq-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.keio-inq-eyebrow {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #f8f1df;
+  border: 1px solid var(--inq-gold-soft);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #825e18;
+}
+
+.keio-inq-cert-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #eef2ff;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--inq-navy);
+}
+
+.keio-inq-hero-title {
+  margin: 0 0 16px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(24px, 3.1vw, 35px);
+  line-height: 1.38;
+  font-weight: 700;
+  color: var(--inq-navy);
+  letter-spacing: 0.01em;
+}
+
+.keio-inq-hero-lead {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--inq-ink);
+}
+
+.keio-inq-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.keio-inq-hero-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--inq-muted);
+}
+
+.keio-inq-hqe-badge-card {
+  background: var(--inq-bg);
+  border: 1px solid var(--inq-gold-soft);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.keio-inq-hqe-logo {
+  width: 148px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.keio-inq-hqe-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #825e18;
+}
+
+.keio-inq-hqe-name {
+  display: block;
+  margin: 3px 0 6px;
+  font-family: var(--keio-font-display);
+  font-size: 16px;
+  color: var(--inq-navy);
+}
+
+.keio-inq-hqe-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--inq-muted);
+}
+
+.keio-inq-summary-grid {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--inq-gold-soft);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.keio-inq-summary-card {
+  background: var(--inq-bg);
+  border: 1px solid var(--inq-gold-soft);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.keio-inq-summary-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #825e18;
+  margin-bottom: 6px;
+}
+
+.keio-inq-summary-title {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  font-weight: 800;
+  color: var(--inq-navy);
+}
+
+.keio-inq-summary-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--inq-muted);
+}
+
+/* 共通セクション見出し */
+.keio-inq-section {
+  scroll-margin-top: 108px;
+}
+
+.keio-inq-section-head {
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--inq-gold-soft);
+}
+
+.keio-inq-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #825e18;
+  margin-bottom: 6px;
+}
+
+.keio-inq-section-title {
+  margin: 0 0 8px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(21px, 2.5vw, 28px);
+  line-height: 1.4;
+  color: var(--inq-navy);
+}
+
+.keio-inq-section-lead {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--inq-muted);
+}
+
+/* 2. Empathy */
+.keio-inq-empathy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.keio-inq-empathy-card {
+  background: var(--inq-surface);
+  border: 1px solid var(--inq-gold-soft);
+  border-top: 3px solid var(--inq-navy);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.keio-inq-empathy-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.keio-inq-empathy-num {
+  font-family: var(--keio-font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--inq-gold);
+}
+
+.keio-inq-empathy-tag {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--inq-navy);
+  background: #f1f5f9;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.keio-inq-empathy-worry {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--inq-ink);
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--inq-gold-soft);
+}
+
+.keio-inq-empathy-answer-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--inq-navy);
+}
+
+.keio-inq-empathy-answer-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--inq-muted);
+}
+
+/* 3. Course Comparison */
+.keio-inq-course-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.keio-inq-course-card {
+  background: var(--inq-surface);
+  border: 1px solid var(--inq-gold-soft);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.keio-inq-course-card--jr {
+  border-top: 4px solid #2b6cb0;
+}
+
+.keio-inq-course-card--sr {
+  border-top: 4px solid var(--inq-navy);
+}
+
+.keio-inq-course-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.keio-inq-course-mini-logo {
+  width: 56px;
+  height: auto;
+  border-radius: 8px;
+  background: var(--inq-bg);
+  border: 1px solid var(--inq-gold-soft);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.keio-inq-course-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.keio-inq-course-code {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: var(--inq-navy);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.keio-inq-course-style {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: #f8f1df;
+  color: #825e18;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.keio-inq-course-name {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 19px;
+  color: var(--inq-navy);
+}
+
+.keio-inq-course-target {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--inq-muted);
+}
+
+.keio-inq-course-lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--inq-ink);
+}
+
+.keio-inq-course-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--inq-ink);
+}
+
+.keio-inq-parent-merit {
+  background: #f4f7fc;
+  border: 1px solid rgba(23, 37, 84, 0.14);
+  border-left: 3px solid var(--inq-navy);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.keio-inq-parent-merit-label {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--inq-navy);
+  margin-bottom: 4px;
+}
+
+.keio-inq-parent-merit p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--inq-ink);
+}
+
+.keio-inq-glossary {
+  margin-top: auto;
+  background: var(--inq-bg);
+  border: 1px solid var(--inq-gold-soft);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.keio-inq-glossary-head {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #825e18;
+}
+
+.keio-inq-glossary-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keio-inq-glossary-item dt {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--inq-navy);
+  margin-bottom: 2px;
+}
+
+.keio-inq-glossary-item dd {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--inq-muted);
+}
+
+/* レスポンシブ比較表（@container で狭い画面ではカード縦積み化） */
+.keio-inq-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  background: var(--inq-surface);
+  border: 1px solid var(--inq-gold-soft);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.keio-inq-table-wrapper:focus-visible {
+  outline: 3px solid var(--inq-gold);
+  outline-offset: 2px;
+}
+
+.keio-inq-compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+  --label-jr: "HQE Jr.（小・中学生）";
+  --label-sr: "HQE Sr.（高校生・既卒生）";
+}
+
+.keio-inq-table-caption {
+  caption-side: top;
+  text-align: left;
+  font-family: var(--keio-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--inq-navy);
+  margin-bottom: 12px;
+}
+
+.keio-inq-compare-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--inq-navy);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--inq-gold);
+}
+
+.keio-inq-compare-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: #f8f4ea;
+  color: var(--inq-navy);
+  font-weight: 800;
+  text-align: left;
+  padding: 12px 14px;
+  width: 22%;
+  border-bottom: 1px solid var(--inq-gold-soft);
+}
+
+.keio-inq-compare-table tbody td {
+  padding: 12px 14px;
+  line-height: 1.65;
+  color: var(--inq-ink);
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+@container (width < 640px) {
+  .keio-inq-compare-table,
+  .keio-inq-compare-table thead,
+  .keio-inq-compare-table tbody,
+  .keio-inq-compare-table tr,
+  .keio-inq-compare-table th,
+  .keio-inq-compare-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .keio-inq-compare-table thead {
+    display: none;
+  }
+
+  .keio-inq-compare-table tr {
+    margin-block-end: 14px;
+    border: 1px solid var(--inq-gold-soft);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--inq-surface);
+  }
+
+  .keio-inq-compare-table tbody th {
+    position: static;
+    border-bottom: 1px solid var(--inq-gold-soft);
+    padding: 10px 12px;
+  }
+
+  .keio-inq-compare-table tbody td {
+    padding: 10px 12px;
+  }
+
+  .keio-inq-compare-table tbody td:nth-child(2)::before {
+    content: var(--label-jr);
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #2b6cb0;
+    margin-bottom: 3px;
+  }
+
+  .keio-inq-compare-table tbody td:nth-child(3)::before {
+    content: var(--label-sr);
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--inq-navy);
+    margin-bottom: 3px;
+  }
+}
+
+/* 4. Method & Spiral */
+.keio-inq-spiral-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.keio-inq-spiral-points {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.keio-inq-spiral-step {
+  background: var(--inq-surface);
+  border: 1px solid var(--inq-gold-soft);
+  border-left: 4px solid var(--inq-gold);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+.keio-inq-spiral-step-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #825e18;
+  margin-bottom: 5px;
+}
+
+.keio-inq-spiral-step h3 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--inq-navy);
+}
+
+.keio-inq-spiral-step p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--inq-muted);
+}
+
+.keio-inq-diagram-card {
+  margin: 0;
+  background: var(--inq-surface);
+  border: 1px solid var(--inq-gold-soft);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.keio-inq-diagram-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.keio-inq-diagram-trigger:focus-visible {
+  outline: 3px solid var(--inq-gold);
+  outline-offset: 2px;
+}
+
+.keio-inq-diagram-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.keio-inq-diagram-zoom-pill {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(23, 37, 84, 0.88);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.keio-inq-diagram-cap {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--inq-muted);
+  text-align: center;
+}
+
+/* 5. Admissions Roadmap */
+.keio-inq-roadmap-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.keio-inq-roadmap-card {
+  background: var(--inq-surface);
+  border: 1px solid var(--inq-gold-soft);
+  border-top: 4px solid var(--inq-gold);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keio-inq-roadmap-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.keio-inq-roadmap-grade {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--inq-navy);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.keio-inq-roadmap-phase {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #825e18;
+}
+
+.keio-inq-roadmap-title {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: var(--inq-navy);
+}
+
+.keio-inq-roadmap-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--inq-muted);
+}
+
+.keio-inq-roadmap-outputs {
+  margin: auto 0 0;
+  padding: 12px 0 0 18px;
+  border-top: 1px dashed var(--inq-gold-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--inq-ink);
+}
+
+/* 6. FAQ & CTA */
+.keio-inq-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.keio-inq-faq-item {
+  background: var(--inq-surface);
+  border: 1px solid var(--inq-gold-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.keio-inq-faq-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 20px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--inq-navy);
+}
+
+.keio-inq-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.keio-inq-faq-plus {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.keio-inq-faq-plus::before,
+.keio-inq-faq-plus::after {
+  content: "";
+  position: absolute;
+  background: var(--inq-gold);
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+
+.keio-inq-faq-plus::before {
+  width: 14px;
+  height: 2px;
+}
+
+.keio-inq-faq-plus::after {
+  width: 2px;
+  height: 14px;
+}
+
+.keio-inq-faq-item[open] .keio-inq-faq-plus::after {
+  display: none;
+}
+
+.keio-inq-faq-answer {
+  margin: 0;
+  padding: 0 20px 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--inq-ink);
+  border-top: 1px dashed var(--inq-gold-soft);
+  padding-top: 14px;
+}
+
+.keio-inq-cta-box {
+  background: var(--inq-navy);
+  color: #ffffff;
+  border-radius: 14px;
+  border-top: 4px solid var(--inq-gold);
+  padding: 36px 28px;
+  text-align: center;
+}
+
+.keio-inq-cta-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #f2d28b;
+  margin-bottom: 8px;
+}
+
+.keio-inq-cta-title {
+  margin: 0 0 12px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(20px, 2.5vw, 27px);
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+.keio-inq-cta-lead {
+  max-width: 720px;
+  margin: 0 auto 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.keio-inq-cta-guarantees {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.keio-inq-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.keio-inq-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(242, 210, 139, 0.65);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.keio-inq-btn-secondary:hover,
+.keio-inq-btn-secondary:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.keio-inq-cta-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 拡大表示モーダル（ネイティブ <dialog>：Modern Web Guidance準拠） */
+.keio-inq-modal {
+  padding: 0;
+  border: 1px solid var(--inq-gold);
+  border-radius: 12px;
+  max-width: min(960px, 94vw);
+  max-height: 92vh;
+  background: var(--inq-surface);
+  color: var(--inq-ink);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+}
+
+.keio-inq-modal:modal {
+  overscroll-behavior: contain;
+}
+
+.keio-inq-modal::backdrop {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.keio-inq-modal-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+}
+
+.keio-inq-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--inq-gold-soft);
+  background: var(--inq-bg);
+}
+
+.keio-inq-modal-title {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 16px;
+  color: var(--inq-navy);
+}
+
+.keio-inq-modal-close {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--inq-navy);
+  background: var(--inq-navy);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.keio-inq-modal-body {
+  padding: 16px;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.keio-inq-modal-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.keio-inq-modal-hint {
+  margin: 0;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--inq-muted);
+  border-top: 1px solid var(--inq-gold-soft);
+  background: var(--inq-bg);
+}
+
+/* レスポンシブ調整（/inquiry） */
+@media (max-width: 900px) {
+  .keio-inq-hero-grid,
+  .keio-inq-summary-grid,
+  .keio-inq-empathy-grid,
+  .keio-inq-course-cards,
+  .keio-inq-spiral-layout,
+  .keio-inq-roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .keio-inq-hero {
+    padding: 24px 18px;
+  }
+
+  .keio-inq-main {
+    padding: 20px 14px 48px;
+    gap: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keio-inq-nav-link,
+  .keio-inq-diagram-trigger,
+  .keio-inq-btn-secondary {
+    transition: none !important;
+    animation: none !important;
+  }
+}

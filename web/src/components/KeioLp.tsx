@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { LP_DATA, type AudienceKey } from "@/data/lpData";
+import { MEDIA_ASSETS } from "@/config/mediaAssets";
 import { SITE_LINKS, resolveSafeHref } from "@/config/siteLinks";
 import { RevealSection } from "@/components/RevealSection";
 import { YouTubeIntroSection } from "@/components/YouTubeIntroSection";
@@ -60,13 +62,13 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             <picture>
               <source
                 media="(max-width: 768px)"
-                srcSet="/images/logos/keio-main-logo.webp"
+                srcSet={MEDIA_ASSETS.officialBannerCompact.src}
               />
               <img
-                src="/images/logos/keio-header-banner.webp"
-                alt="理系・文系総合進学塾 慶桜学院 KEIO GAKUIN 八街校"
-                width={1600}
-                height={333}
+                src={MEDIA_ASSETS.officialBannerWide.src}
+                alt={MEDIA_ASSETS.officialBannerWide.alt}
+                width={MEDIA_ASSETS.officialBannerWide.width}
+                height={MEDIA_ASSETS.officialBannerWide.height}
                 className="keio-header-banner-img"
                 loading="eager"
                 fetchPriority="high"
@@ -83,6 +85,9 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
         >
           {/* 上部ヘッダー主要4大項目（PC表示・どこからでも選べる導線①） */}
           <nav className="keio-header-nav" aria-label="主要メニュー">
+            <Link href="/inquiry" className="keio-header-nav-link">
+              科学的探究(HQE)
+            </Link>
             <a href="#keio-tuition" className="keio-header-nav-link">
               料金・コース
             </a>
@@ -394,6 +399,36 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             />
           </figure>
 
+          {/* 科学的探究（HQE Jr. / Sr.）専用サブページへの導線カード */}
+          <div className="keio-hqe-spotlight">
+            <img
+              src={MEDIA_ASSETS.hqeLogo.src}
+              alt={MEDIA_ASSETS.hqeLogo.alt}
+              width={88}
+              height={132}
+              className="keio-hqe-spotlight-logo"
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="keio-hqe-spotlight-body">
+              <span className="keio-hqe-spotlight-eyebrow">
+                SPECIAL PAGE｜科学的探究（HATSUGA QUEST EDUCATION）
+              </span>
+              <h3 className="keio-hqe-spotlight-title">
+                HQE Jr.（小・中学生）と HQE Sr.（高校生・既卒）の違い・入試接続を30秒で解説
+              </h3>
+              <p className="keio-hqe-spotlight-desc">
+                「調べ学習止まりにならない？」「定期テストや一般入試と両立できる？」という保護者さまの疑問に、比較表と高1〜高3ロードマップでお応えしています。
+              </p>
+            </div>
+            <Link
+              href="/inquiry"
+              className="keio-lp-btn keio-lp-btn--primary keio-hqe-spotlight-cta"
+            >
+              科学的探究ページを見る →
+            </Link>
+          </div>
+
           {/* 開閉式「指導方針・4つの学びの詳細はコチラ」（初期折りたたみ・軽量 details 要素） */}
           <details className="keio-policy-accordion">
             <summary className="keio-policy-summary keio-tap-feedback">
@@ -559,12 +594,12 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 <p className="keio-scene-text">
                   身近な地域課題や科学テーマについて仮説・データ検証を行い、仲間との対話やプレゼンでアウトプット。総合型選抜・学校推薦型選抜で問われる思考力・表現力へ直結します。
                 </p>
-                <a
-                  href="#keio-access"
+                <Link
+                  href="/inquiry"
                   className="keio-quick-info-link keio-tap-feedback"
                 >
-                  体験・相談で詳しく聞く →
-                </a>
+                  科学的探究（HQE Jr. / Sr.）の詳細を見る →
+                </Link>
               </div>
             </article>
           </div>
