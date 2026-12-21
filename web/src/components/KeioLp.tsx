@@ -19,7 +19,10 @@ import SchoolStrengthsSection from "@/components/SchoolStrengthsSection";
 import TuitionSection from "@/components/TuitionSection";
 import AccessContactSection from "@/components/AccessContactSection";
 import { FloatingNavControls } from "@/components/FloatingNavControls";
-import { UNIFIED_MENU_ITEMS } from "@/config/navItems";
+import {
+  UNIFIED_MENU_ITEMS,
+  resolveUnifiedMenuHref,
+} from "@/config/navItems";
 import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 
 interface KeioLpProps {
@@ -167,20 +170,24 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             </span>
           </div>
           <div className="keio-quick-nav-grid">
-            {UNIFIED_MENU_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`keio-quick-nav-link keio-tap-feedback ${
-                  item.accent ? "keio-quick-nav-link--accent" : ""
-                }`}
-              >
-                <span>{item.label}</span>
-                <span className="keio-quick-nav-arrow" aria-hidden="true">
-                  ↓
-                </span>
-              </a>
-            ))}
+            {UNIFIED_MENU_ITEMS.map((item) => {
+              const href = resolveUnifiedMenuHref(item, "home");
+              const isPageLink = Boolean(item.href);
+              return (
+                <Link
+                  key={item.id}
+                  href={href}
+                  className={`keio-quick-nav-link keio-tap-feedback ${
+                    item.accent ? "keio-quick-nav-link--accent" : ""
+                  } ${item.highlight ? "keio-quick-nav-link--hqe" : ""}`}
+                >
+                  <span>{item.label}</span>
+                  <span className="keio-quick-nav-arrow" aria-hidden="true">
+                    {isPageLink ? "→" : "↓"}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </nav>
 

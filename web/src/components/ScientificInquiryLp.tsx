@@ -13,6 +13,11 @@ import {
   INQUIRY_QUICK_POINTS,
 } from "@/data/inquiryLpData";
 import { AdmissionsSugorokuRoadmap } from "@/components/AdmissionsSugorokuRoadmap";
+import { FloatingNavControls } from "@/components/FloatingNavControls";
+import {
+  UNIFIED_MENU_ITEMS,
+  resolveUnifiedMenuHref,
+} from "@/config/navItems";
 
 type AccordionId = "hqe-jr" | "hqe-sr" | "yotsuba-spiral" | "hqe-why";
 
@@ -291,6 +296,42 @@ export default function ScientificInquiryLp() {
       </header>
 
       <main className="keio-inq-main">
+        {/* ページ上部・統一メニュー（トップページと同じメニューボタンを共通配置） */}
+        <nav
+          className="keio-quick-nav keio-quick-nav--top keio-inq-quick-nav"
+          aria-label="慶桜学院 共通メニュー"
+        >
+          <div className="keio-quick-nav-head">
+            <span className="keio-quick-nav-eyebrow">MENU</span>
+            <span className="keio-quick-nav-caption">
+              知りたい項目をタップしてすぐ移動できます
+            </span>
+          </div>
+          <div className="keio-quick-nav-grid">
+            {UNIFIED_MENU_ITEMS.map((item) => {
+              const isCurrent = item.id === "keio-hqe";
+              const href = resolveUnifiedMenuHref(item, "inquiry");
+              return (
+                <Link
+                  key={item.id}
+                  href={href}
+                  aria-current={isCurrent ? "page" : undefined}
+                  className={`keio-quick-nav-link keio-tap-feedback ${
+                    item.accent ? "keio-quick-nav-link--accent" : ""
+                  } ${item.highlight ? "keio-quick-nav-link--hqe" : ""} ${
+                    isCurrent ? "is-current" : ""
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span className="keio-quick-nav-arrow" aria-hidden="true">
+                    {isCurrent ? "●" : "→"}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+
         {/* 1. Hero セクション */}
         <section className="keio-inq-hero" aria-labelledby="inq-hero-title">
           <div className="keio-inq-hero-grid">
@@ -997,6 +1038,8 @@ export default function ScientificInquiryLp() {
           </p>
         </div>
       </dialog>
+      {/* どこからでも選べる導線：スマホ下部固定バー ＋ 右下クイックメニュー */}
+      <FloatingNavControls currentPage="inquiry" />
     </div>
   );
 }

@@ -1,22 +1,39 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { UNIFIED_MENU_ITEMS } from "@/config/navItems";
+import {
+  UNIFIED_MENU_ITEMS,
+  resolveUnifiedMenuHref,
+  type NavCurrentPage,
+} from "@/config/navItems";
 
-export function FloatingNavControls() {
+interface FloatingNavControlsProps {
+  currentPage?: NavCurrentPage;
+}
+
+export function FloatingNavControls({
+  currentPage = "home",
+}: FloatingNavControlsProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>(UNIFIED_MENU_ITEMS[0].id);
+  const [activeId, setActiveId] = useState<string>(
+    currentPage === "inquiry" ? "keio-hqe" : UNIFIED_MENU_ITEMS[0].id
+  );
   const menuWrapRef = useRef<HTMLDivElement | null>(null);
 
-  // 現在閲覧中のセクションを軽量 IntersectionObserver で検知
+  // トップページ閲覧時のみ現在閲覧中のセクションを軽量 IntersectionObserver で検知
   useEffect(() => {
+    if (currentPage !== "home") {
+      setActiveId("keio-hqe");
+      return;
+    }
     if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
       return;
     }
 
-    const targets = UNIFIED_MENU_ITEMS.map((item) =>
-      document.getElementById(item.id)
-    ).filter((el): el is HTMLElement => el !== null);
+    const targets = UNIFIED_MENU_ITEMS.filter((item) => !item.href)
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => el !== null);
 
     if (targets.length === 0) return;
 
@@ -41,7 +58,7 @@ export function FloatingNavControls() {
 
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [currentPage]);
 
   // 外側クリック・Escapeキーでクイックメニューを閉じる
   useEffect(() => {
@@ -84,6 +101,8 @@ export function FloatingNavControls() {
   const activeLabel =
     UNIFIED_MENU_ITEMS.find((item) => item.id === activeId)?.label ?? "トップ";
 
+  const spPrefix = currentPage === "home" ? "" : "/";
+
   return (
     <>
       {/* 右下クイックメニュー（開閉式・ページ上部メニューと完全統一） */}
@@ -102,10 +121,11 @@ export function FloatingNavControls() {
             <ul className="keio-fab-list">
               {UNIFIED_MENU_ITEMS.map((item) => {
                 const isCurrent = item.id === activeId;
+                const href = resolveUnifiedMenuHref(item, currentPage);
                 return (
                   <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
+                    <Link
+                      href={href}
                       className={`keio-fab-link ${isCurrent ? "is-current" : ""} ${
                         item.accent ? "is-accent" : ""
                       }`}
@@ -115,7 +135,7 @@ export function FloatingNavControls() {
                       <span className="keio-fab-arrow" aria-hidden="true">
                         →
                       </span>
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
@@ -149,33 +169,36 @@ export function FloatingNavControls() {
         className="keio-sp-bottom-bar"
         aria-label="スマホ下部クイックナビゲーション"
       >
-        <a href="#keio-tuition" className="keio-sp-bottom-btn">
+        <Link href={`${spPrefix}#keio-tuition`} className="keio-sp-bottom-btn">
           <span className="keio-sp-bottom-sub" aria-hidden="true">
             ¥
           </span>
           <span>料金・コース</span>
-        </a>
-        <a href="#keio-exam-calendar" className="keio-sp-bottom-btn">
+        </Link>
+        <Link
+          href={`${spPrefix}#keio-exam-calendar`}
+          className="keio-sp-bottom-btn"
+        >
           <span className="keio-sp-bottom-sub" aria-hidden="true">
             時
           </span>
           <span>時間帯・日程</span>
-        </a>
-        <a href="#keio-notices" className="keio-sp-bottom-btn">
+        </Link>
+        <Link href={`${spPrefix}#keio-notices`} className="keio-sp-bottom-btn">
           <span className="keio-sp-bottom-sub" aria-hidden="true">
             知
           </span>
           <span>お知らせ</span>
-        </a>
-        <a
-          href="#keio-access"
+        </Link>
+        <Link
+          href={`${spPrefix}#keio-access`}
           className="keio-sp-bottom-btn keio-sp-bottom-btn--cta"
         >
           <span className="keio-sp-bottom-sub" aria-hidden="true">
             ✉
           </span>
           <span>体験・相談</span>
-        </a>
+        </Link>
       </nav>
     </>
   );
