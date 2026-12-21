@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   FOUR_PILLARS,
+  IMMEDIATE_RELIEF_ITEMS,
   LP_DATA,
   UNIVERSITY_ADMISSIONS_TRACKS,
   type AudienceKey,
@@ -248,6 +249,10 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 「自分の頭で考える力」を一生モノにする塾。
               </h1>
 
+              <p className="keio-fv-annotation">
+                AIや暗記に頼らず、テスト本番でも初見問題でも立て直せる力のこと
+              </p>
+
               <p className="keio-fv-subcopy">
                 答えを急がない。ごまかさない。気合いや勘に頼らない。
               </p>
@@ -314,7 +319,12 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                   体験・相談の流れを見る
                 </a>
               </div>
-              <p className="keio-fv-note">{data.ctaNote}</p>
+              <p className="keio-fv-note">
+                {data.ctaNote}
+                <span className="keio-fv-note-answer-bring">
+                  ※体験時は定期テスト・実力テストの答案や学校ワーク持参でのご相談もOKです（強引な勧誘は一切ありません）
+                </span>
+              </p>
             </div>
 
             {/* 塾長の30秒動画（prefers-reduced-motion時は静止画ポスターフォールバック） */}
@@ -370,7 +380,59 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </section>
 
-        {/* 2. 共感と壁（生徒モヤモヤ／保護者3不安：Heroの切替タブ直後に表示） */}
+        {/* 2. Immediate Relief（常時表示・Hero直下：ボリュームゾーン最優先の「安心」設計） */}
+        <section
+          id="keio-relief"
+          className="keio-relief-section"
+          aria-labelledby="keio-relief-title"
+        >
+          <div className="keio-relief-head">
+            <span className="keio-section-eyebrow">
+              FIRST STEP｜まずは今のテスト・通知表を守ることからで大丈夫
+            </span>
+            <h2 id="keio-relief-title" className="keio-relief-title">
+              まずは今のテスト・通知表を守ることからで大丈夫。
+            </h2>
+            <p className="keio-relief-lead">
+              「今の点数や内申が心配で、いきなり高度な探究や難しい授業はついていけるか不安…」というご家庭もご安心ください。慶桜学院では、今すぐ抱えているテストの不安を落ち着かせるところから始めます。
+            </p>
+          </div>
+
+          <div className="keio-relief-grid">
+            {IMMEDIATE_RELIEF_ITEMS.map((item) => (
+              <article key={item.index} className="keio-relief-card">
+                <div className="keio-relief-card-top">
+                  <span className="keio-relief-num" aria-hidden="true">
+                    {item.index}
+                  </span>
+                  <span className="keio-relief-badge">{item.badge}</span>
+                </div>
+                <h3 className="keio-relief-card-title">{item.title}</h3>
+                <p className="keio-relief-card-body">{item.body}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="keio-relief-order-bar">
+            <div className="keio-relief-order-steps">
+              <span className="keio-relief-order-tag">学びの順番</span>
+              <p className="keio-relief-order-text">
+                <strong>まずは土台（系統学習）でテスト・内申を守り、</strong>
+                慣れたら<strong>四つ葉スパイラル</strong>（科学的探究・キャリア探究・自律学習）へ無理なく広げます。
+              </p>
+            </div>
+            <a
+              href={SITE_LINKS.lineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="keio-lp-btn keio-lp-btn--line keio-relief-cta"
+            >
+              答案持参で無料相談する ↗
+            </a>
+          </div>
+        </section>
+
+        {/* 3. 共感と壁（生徒モヤモヤ／保護者3不安） */}
         <RevealSection
           id="keio-empathy"
           className="keio-lp-section keio-ed-split-section"
@@ -409,8 +471,19 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               理系も文系もつながる、4つの学び「四つ葉スパイラル」
             </h2>
             <p className="keio-spiral-lead">
-              数学・理科の「筋道を立てて考える力」と、国語・英語・社会の「読み解き・言葉にする力」を両方まとめて伸ばせるのが、理系・文系総合進学塾である慶桜学院の強みです。次の4つの学びをぐるぐる回すことで、定期テストや入試の点数だけでなく、一生役立つ「自分で考える力」を育てます。
+              理系・文系総合進学塾だからこそ、<strong>5教科の穴を場当たりで埋めない</strong>指導ができます。数学・理科の論理力と国語・英語・社会の読解・言語化を一体で鍛えるため、<strong>教科や入試が変わっても軸がブレない</strong>「自分の頭で考える力」が育ちます。
             </p>
+            <div className="keio-spiral-basis-pills" role="list">
+              <span className="keio-spiral-basis-pill" role="listitem">
+                ✓ 5教科の穴を場当たりで埋めない
+              </span>
+              <span className="keio-spiral-basis-pill" role="listitem">
+                ✓ 教科や入試が変わっても軸がブレない
+              </span>
+              <span className="keio-spiral-basis-pill" role="listitem">
+                ✓ 理系・文系総合進学塾の一貫体制
+              </span>
+            </div>
           </div>
 
           <figure className="keio-yotsuba-figure">
@@ -611,6 +684,16 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                   </div>
                   <h3 className="keio-course-title">{course.title}</h3>
                   <p className="keio-course-summary">{course.summary}</p>
+                  <dl className="keio-course-steps-box">
+                    <div className="keio-course-step-row">
+                      <dt>最初の1歩</dt>
+                      <dd>{course.firstStep}</dd>
+                    </div>
+                    <div className="keio-course-step-row">
+                      <dt>通塾・テストとのつながり</dt>
+                      <dd>{course.testConnection}</dd>
+                    </div>
+                  </dl>
                   <ul className="keio-course-points">
                     {course.points.map((pt) => (
                       <li key={pt}>{pt}</li>

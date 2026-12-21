@@ -8790,3 +8790,244 @@ body,
     padding: 14px 12px;
   }
 }
+
+/* =========================================================================
+   ボリュームゾーン安心設計（Hero補足・Immediate Relief・根拠ピル・学年1歩）
+   ＆ 375px〜1440px レイアウト監査・整形
+   ========================================================================= */
+.keio-fv-annotation {
+  margin: -4px 0 12px;
+  font-size: clamp(13px, 1.45vw, 14.8px);
+  font-weight: 700;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.keio-fv-note-answer-bring {
+  display: block;
+  margin-top: 4px;
+  font-weight: 700;
+  color: #172554;
+}
+
+/* Immediate Relief（Hero直下・常時表示・375px離脱防止） */
+.keio-relief-section {
+  margin: 0 0 clamp(44px, 6vw, 68px);
+  padding: clamp(22px, 3.5vw, 34px) clamp(16px, 3.5vw, 32px);
+  background: #ffffff;
+  border: 1px solid rgba(184, 148, 72, 0.48);
+  border-top: 4px solid #172554;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(23, 37, 84, 0.05);
+}
+
+.keio-relief-head {
+  margin-bottom: 20px;
+}
+
+.keio-relief-title {
+  margin: 0 0 8px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(20px, 2.5vw, 27px);
+  line-height: 1.4;
+  color: #172554;
+}
+
+.keio-relief-lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #475569;
+}
+
+.keio-relief-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.keio-relief-grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.keio-relief-card {
+  background: #fdfaf3;
+  border: 1px solid rgba(184, 148, 72, 0.42);
+  border-radius: 10px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.keio-relief-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.keio-relief-num {
+  font-family: var(--keio-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #b89448;
+  line-height: 1;
+}
+
+.keio-relief-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #172554;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.keio-relief-card-title {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 15.5px;
+  line-height: 1.48;
+  color: #172554;
+}
+
+.keio-relief-card-body {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.72;
+  color: #334155;
+}
+
+.keio-relief-order-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f4f7fc;
+  border: 1px solid rgba(23, 37, 84, 0.16);
+  border-left: 4px solid #b89448;
+}
+
+.keio-relief-order-steps {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.keio-relief-order-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: #f8f1df;
+  color: #825e18;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.keio-relief-order-text {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: #1e293b;
+}
+
+.keio-relief-cta {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Method & Spiral 根拠ピル */
+.keio-spiral-basis-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.keio-spiral-basis-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fdfaf3;
+  border: 1px solid rgba(184, 148, 72, 0.55);
+  font-size: 12px;
+  font-weight: 800;
+  color: #172554;
+}
+
+/* Grade Cards：「最初の1歩」「通塾・テストとのつながり」ボックス */
+.keio-course-steps-box {
+  margin: 12px 0;
+  padding: 12px 13px;
+  border-radius: 8px;
+  background: #fdfaf3;
+  border: 1px solid rgba(184, 148, 72, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keio-course-step-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.keio-course-step-row dt {
+  font-size: 11px;
+  font-weight: 800;
+  color: #825e18;
+  letter-spacing: 0.04em;
+}
+
+.keio-course-step-row dd {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.62;
+  color: #1e293b;
+}
+
+@media (max-width: 900px) {
+  .keio-relief-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .keio-spiral-basis-pills {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .keio-relief-order-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .keio-relief-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keio-hqe-parent-trigger,
+  .keio-hqe-hash-pill--btn,
+  .keio-inq-acc-action-pill {
+    transition: none !important;
+    animation: none !important;
+  }
+}
