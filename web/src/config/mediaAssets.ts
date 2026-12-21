@@ -54,9 +54,19 @@ export const MEDIA_ASSETS = {
   /** 四葉スパイラル（系統学習×科学的探究×キャリア探究×自律学習）図解 */
   yotsubaSpiralDiagram: {
     src: "/images/editorial/yotsuba-spiral.webp",
-    alt: "慶桜学院 独自メソッド 四葉スパイラル図解（系統学習・科学的探究・キャリア探究・自律学習の4つの学びが交差・循環する構造）",
+    alt: "慶桜学院 独自メソッド 四つ葉スパイラル図解（系統学習・科学的探究・キャリア探究・自律学習の4つの学びが交差・循環する構造）",
     width: 1024,
     height: 768,
     sourceRef: "watermarked_img_6551161290713260639.png",
   },
 } as const satisfies Record<string, ImageAssetSpec>;
+
+/** 動画アセット一元管理（prefers-reduced-motion 時は静止画ポスターへフォールバック） */
+export const VIDEO_ASSETS = {
+  principalGreeting: {
+    src: "/media/principal-greeting.mp4",
+    poster: "/media/principal-greeting-poster.webp",
+    posterAlt: "慶桜学院 塾長クッキーからのご挨拶（静止画サムネイル）",
+    ariaLabel: "慶桜学院 塾長クッキーからのご挨拶動画（約30〜44秒・音声あり）",
+  },
+} as const;

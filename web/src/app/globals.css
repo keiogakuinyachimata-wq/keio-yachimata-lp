@@ -1715,7 +1715,7 @@ body.keio-lp-body {
   line-height: 1;
 }
 
-/* 八の字スパイラル視覚バナー（∞多重リング＋円形メダリオン＋2カラム説明カード） */
+/* 四つ葉スパイラル視覚バナー（多重リング＋円形メダリオン＋2カラム説明カード） */
 .keio-spiral-banner {
   background: linear-gradient(
     180deg,
@@ -4003,7 +4003,7 @@ body.keio-lp-body {
   color: var(--keio-muted);
 }
 
-/* 5. 八の字スパイラル枠の引き算（静かな白紙キャンバス） */
+/* 5. 四つ葉スパイラル枠の引き算（静かな白紙キャンバス） */
 .keio-spiral-banner {
   background: #ffffff;
   backdrop-filter: none;
@@ -7553,5 +7553,569 @@ a.keio-quick-info-card:hover {
   .keio-inq-btn-secondary {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+
+/* =========================================================================
+   確定方針対応：Hero 動画枠・四つ葉スパイラル2×2・大学入試二刀流・探究アコーディオン
+   ＆ Layout Audit（375px〜1440px 横スクロール防止・高さ揃え・余白リズム整形）
+   ========================================================================= */
+
+/* Layout Audit 1：375px〜1440px 横スクロール防止（sticky を壊さない clip） */
+html,
+body,
+.keio-page-shell {
+  overflow-x: clip;
+}
+
+.keio-fv-grid > *,
+.keio-pillars-grid > *,
+.keio-course-grid > *,
+.keio-admissions-grid > *,
+.keio-inq-roadmap-grid > *,
+.keio-inq-acc-card,
+.keio-inq-spiral-layout > *,
+.keio-inq-empathy-grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 1. Hero：サブコピー＆塾長クッキー30秒動画（9:16 アスペクト比固定・reduced-motion対応） */
+.keio-fv-grid--video {
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 300px);
+  align-items: center;
+  gap: 28px;
+}
+
+.keio-fv-subcopy {
+  margin: 0 0 12px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: #825e18;
+  padding-left: 12px;
+  border-left: 3px solid #b89448;
+}
+
+.keio-fv-video-card {
+  background: #fdfaf3;
+  border: 1px solid rgba(184, 148, 72, 0.45);
+  border-top: 3px solid #b89448;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.08);
+}
+
+.keio-fv-video-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.keio-fv-video-eyebrow {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #825e18;
+}
+
+.keio-fv-video-title {
+  font-family: var(--keio-font-display);
+  font-size: 15px;
+  color: #172554;
+}
+
+.keio-fv-video-frame,
+.keio-fv-video-fallback {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 440px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.keio-fv-video,
+.keio-fv-video-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.keio-fv-video-toggle {
+  position: absolute;
+  inset: auto 12px 14px 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(23, 37, 84, 0.9);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.keio-fv-video-caption {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #475569;
+  text-align: center;
+}
+
+/* 2. Four Pillars（四つ葉スパイラル：2×2グリッド・高さ揃え） */
+.keio-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.keio-pillar-card {
+  background: #ffffff;
+  border: 1px solid rgba(184, 148, 72, 0.4);
+  border-top: 3px solid #172554;
+  border-radius: 10px;
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(23, 37, 84, 0.04);
+}
+
+.keio-pillar-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.keio-pillar-num {
+  font-family: var(--keio-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #b89448;
+  line-height: 1;
+}
+
+.keio-pillar-sub {
+  font-size: 12px;
+  font-weight: 700;
+  color: #825e18;
+}
+
+.keio-pillar-title {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 19px;
+  line-height: 1.4;
+  color: #172554;
+}
+
+.keio-pillar-summary {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.75;
+  color: #334155;
+}
+
+.keio-pillar-points {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #1e293b;
+}
+
+.keio-pillar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(184, 148, 72, 0.35);
+}
+
+.keio-pillar-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #172554;
+  text-decoration: none;
+}
+
+.keio-pillar-link:hover,
+.keio-pillar-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* 3. Grade Cards 高さ揃え */
+.keio-course-grid {
+  align-items: stretch;
+}
+
+.keio-course-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.keio-course-links {
+  margin-top: auto;
+}
+
+/* 4. University Admissions（二刀流 2カラム比較 ＋ 3段階ロードマップ） */
+.keio-admissions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 28px;
+}
+
+.keio-admissions-card {
+  background: #ffffff;
+  border: 1px solid rgba(184, 148, 72, 0.45);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 12px;
+}
+
+.keio-admissions-card--general {
+  border-top: 4px solid #172554;
+}
+
+.keio-admissions-card--comprehensive {
+  border-top: 4px solid #b89448;
+}
+
+.keio-admissions-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #fdfaf3;
+  border: 1px solid rgba(184, 148, 72, 0.45);
+  font-size: 12px;
+  font-weight: 800;
+  color: #172554;
+}
+
+.keio-admissions-title {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 18px;
+  line-height: 1.45;
+  color: #172554;
+}
+
+.keio-admissions-lead {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.75;
+  color: #334155;
+}
+
+.keio-admissions-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.keio-admissions-pillar-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef2ff;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #172554;
+}
+
+.keio-admissions-points {
+  margin: auto 0 0;
+  padding: 12px 0 0 18px;
+  border-top: 1px dashed rgba(184, 148, 72, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #1e293b;
+}
+
+.keio-roadmap-wrap {
+  margin-top: 10px;
+}
+
+.keio-roadmap-subhead {
+  margin: 0 0 14px;
+  font-family: var(--keio-font-display);
+  font-size: 17px;
+  color: #172554;
+}
+
+/* HQE ハッシュ直リンクピル（トップHP内） */
+.keio-hqe-hash-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.keio-hqe-hash-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(184, 148, 72, 0.55);
+  font-size: 12px;
+  font-weight: 700;
+  color: #172554;
+  text-decoration: none;
+}
+
+.keio-hqe-hash-pill:hover,
+.keio-hqe-hash-pill:focus-visible {
+  background: #172554;
+  color: #ffffff;
+}
+
+/* 6. 探究ページ（/inquiry）アコーディオン＆一括開閉コントロール */
+.keio-inq-nav-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.keio-inq-accordion-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.keio-inq-bulk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.keio-inq-bulk-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #172554;
+  background: #172554;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.keio-inq-bulk-btn--ghost {
+  background: #ffffff;
+  color: #172554;
+}
+
+.keio-inq-bulk-btn:hover,
+.keio-inq-bulk-btn:focus-visible {
+  opacity: 0.9;
+}
+
+.keio-inq-accordion-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.keio-inq-acc-card {
+  scroll-margin-top: 112px;
+  background: #ffffff;
+  border: 1px solid rgba(184, 148, 72, 0.45);
+  border-left: 4px solid #b89448;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(23, 37, 84, 0.04);
+}
+
+.keio-inq-acc-card.is-open {
+  border-left-color: #172554;
+}
+
+.keio-inq-acc-heading {
+  margin: 0;
+}
+
+.keio-inq-acc-trigger {
+  width: 100%;
+  min-height: 68px;
+  padding: 18px 20px;
+  border: none;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: inherit;
+}
+
+.keio-inq-acc-trigger:hover,
+.keio-inq-acc-trigger:focus-visible {
+  background: #fdfaf3;
+}
+
+.keio-inq-acc-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.keio-inq-acc-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: #f8f1df;
+  color: #825e18;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.keio-inq-acc-title {
+  font-family: var(--keio-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #172554;
+}
+
+.keio-inq-acc-teaser {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #475569;
+  font-weight: 400;
+}
+
+.keio-inq-acc-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.keio-inq-acc-icon::before,
+.keio-inq-acc-icon::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  background: #172554;
+}
+
+.keio-inq-acc-icon::before {
+  width: 14px;
+  height: 2px;
+}
+
+.keio-inq-acc-icon::after {
+  width: 2px;
+  height: 14px;
+}
+
+.keio-inq-acc-card.is-open .keio-inq-acc-icon::after {
+  display: none;
+}
+
+.keio-inq-acc-panel {
+  padding: 18px 20px 22px;
+  border-top: 1px solid rgba(184, 148, 72, 0.35);
+  background: #fdfaf3;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.keio-inq-subblock {
+  margin-top: 6px;
+}
+
+.keio-inq-subblock-title {
+  margin: 0 0 12px;
+  font-family: var(--keio-font-display);
+  font-size: 16px;
+  color: #172554;
+}
+
+.keio-inq-glossary-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.keio-inq-glossary-card {
+  background: #ffffff;
+  border: 1px solid rgba(184, 148, 72, 0.38);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.keio-inq-glossary-card dt {
+  font-size: 14px;
+  font-weight: 800;
+  color: #172554;
+  margin-bottom: 6px;
+}
+
+.keio-inq-glossary-card dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #334155;
+}
+
+@media (max-width: 900px) {
+  .keio-fv-grid--video,
+  .keio-pillars-grid,
+  .keio-admissions-grid,
+  .keio-inq-glossary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .keio-fv-video-card {
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .keio-inq-acc-trigger {
+    padding: 14px 16px;
+  }
+
+  .keio-inq-acc-panel {
+    padding: 14px 14px 18px;
   }
 }

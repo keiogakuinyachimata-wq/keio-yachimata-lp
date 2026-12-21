@@ -6,7 +6,7 @@
  * ヒーローの 3D シーンを実モデルへ切り替えられます。
  */
 export interface HeroSceneConfig {
-  /** Blender 書き出し .glb のパス（null の場合は内蔵の八の字スパイラル 3D を表示） */
+  /** Blender 書き出し .glb のパス（null の場合は内蔵の四つ葉スパイラル 3D を表示） */
   heroModelUrl: string | null;
   /** WebGL 非対応・動き軽減時に表示する静止画パス（null の場合は内蔵 SVG を表示） */
   fallbackImageUrl: string | null;

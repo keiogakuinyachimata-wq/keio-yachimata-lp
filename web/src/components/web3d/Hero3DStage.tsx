@@ -18,7 +18,7 @@ interface Hero3DStageProps {
 
 /**
  * WebGL 非対応・低スペック端末・prefers-reduced-motion 時の静止フォールバック。
- * 慶桜学院の象徴「八の字スパイラル」を軽量な SVG で表現。
+ * 慶桜学院の象徴「四つ葉スパイラル」を軽量な SVG で表現。
  */
 function SpiralFallbackVisual() {
   return (

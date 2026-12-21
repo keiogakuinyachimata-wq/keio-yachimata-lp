@@ -1,9 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { LP_DATA, type AudienceKey } from "@/data/lpData";
-import { MEDIA_ASSETS } from "@/config/mediaAssets";
+import { useEffect, useRef, useState } from "react";
+import {
+  FOUR_PILLARS,
+  LP_DATA,
+  UNIVERSITY_ADMISSIONS_TRACKS,
+  type AudienceKey,
+} from "@/data/lpData";
+import { ADMISSIONS_ROADMAP_STEPS } from "@/data/inquiryLpData";
+import { MEDIA_ASSETS, VIDEO_ASSETS } from "@/config/mediaAssets";
 import { SITE_LINKS, resolveSafeHref } from "@/config/siteLinks";
 import { RevealSection } from "@/components/RevealSection";
 import { YouTubeIntroSection } from "@/components/YouTubeIntroSection";
@@ -12,7 +18,6 @@ import { ExamCalendarSection } from "@/components/ExamCalendarSection";
 import SchoolStrengthsSection from "@/components/SchoolStrengthsSection";
 import TuitionSection from "@/components/TuitionSection";
 import AccessContactSection from "@/components/AccessContactSection";
-import { PrincipalGreetingSection } from "@/components/PrincipalGreetingSection";
 import { FloatingNavControls } from "@/components/FloatingNavControls";
 import { UNIFIED_MENU_ITEMS } from "@/config/navItems";
 import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
@@ -23,8 +28,20 @@ interface KeioLpProps {
 
 export function KeioLp({ latestVideo = null }: KeioLpProps) {
   const [audience, setAudience] = useState<AudienceKey>("student");
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [showReducedVideo, setShowReducedVideo] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const data = LP_DATA[audience];
+
+  // prefers-reduced-motion 検知（有効時は塾長動画を静止画ポスターへフォールバック）
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPrefersReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
   const primaryCtaLink = resolveSafeHref(
     SITE_LINKS.trialAccountApplyUrl,
     "#keio-flow"
@@ -167,16 +184,17 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </nav>
 
-        {/* ファーストビュー：人の温度感（講師伴走）× 生徒モヤモヤ・保護者3不安の二者導線 */}
+        {/* 1. Hero：最重要メッセージ ＋ 塾長クッキーの30秒動画（prefers-reduced-motion静止画フォールバック） ＋ 体験予約CTA */}
         <section
+          id="keio-greeting"
           className="keio-lp-hero keio-lp-hero--editorial"
           aria-live="polite"
         >
-          <div className="keio-fv-grid">
+          <div className="keio-fv-grid keio-fv-grid--video">
             <div className="keio-fv-copy">
               <div className="keio-hero-badges">
                 <span id="lp-badge" className="keio-fv-badge">
-                  {data.badge}
+                  理系・文系総合進学塾｜千葉県八街市
                 </span>
                 <span className="keio-fv-cert-pill">
                   全国学習塾協会 学習塾認証AAA（{SITE_LINKS.certificationNumber}）
@@ -189,22 +207,24 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 className="keio-fv-title"
                 tabIndex={-1}
               >
-                {audience === "student"
-                  ? "「勉強しなきゃ」と思うのに手が止まる。そのモヤモヤ、一緒にほどきませんか。"
-                  : "月謝・通塾時間・わが子に合うか――保護者さまの3つの不安に、透明にお応えします。"}
+                「自分の頭で考える力」を一生モノにする塾。
               </h1>
+
+              <p className="keio-fv-subcopy">
+                答えを急がない。ごまかさない。気合いや勘に頼らない。
+              </p>
 
               <p id="lp-hero-sub" className="keio-fv-sub">
                 {audience === "student"
-                  ? "何から手をつければいいかわからない日も大丈夫。講師が隣で伴走し、「わかる」を「自分で解ける」まで一緒に積み上げます。"
-                  : "小・中・高の税込授業料を全公開。無料送迎車・毎日開放の自習室・3つの指導形態で、お子さまのペースとご家庭の生活リズムを支えます。"}
+                  ? "丸暗記ではなく「概念」から理解する系統学習と、本物の問いを深める探究学習を循環させる四つ葉スパイラル。講師が隣で伴走し、自分の手で解ける実力を育てます。"
+                  : "小・中・高の税込授業料を全公開。評定平均・基礎学力と探究・進路設計の「二刀流」で、お子さまの将来の選択肢を守り抜きます。無料送迎車・毎日開放自習室完備。"}
               </p>
 
-              {/* 二者導線クイック切替（生徒のモヤモヤ／保護者の3つの不安） */}
+              {/* 二者導線クイック切替（生徒向け／保護者向け） */}
               <div
                 className="keio-fv-path-switch"
                 role="group"
-                aria-label="生徒・保護者別の入口切替"
+                aria-label="生徒・保護者別の案内切替"
               >
                 <button
                   type="button"
@@ -227,7 +247,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 >
                   <span className="keio-fv-path-kicker">保護者の方へ</span>
                   <span className="keio-fv-path-label">
-                    費用・通塾時間・相性を確認
+                    費用・進路・両立を確認
                   </span>
                 </button>
               </div>
@@ -235,6 +255,16 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               <div className="keio-lp-cta-group">
                 <a
                   id="lp-cta-primary"
+                  className="keio-lp-btn keio-lp-btn--line keio-tap-feedback"
+                  href={SITE_LINKS.lineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-section="line"
+                >
+                  公式LINEで無料体験を予約する ↗
+                </a>
+                <a
+                  id="lp-cta-secondary"
                   className="keio-lp-btn keio-lp-btn--primary keio-tap-feedback"
                   href={primaryCtaLink.href}
                   target={primaryCtaLink.isExternal ? "_blank" : undefined}
@@ -243,163 +273,285 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                   }
                   data-section="flow"
                 >
-                  {data.ctaPrimary}
-                </a>
-                <a
-                  id="lp-cta-secondary"
-                  className="keio-lp-btn keio-lp-btn--ghost-dark keio-tap-feedback"
-                  href="#keio-tuition"
-                  data-section="tuition"
-                >
-                  授業料・コースを見る
+                  体験・相談の流れを見る
                 </a>
               </div>
               <p className="keio-fv-note">{data.ctaNote}</p>
             </div>
 
-            <figure className="keio-fv-media">
-              <img
-                src="/images/editorial/hero-mentoring.webp"
-                alt="慶桜学院の教室で、講師が生徒のノートを見ながら笑顔で伴走指導している様子"
-                width={1024}
-                height={768}
-                className="keio-fv-img"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <figcaption className="keio-fv-caption">
-                一人ひとりの隣で、「わかる」から「自分で解ける」まで伴走します（教室イメージ）
-              </figcaption>
-            </figure>
+            {/* 塾長クッキーの30秒動画（prefers-reduced-motion時は静止画ポスターフォールバック） */}
+            <aside
+              className="keio-fv-video-card"
+              aria-label="塾長クッキーからの30秒ご挨拶動画"
+            >
+              <div className="keio-fv-video-head">
+                <span className="keio-fv-video-eyebrow">
+                  PRINCIPAL MESSAGE｜30秒動画
+                </span>
+                <strong className="keio-fv-video-title">
+                  塾長クッキーからのご挨拶
+                </strong>
+              </div>
+
+              {prefersReducedMotion && !showReducedVideo ? (
+                <div className="keio-fv-video-fallback">
+                  <img
+                    src={VIDEO_ASSETS.principalGreeting.poster}
+                    alt={VIDEO_ASSETS.principalGreeting.posterAlt}
+                    width={540}
+                    height={960}
+                    className="keio-fv-video-poster"
+                  />
+                  <button
+                    type="button"
+                    className="keio-fv-video-toggle"
+                    onClick={() => setShowReducedVideo(true)}
+                  >
+                    ▶ 動画プレイヤーを表示する
+                  </button>
+                </div>
+              ) : (
+                <div className="keio-fv-video-frame">
+                  <video
+                    className="keio-fv-video"
+                    src={VIDEO_ASSETS.principalGreeting.src}
+                    poster={VIDEO_ASSETS.principalGreeting.poster}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={VIDEO_ASSETS.principalGreeting.ariaLabel}
+                  >
+                    お使いのブラウザは動画再生に対応していません。
+                  </video>
+                </div>
+              )}
+              <p className="keio-fv-video-caption">
+                再生ボタンをタップしてご覧ください（音声あり／強引な勧誘は一切ありません）
+              </p>
+            </aside>
           </div>
         </section>
 
-        {/* FV直後：基本情報クイックカード（料金・授業時間帯・コース・最新のお知らせへ最短到達） */}
-        <RevealSection id="keio-quick-info" className="keio-lp-section keio-quick-info-top">
-          <div className="keio-quick-info-head">
-            <span className="keio-section-eyebrow">QUICK GUIDE</span>
-            <h2 className="keio-quick-info-heading">
-              まずは知りたい4つの基本情報
-            </h2>
-          </div>
-
-          <div className="keio-quick-info-grid">
-            <a
-              href="#keio-tuition"
-              className="keio-quick-info-card keio-tap-feedback"
-            >
-              <span className="keio-quick-info-kicker">01 / 料金の目安</span>
-              <h3 className="keio-quick-info-title">
-                小・中・高の税込月謝を全公開
-              </h3>
-              <p className="keio-quick-info-text">
-                HP経由なら入塾費用無料・通常授業料5%引き。無料体験（最大6回）から試せます。
-              </p>
-              <span className="keio-quick-info-link">授業料一覧を見る →</span>
-            </a>
-
-            <a
-              href="#keio-exam-calendar"
-              className="keio-quick-info-card keio-tap-feedback"
-            >
-              <span className="keio-quick-info-kicker">02 / 授業時間帯・日程</span>
-              <h3 className="keio-quick-info-title">
-                テスト対策・無料送迎・自習室
-              </h3>
-              <p className="keio-quick-info-text">
-                定期テスト対策は土日8:55〜17:05（全4日間）。自習室は毎日開放・無料送迎車完備。
-              </p>
-              <span className="keio-quick-info-link">日程・時間帯を見る →</span>
-            </a>
-
-            <a
-              href="#keio-formats"
-              className="keio-quick-info-card keio-tap-feedback"
-            >
-              <span className="keio-quick-info-kicker">03 / コース・指導形態</span>
-              <h3 className="keio-quick-info-title">
-                個人・個別・少人数の3タイプ
-              </h3>
-              <p className="keio-quick-info-text">
-                完全1対1・個別（1:2〜3）・少人数（1:4〜10）。性格や目標に合わせて選べます。
-              </p>
-              <span className="keio-quick-info-link">指導形態を見る →</span>
-            </a>
-
-            <a
-              href="#keio-notices"
-              className="keio-quick-info-card keio-tap-feedback"
-            >
-              <span className="keio-quick-info-kicker">04 / 最新のお知らせ</span>
-              <h3 className="keio-quick-info-title">
-                講習・テスト対策・模試のご案内
-              </h3>
-              <p className="keio-quick-info-text">
-                八街エリアの中学校定期テスト対策講座や季節講習、模試日程を最新順で掲載中。
-              </p>
-              <span className="keio-quick-info-link">お知らせを見る →</span>
-            </a>
-          </div>
-        </RevealSection>
-
-        {/* ② 共感と壁（非対称2カラム・箱を排したエディトリアル構成） */}
+        {/* 2. Four Pillars（四つ葉スパイラル：2×2グリッド 4カード） */}
         <RevealSection
-          id="keio-empathy"
-          className="keio-lp-section keio-ed-split-section"
+          id="keio-four-pillars"
+          className="keio-lp-section"
           delayMs={20}
         >
-          <div className="keio-ed-split-head">
-            <span className="keio-section-eyebrow">WE UNDERSTAND</span>
-            <h2 className="keio-lp-section-title">{data.empathyHeading}</h2>
-            <p className="keio-section-lead">{data.empathyLead}</p>
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">
+              FOUR PILLARS｜四つ葉スパイラル
+            </span>
+            <h2 className="keio-lp-section-title">
+              4つの学びが循環する「四つ葉スパイラル」
+            </h2>
+            <p className="keio-section-lead">
+              系統学習・科学的探究・キャリア探究・自律学習の4つを切り離さず循環させることで、丸暗記に頼らない一生モノの思考力と確かな受験突破力を育てます。
+            </p>
           </div>
-          <div className="keio-ed-empathy-list">
-            {data.empathyItems.map((item, idx) => (
-              <article key={item.tag} className="keio-ed-empathy-row">
-                <div className="keio-ed-empathy-meta">
-                  <span className="keio-ed-index" aria-hidden="true">
-                    0{idx + 1}
+
+          <div className="keio-pillars-grid">
+            {FOUR_PILLARS.map((pillar) => (
+              <article key={pillar.id} className="keio-pillar-card">
+                <div className="keio-pillar-top">
+                  <span className="keio-pillar-num" aria-hidden="true">
+                    {pillar.number}
                   </span>
-                  <span className="keio-ed-tag">{item.tag}</span>
+                  <span className="keio-pillar-sub">{pillar.subtitle}</span>
                 </div>
-                <div className="keio-ed-empathy-body">
-                  <p className="keio-ed-worry">{item.worry}</p>
-                  <p className="keio-ed-answer">{item.guideAnswer}</p>
-                </div>
+                <h3 className="keio-pillar-title">{pillar.title}</h3>
+                <p className="keio-pillar-summary">{pillar.summary}</p>
+                <ul className="keio-pillar-points">
+                  {pillar.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                {pillar.linkHref && pillar.linkLabel && (
+                  <div className="keio-pillar-footer">
+                    <Link
+                      href={pillar.linkHref}
+                      className="keio-pillar-link keio-tap-feedback"
+                    >
+                      {pillar.linkLabel}
+                    </Link>
+                  </div>
+                )}
               </article>
             ))}
           </div>
         </RevealSection>
 
-        {/* 塾長からのご挨拶（動画＋メッセージ：共感の直後に人の温度感と安心を届ける） */}
-        <PrincipalGreetingSection />
+        {/* 3. Grade Cards（幼児・小学生 HQE Jr. ／ 中学生 ／ 高校生・既卒 HQE Sr. の3カード） */}
+        <RevealSection
+          id="keio-courses"
+          className="keio-lp-section"
+          delayMs={30}
+        >
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">COURSES &amp; GRADES</span>
+            <h2 id="lp-courses-heading" className="keio-lp-section-title">
+              {data.coursesHeading}
+            </h2>
+            <p className="keio-section-lead">{data.coursesLead}</p>
+          </div>
+          <div className="keio-course-grid">
+            {data.courses.map((course, idx) => {
+              const isJuniorHigh = course.gradeLabel.includes("中学生");
+              const isElem = course.gradeLabel.includes("小学生");
+              const isHigh = course.gradeLabel.includes("高校生");
+              return (
+                <article
+                  key={course.gradeLabel}
+                  className={`keio-course-card ${
+                    isJuniorHigh ? "keio-course-card--featured" : ""
+                  }`}
+                  style={{ transitionDelay: `${idx * 80}ms` }}
+                >
+                  <div className="keio-course-top">
+                    <span className="keio-course-grade">
+                      {course.gradeLabel}
+                    </span>
+                    <span className="keio-course-tag">{course.focusTag}</span>
+                  </div>
+                  <h3 className="keio-course-title">{course.title}</h3>
+                  <p className="keio-course-summary">{course.summary}</p>
+                  <ul className="keio-course-points">
+                    {course.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  <div className="keio-course-links">
+                    {isElem && (
+                      <Link
+                        href="/inquiry#hqe-jr"
+                        className="keio-course-link keio-course-link--primary keio-tap-feedback"
+                      >
+                        HQE Jr.（小・中学生探究）を見る →
+                      </Link>
+                    )}
+                    {isJuniorHigh && (
+                      <a
+                        href="#keio-exam-calendar"
+                        className="keio-course-link keio-course-link--primary keio-tap-feedback"
+                      >
+                        八街4中のテスト対策日程を見る →
+                      </a>
+                    )}
+                    {isHigh && (
+                      <Link
+                        href="/inquiry#hqe-sr"
+                        className="keio-course-link keio-course-link--primary keio-tap-feedback"
+                      >
+                        HQE Sr.（高校・既卒探究）を見る →
+                      </Link>
+                    )}
+                    <a
+                      href="#keio-tuition"
+                      className="keio-course-link keio-tap-feedback"
+                    >
+                      月謝一覧を見る →
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </RevealSection>
 
-        {/* 独自メソッド解説：「四つ葉スパイラル学習カリキュラム」図解 ＋ 開閉式「指導方針・4つの学びの詳細はコチラ」 */}
+        {/* 4. University Admissions：「一般選抜」と「総合型・推薦」の二刀流2カラム比較 ＋ 高1→高2→高3ロードマップ */}
+        <RevealSection
+          id="keio-admissions"
+          className="keio-lp-section"
+          delayMs={35}
+        >
+          <div className="keio-section-head">
+            <span className="keio-section-eyebrow">
+              UNIVERSITY ADMISSIONS｜大学入試「二刀流」方針
+            </span>
+            <h2 className="keio-lp-section-title">
+              一般選抜 × 総合型・推薦選抜の「二刀流」で進路の選択肢を守る
+            </h2>
+            <p className="keio-section-lead">
+              「探究だけで合格できる」といった誇張は一切いたしません。評定平均・基礎学力（系統学習）と、探究・進路設計（科学的探究・キャリア探究）の両輪を鍛えることで、一般選抜と総合型・学校推薦型選抜の双方に強い受験戦略を実現します。
+            </p>
+          </div>
+
+          <div className="keio-admissions-grid">
+            {UNIVERSITY_ADMISSIONS_TRACKS.map((track) => (
+              <article
+                key={track.id}
+                className={`keio-admissions-card keio-admissions-card--${track.id}`}
+              >
+                <span className="keio-admissions-badge">{track.badge}</span>
+                <h3 className="keio-admissions-title">{track.title}</h3>
+                <p className="keio-admissions-lead">{track.lead}</p>
+                <div className="keio-admissions-pillars" aria-label="軸となる学び">
+                  {track.pillars.map((p) => (
+                    <span key={p} className="keio-admissions-pillar-chip">
+                      {p}
+                    </span>
+                  ))}
+                </div>
+                <ul className="keio-admissions-points">
+                  {track.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          <div className="keio-roadmap-wrap">
+            <h3 className="keio-roadmap-subhead">
+              高1 → 高2 → 高3｜二刀流を実現する3段階ロードマップ
+            </h3>
+            <ol className="keio-inq-roadmap-grid">
+              {ADMISSIONS_ROADMAP_STEPS.map((step) => (
+                <li key={step.grade} className="keio-inq-roadmap-card">
+                  <div className="keio-inq-roadmap-head">
+                    <span className="keio-inq-roadmap-grade">{step.grade}</span>
+                    <span className="keio-inq-roadmap-phase">{step.phase}</span>
+                  </div>
+                  <h4 className="keio-inq-roadmap-title">{step.title}</h4>
+                  <p className="keio-inq-roadmap-desc">{step.description}</p>
+                  <ul className="keio-inq-roadmap-outputs">
+                    {step.outputs.map((out) => (
+                      <li key={out}>{out}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </RevealSection>
+
+        {/* 5. Method & Spiral：「理系・文系総合進学塾」を根拠とした四つ葉スパイラル図解 ＋ 探究アコーディオン導線 */}
         <RevealSection id="keio-spiral" className="keio-spiral-banner">
           <div className="keio-spiral-intro">
-            <span className="keio-section-eyebrow">KEIO ORIGINAL METHOD</span>
+            <span className="keio-section-eyebrow">
+              METHOD &amp; SPIRAL｜理系・文系総合進学塾の根拠
+            </span>
             <h2 className="keio-spiral-title">
-              四つ葉スパイラル学習カリキュラム（系統 × 科学 × キャリア × 自律）
+              「理系・文系総合進学塾」だから実現できる、四つ葉スパイラル
             </h2>
             <p className="keio-spiral-lead">
-              慶桜学院の独自メソッド「四つ葉スパイラル学習カリキュラム」では、系統学習・科学的探究・キャリア探究・自律学習の4つを循環させ、一般入試（定期テスト・共通テスト・国公立／私立一般）から総合型選抜・公募推薦・指定校推薦まですべての受験形式に対応する自走する力を育てます。
+              理系科目の論理・データ分析力と、文系科目の読解・言語化・社会理解を切り離さず一体で指導する「理系・文系総合進学塾」だからこそ、系統学習・科学的探究・キャリア探究・自律学習の4つを循環させる四つ葉スパイラルが機能します。
             </p>
           </div>
 
           <figure className="keio-yotsuba-figure">
             <img
-              src="/images/editorial/yotsuba-spiral-exam.webp"
-              alt="慶桜学院 独自メソッド 四つ葉スパイラル学習カリキュラムと受験・目的のつながり図解（一般入試＝系統学習＋科学的探究＋自律学習、総合型・公募推薦・指定校推薦＝科学的探究＋キャリア探究＋自律学習）"
-              width={1024}
-              height={768}
+              src={MEDIA_ASSETS.yotsubaSpiralDiagram.src}
+              alt={MEDIA_ASSETS.yotsubaSpiralDiagram.alt}
+              width={MEDIA_ASSETS.yotsubaSpiralDiagram.width}
+              height={MEDIA_ASSETS.yotsubaSpiralDiagram.height}
               className="keio-yotsuba-img"
               loading="lazy"
               decoding="async"
             />
           </figure>
 
-          {/* 科学的探究（HQE Jr. / Sr.）専用サブページへの導線カード */}
+          {/* 6. Inquiry Accordion 誘導：科学的探究（HQE Jr. / Sr.）専用アコーディオンページへの直通カード */}
           <div className="keio-hqe-spotlight">
             <img
               src={MEDIA_ASSETS.hqeLogo.src}
@@ -412,14 +564,34 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             />
             <div className="keio-hqe-spotlight-body">
               <span className="keio-hqe-spotlight-eyebrow">
-                SPECIAL PAGE｜科学的探究（HATSUGA QUEST EDUCATION）
+                INQUIRY ACCORDION｜科学的探究（HATSUGA QUEST EDUCATION）
               </span>
               <h3 className="keio-hqe-spotlight-title">
-                HQE Jr.（小・中学生）と HQE Sr.（高校生・既卒）の違い・入試接続を30秒で解説
+                HQE Jr. / Sr. の違い・専門用語（DOE・帰無仮説など）を項目別に開いて確認
               </h3>
               <p className="keio-hqe-spotlight-desc">
-                「調べ学習止まりにならない？」「定期テストや一般入試と両立できる？」という保護者さまの疑問に、比較表と高1〜高3ロードマップでお応えしています。
+                専用ページでは4つのアコーディオン項目ごとに要点を整理しています。知りたい項目だけすぐ開いてご覧いただけます。
               </p>
+              <div className="keio-hqe-hash-links">
+                <Link href="/inquiry#hqe-jr" className="keio-hqe-hash-pill">
+                  ① HQE Jr.（小・中学生）
+                </Link>
+                <Link href="/inquiry#hqe-sr" className="keio-hqe-hash-pill">
+                  ② HQE Sr.（高校生・既卒）
+                </Link>
+                <Link
+                  href="/inquiry#yotsuba-spiral"
+                  className="keio-hqe-hash-pill"
+                >
+                  ③ 四つ葉スパイラルとの両輪
+                </Link>
+                <Link
+                  href="/inquiry#research-terms"
+                  className="keio-hqe-hash-pill"
+                >
+                  ④ 研究作法・専門用語
+                </Link>
+              </div>
             </div>
             <Link
               href="/inquiry"
@@ -429,50 +601,22 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             </Link>
           </div>
 
-          {/* 開閉式「指導方針・4つの学びの詳細はコチラ」（初期折りたたみ・軽量 details 要素） */}
+          {/* 開閉式「指導方針・絶対にやらない3つの約束」（初期折りたたみ） */}
           <details className="keio-policy-accordion">
             <summary className="keio-policy-summary keio-tap-feedback">
               <div className="keio-policy-summary-text">
                 <span className="keio-policy-badge">タップで展開</span>
                 <strong className="keio-policy-heading">
-                  指導方針・4つの学びの詳細はコチラ
+                  指導方針・絶対にやらない「3つの約束」はコチラ
                 </strong>
                 <span className="keio-policy-oneliner">
-                  「なぜ学ぶか」が分かるから自ら机に向かう――4つの学びの具体的な進め方と伴走の仕組みをまとめています。
+                  答えを急がない・ごまかさない・気合いや勘に頼らない――日々の伴走ルールをまとめています。
                 </span>
               </div>
               <span className="keio-policy-toggle" aria-hidden="true" />
             </summary>
 
             <div className="keio-policy-body">
-              <div className="keio-policy-points keio-policy-points--4">
-                <div className="keio-policy-point">
-                  <h4>1. 系統学習（基礎学力・受験対策）</h4>
-                  <p>
-                    インプット・解き直し・自力再現の型を徹底。先回りして教えすぎず、「なんとなくわかった」で終わらせずに定期テスト・志望校合格の土台を固めます。
-                  </p>
-                </div>
-                <div className="keio-policy-point">
-                  <h4>2. 科学的探究（仮説検証・データ分析）</h4>
-                  <p>
-                    身近な「なぜ？」を言語化し、実験・観察・データ分析を通して論理的で客観的な科学的思考力を養います。
-                  </p>
-                </div>
-                <div className="keio-policy-point">
-                  <h4>3. キャリア探究（自己理解・課題解決）</h4>
-                  <p>
-                    興味・関心の発見から探究プロジェクト、プレゼン実践まで伴走。総合型選抜・学校推薦型選抜にも直結する表現力を育てます。
-                  </p>
-                </div>
-                <div className="keio-policy-point">
-                  <h4>4. 自律学習（主体性・自走する力）</h4>
-                  <p>
-                    目標・計画設定から自習室・公式LINE質問を活用した自学自習、振り返り改善までを仕組み化し、一生役立つ学習習慣を定着させます。
-                  </p>
-                </div>
-              </div>
-
-              {/* 経営理念一次正本 Rule：慶桜学院が絶対にやらない3つの約束 */}
               <div
                 className="keio-policy-never-box"
                 aria-label="慶桜学院が絶対にやらない3つの約束"
@@ -509,7 +653,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                   href="#keio-tuition"
                   className="keio-policy-step-link keio-tap-feedback"
                 >
-                  料金へ戻る
+                  料金を見る
                 </a>
                 <a
                   href="#keio-exam-calendar"
@@ -526,6 +670,110 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
               </div>
             </div>
           </details>
+        </RevealSection>
+
+        {/* 基本情報クイックカード（料金・授業時間帯・コース・最新のお知らせへ最短到達） */}
+        <RevealSection
+          id="keio-quick-info"
+          className="keio-lp-section keio-quick-info-top"
+        >
+          <div className="keio-quick-info-head">
+            <span className="keio-section-eyebrow">QUICK GUIDE</span>
+            <h2 className="keio-quick-info-heading">
+              まずは知りたい4つの基本情報
+            </h2>
+          </div>
+
+          <div className="keio-quick-info-grid">
+            <a
+              href="#keio-tuition"
+              className="keio-quick-info-card keio-tap-feedback"
+            >
+              <span className="keio-quick-info-kicker">01 / 料金の目安</span>
+              <h3 className="keio-quick-info-title">
+                小・中・高の税込月謝を全公開
+              </h3>
+              <p className="keio-quick-info-text">
+                HP経由なら入塾費用無料・通常授業料5%引き。無料体験（最大6回）から試せます。
+              </p>
+              <span className="keio-quick-info-link">授業料一覧を見る →</span>
+            </a>
+
+            <a
+              href="#keio-exam-calendar"
+              className="keio-quick-info-card keio-tap-feedback"
+            >
+              <span className="keio-quick-info-kicker">
+                02 / 授業時間帯・日程
+              </span>
+              <h3 className="keio-quick-info-title">
+                テスト対策・無料送迎・自習室
+              </h3>
+              <p className="keio-quick-info-text">
+                定期テスト対策は土日8:55〜17:05（全4日間）。自習室は毎日開放・無料送迎車完備。
+              </p>
+              <span className="keio-quick-info-link">日程・時間帯を見る →</span>
+            </a>
+
+            <a
+              href="#keio-formats"
+              className="keio-quick-info-card keio-tap-feedback"
+            >
+              <span className="keio-quick-info-kicker">
+                03 / コース・指導形態
+              </span>
+              <h3 className="keio-quick-info-title">
+                個人・個別・少人数の3タイプ
+              </h3>
+              <p className="keio-quick-info-text">
+                完全1対1・個別（1:2〜3）・少人数（1:4〜10）。性格や目標に合わせて選べます。
+              </p>
+              <span className="keio-quick-info-link">指導形態を見る →</span>
+            </a>
+
+            <a
+              href="#keio-notices"
+              className="keio-quick-info-card keio-tap-feedback"
+            >
+              <span className="keio-quick-info-kicker">04 / 最新のお知らせ</span>
+              <h3 className="keio-quick-info-title">
+                講習・テスト対策・模試のご案内
+              </h3>
+              <p className="keio-quick-info-text">
+                八街エリアの中学校定期テスト対策講座や季節講習、模試日程を最新順で掲載中。
+              </p>
+              <span className="keio-quick-info-link">お知らせを見る →</span>
+            </a>
+          </div>
+        </RevealSection>
+
+        {/* 共感と壁（生徒モヤモヤ／保護者3不安） */}
+        <RevealSection
+          id="keio-empathy"
+          className="keio-lp-section keio-ed-split-section"
+          delayMs={20}
+        >
+          <div className="keio-ed-split-head">
+            <span className="keio-section-eyebrow">WE UNDERSTAND</span>
+            <h2 className="keio-lp-section-title">{data.empathyHeading}</h2>
+            <p className="keio-section-lead">{data.empathyLead}</p>
+          </div>
+          <div className="keio-ed-empathy-list">
+            {data.empathyItems.map((item, idx) => (
+              <article key={item.tag} className="keio-ed-empathy-row">
+                <div className="keio-ed-empathy-meta">
+                  <span className="keio-ed-index" aria-hidden="true">
+                    0{idx + 1}
+                  </span>
+                  <span className="keio-ed-tag">{item.tag}</span>
+                </div>
+                <div className="keio-ed-empathy-body">
+                  <p className="keio-ed-worry">{item.worry}</p>
+                  <p className="keio-ed-answer">{item.guideAnswer}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </RevealSection>
 
         {/* 系統学習（ノート手元）＆ 科学・キャリア探究（発表・協働）ビジュアル解説 */}
@@ -631,65 +879,6 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 </div>
               </article>
             ))}
-          </div>
-        </RevealSection>
-
-        {/* 対象学年・コース案内 */}
-        <RevealSection
-          id="keio-courses"
-          className="keio-lp-section"
-          delayMs={40}
-        >
-          <div className="keio-section-head">
-            <span className="keio-section-eyebrow">COURSES & GRADES</span>
-            <h2 id="lp-courses-heading" className="keio-lp-section-title">
-              {data.coursesHeading}
-            </h2>
-            <p className="keio-section-lead">{data.coursesLead}</p>
-          </div>
-          <div className="keio-course-grid">
-            {data.courses.map((course, idx) => {
-              const isJuniorHigh = course.gradeLabel.includes("中学生");
-              return (
-                <article
-                  key={course.gradeLabel}
-                  className={`keio-course-card ${
-                    isJuniorHigh ? "keio-course-card--featured" : ""
-                  }`}
-                  style={{ transitionDelay: `${idx * 100}ms` }}
-                >
-                  <div className="keio-course-top">
-                    <span className="keio-course-grade">
-                      {course.gradeLabel}
-                    </span>
-                    <span className="keio-course-tag">{course.focusTag}</span>
-                  </div>
-                  <h3 className="keio-course-title">{course.title}</h3>
-                  <p className="keio-course-summary">{course.summary}</p>
-                  <ul className="keio-course-points">
-                    {course.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                  <div className="keio-course-links">
-                    {isJuniorHigh && (
-                      <a
-                        href="#keio-exam-calendar"
-                        className="keio-course-link keio-course-link--primary keio-tap-feedback"
-                      >
-                        八街4中のテスト対策日程を見る →
-                      </a>
-                    )}
-                    <a
-                      href="#keio-tuition"
-                      className="keio-course-link keio-tap-feedback"
-                    >
-                      {course.gradeLabel}の月謝一覧を見る →
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
           </div>
         </RevealSection>
 

@@ -15,7 +15,7 @@ interface SpiralSceneProps {
 
 /**
  * 系統学習（基礎・構造）と探究学習（問い・広がり）が循環する
- * 「八の字スパイラル（レムニスケート螺旋）」の 3D ジオメトリ表現。
+ * 「四つ葉スパイラル（レムニスケート螺旋）」の 3D ジオメトリ表現。
  * 将来 Blender で作成した .glb モデルを適用する場合は、
  * 本コンポーネント内のメッシュを useGLTF("/models/xxx.glb", "/draco/") に差し替えて利用する。
  */
@@ -29,7 +29,7 @@ function FigureEightSpiral({
   const orb2Ref = useRef<THREE.Mesh>(null);
   const particlesRef = useRef<THREE.Points>(null);
 
-  // 八の字（レムニスケート）＋奥行き螺旋の曲線生成
+  // 四つ葉（レムニスケート）＋奥行き螺旋の曲線生成
   const { primaryCurve, secondaryCurve, primaryGeo, secondaryGeo, particleGeo } =
     useMemo(() => {
       const buildLoopPoints = (phaseOffset: number, depthScale: number) => {
