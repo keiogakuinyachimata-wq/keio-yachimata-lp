@@ -81,15 +81,33 @@ export default function AccessContactSection() {
             rel="noopener noreferrer"
             className="keio-contact-channel keio-contact-channel--line"
           >
-            <span className="keio-channel-badge">おすすめ・24時間受付</span>
+            <span className="keio-channel-badge">
+              おすすめ・24時間受付／アプリ不要
+            </span>
             <strong className="keio-channel-title">
-              公式 LINE で相談・体験予約 ↗
+              公式 LINE で相談・体験生アカウント発行 ↗
             </strong>
             <span className="keio-channel-desc">
-              友だち追加後、トーク画面から「体験希望」「相談したい」と送るだけでスムーズにご案内します。
+              友だち追加後、「体験希望」「相談したい」と送るだけで、専用システム（keio-system）の体験生アカウントをご案内します。
             </span>
+            <div
+              className="keio-channel-step-flow"
+              aria-label="LINE相談から体験までの3ステップ"
+            >
+              <span className="keio-channel-step-item">① LINEで友だち追加</span>
+              <span className="keio-channel-step-arrow" aria-hidden="true">
+                →
+              </span>
+              <span className="keio-channel-step-item">②「体験希望」と送信</span>
+              <span className="keio-channel-step-arrow" aria-hidden="true">
+                →
+              </span>
+              <span className="keio-channel-step-item">
+                ③ 専用アカウントで相談・日程調整
+              </span>
+            </div>
             <span className="keio-channel-night-note">
-              ※ 夜間・早朝でも24時間いつでも気兼ねなく送信いただけます（返信は営業時間内に順次丁寧にお送りします）。
+              ※ アプリのインストールは不要です（スマホのブラウザで開けます）。夜間・早朝でも24時間いつでも気兼ねなく送信いただけます。相談履歴や学習計画が残り、家族で共有できます。体験当日は学校ワークや直近のテスト答案1冊をご持参いただくだけでOKです。
             </span>
           </a>
 

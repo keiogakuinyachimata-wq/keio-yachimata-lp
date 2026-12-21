@@ -9031,3 +9031,112 @@ body,
     animation: none !important;
   }
 }
+
+/* =========================================================================
+   2026-12-21 18:00 PDCA反映：
+   - メニュー直下「WE UNDERSTAND」配置の余白調整
+   - 公式LINE 3ステップ表示（.keio-channel-step-*）
+   - 最下部CTA「体験授業・学習相談の3つの約束」（.keio-bottom-trial-guide*）
+   ========================================================================= */
+.keio-empathy--top {
+  margin-bottom: clamp(32px, 4.5vw, 48px);
+}
+
+.keio-hero-after-empathy {
+  margin-bottom: clamp(32px, 4.5vw, 48px);
+}
+
+.keio-channel-step-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.keio-channel-step-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid #86efac;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #166534;
+  line-height: 1.4;
+}
+
+.keio-channel-step-arrow {
+  font-size: 12px;
+  font-weight: 800;
+  color: #15803d;
+}
+
+.keio-channel-night-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.keio-bottom-trial-guide {
+  margin: 0 auto 22px;
+  max-width: 760px;
+  padding: 18px 20px;
+  border-radius: 8px;
+  background: #fdfaf3;
+  border: 1px solid rgba(184, 148, 72, 0.5);
+  border-left: 4px solid #172554;
+  text-align: left;
+}
+
+.keio-bottom-trial-guide-title {
+  margin: 0 0 10px;
+  font-family: var(--keio-font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #172554;
+}
+
+.keio-bottom-trial-guide-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keio-bottom-trial-guide-list li {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #1e293b;
+}
+
+.keio-bottom-trial-guide-list strong {
+  display: block;
+  font-weight: 800;
+  color: #172554;
+}
+
+.keio-bottom-trial-guide-list span {
+  display: block;
+  font-size: 12.2px;
+  color: #475569;
+}
+
+@media (max-width: 640px) {
+  .keio-bottom-trial-guide {
+    padding: 15px 14px;
+  }
+
+  .keio-channel-step-flow {
+    padding: 8px 10px;
+  }
+}

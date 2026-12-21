@@ -223,10 +223,39 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </nav>
 
-        {/* 1. Hero：最重要メッセージ ＋ 塾長の30秒動画（prefers-reduced-motion静止画フォールバック） ＋ 体験予約CTA */}
+        {/* 1. 共感と壁（メニュー直下：生徒モヤモヤ／保護者3不安） */}
+        <section
+          id="keio-empathy"
+          className="keio-lp-section keio-ed-split-section keio-empathy--top"
+          aria-live="polite"
+        >
+          <div className="keio-ed-split-head">
+            <span className="keio-section-eyebrow">WE UNDERSTAND</span>
+            <h2 className="keio-lp-section-title">{data.empathyHeading}</h2>
+            <p className="keio-section-lead">{data.empathyLead}</p>
+          </div>
+          <div className="keio-ed-empathy-list">
+            {data.empathyItems.map((item, idx) => (
+              <article key={item.tag} className="keio-ed-empathy-row">
+                <div className="keio-ed-empathy-meta">
+                  <span className="keio-ed-index" aria-hidden="true">
+                    0{idx + 1}
+                  </span>
+                  <span className="keio-ed-tag">{item.tag}</span>
+                </div>
+                <div className="keio-ed-empathy-body">
+                  <p className="keio-ed-worry">{item.worry}</p>
+                  <p className="keio-ed-answer">{item.guideAnswer}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 2. Hero：最重要メッセージ ＋ 塾長の30秒動画（prefers-reduced-motion静止画フォールバック） ＋ 体験予約CTA */}
         <section
           id="keio-greeting"
-          className="keio-lp-hero keio-lp-hero--editorial"
+          className="keio-lp-hero keio-lp-hero--editorial keio-hero-after-empathy"
           aria-live="polite"
         >
           <div className="keio-fv-grid keio-fv-grid--video">
@@ -432,36 +461,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
         </section>
 
-        {/* 3. 共感と壁（生徒モヤモヤ／保護者3不安） */}
-        <RevealSection
-          id="keio-empathy"
-          className="keio-lp-section keio-ed-split-section"
-          delayMs={15}
-        >
-          <div className="keio-ed-split-head">
-            <span className="keio-section-eyebrow">WE UNDERSTAND</span>
-            <h2 className="keio-lp-section-title">{data.empathyHeading}</h2>
-            <p className="keio-section-lead">{data.empathyLead}</p>
-          </div>
-          <div className="keio-ed-empathy-list">
-            {data.empathyItems.map((item, idx) => (
-              <article key={item.tag} className="keio-ed-empathy-row">
-                <div className="keio-ed-empathy-meta">
-                  <span className="keio-ed-index" aria-hidden="true">
-                    0{idx + 1}
-                  </span>
-                  <span className="keio-ed-tag">{item.tag}</span>
-                </div>
-                <div className="keio-ed-empathy-body">
-                  <p className="keio-ed-worry">{item.worry}</p>
-                  <p className="keio-ed-answer">{item.guideAnswer}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </RevealSection>
-
-        {/* 3. 四つ葉スパイラル統合セクション（理系・文系総合進学塾の理由 ＋ 図解 ＋ 4つの学び2×2 ＋ HQE導線 ＋ 3つの約束） */}
+        {/* 4. 四つ葉スパイラル統合セクション（理系・文系総合進学塾の理由 ＋ 図解 ＋ 4つの学び2×2 ＋ HQE導線 ＋ 3つの約束） */}
         <RevealSection id="keio-spiral" className="keio-spiral-banner" delayMs={20}>
           <div className="keio-spiral-intro">
             <span className="keio-section-eyebrow">
@@ -895,6 +895,32 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                 ✓ 専用アカウントで相談履歴が残り安心
               </span>
             </div>
+
+            {/* 18:00 PDCA反映：体験授業の心理的ハードルを下げる「自力再現体験の3つの約束」 */}
+            <div
+              className="keio-bottom-trial-guide"
+              role="note"
+              aria-label="体験授業の進め方"
+            >
+              <p className="keio-bottom-trial-guide-title">
+                【体験授業・学習相談の3つの約束】
+              </p>
+              <ul className="keio-bottom-trial-guide-list">
+                <li>
+                  <strong>① 持ち物は「学校ワークや前回のテスト答案」1冊でOK</strong>
+                  <span>（点数は気にせず、手が止まった問題をお持ちください）</span>
+                </li>
+                <li>
+                  <strong>② 答えを先回りして教えず、「なぜ？」を一緒に言語化</strong>
+                  <span>（講師が解き方を押し付けず、どこで詰まったかを特定します）</span>
+                </li>
+                <li>
+                  <strong>③ 最後に「自力で解き直せるか」をその場で確認</strong>
+                  <span>（「なんとなくわかった」で終わらせず、解ける成功体験を持ち帰れます）</span>
+                </li>
+              </ul>
+            </div>
+
             <div className="keio-lp-cta-group keio-bottom-cta-actions">
               <a
                 className="keio-lp-btn keio-lp-btn--line"
