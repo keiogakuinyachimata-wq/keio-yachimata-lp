@@ -88,6 +88,47 @@ export default function SchoolStrengthsSection() {
               </div>
             ))}
           </div>
+
+          {/* 八街市内4中学校 完全準拠 定期テスト対策 ＋ ワーク3周×自力再現の型 */}
+          <div className="keio-test-prep-detail" role="region" aria-label="八街市内4中学校 定期テスト対策の進め方">
+            <div className="keio-test-prep-head">
+              <span className="keio-test-prep-eyebrow">
+                YACHIMATA 4 JHS REGULAR TEST PREP
+              </span>
+              <h4 className="keio-test-prep-title">
+                八街市内4中学校 完全準拠の定期テスト対策講座 ＆「ワーク3周×自力再現」の型
+              </h4>
+              <p className="keio-test-prep-lead">
+                「テスト前に何をやればいいかわからない」「ワークを1周して終わってしまう」を仕組みで解消します。
+                <strong>八街中・八街中央中・八街南中・八街北中</strong>の出題範囲・日程に合わせ、
+                <strong>テスト2週間前・1週間前の土日（計4日間・8:55〜17:05）</strong>で徹底演習を行います。
+              </p>
+            </div>
+
+            <ol className="keio-test-prep-steps">
+              <li className="keio-test-prep-step">
+                <span className="keio-test-prep-step-badge">1周目｜テスト2週間前まで</span>
+                <strong className="keio-test-prep-step-title">範囲を一通り終えて「×印」を仕分け</strong>
+                <p className="keio-test-prep-step-desc">
+                  学校ワークの提出範囲を早めに一巡し、解けた問題と「自力で解けなかった問題（×印）」を明確に切り分けます。
+                </p>
+              </li>
+              <li className="keio-test-prep-step">
+                <span className="keio-test-prep-step-badge">2周目｜テスト1週間前まで</span>
+                <strong className="keio-test-prep-step-title">「×印」だけを重点的に解き直し</strong>
+                <p className="keio-test-prep-step-desc">
+                  つまずいた原因を講師と一緒に確認しながら解き直し、「解説を読めばわかる」状態から一歩進めます。
+                </p>
+              </li>
+              <li className="keio-test-prep-step">
+                <span className="keio-test-prep-step-badge">3周目｜テスト直前の土日</span>
+                <strong className="keio-test-prep-step-title">何も見ずに「自力再現」して得点力を仕上げる</strong>
+                <p className="keio-test-prep-step-desc">
+                  仕上げの土日対策で、制限時間内にヒントなしで解けるかを確認。本番で手が止まらない状態を作ってテストに臨みます。
+                </p>
+              </li>
+            </ol>
+          </div>
         </div>
 
         {/* 志望校ターゲット */}

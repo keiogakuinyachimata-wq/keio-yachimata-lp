@@ -7107,13 +7107,27 @@ a.keio-quick-info-card:hover {
 
 @container (width < 640px) {
   .keio-inq-compare-table,
+  .keio-inq-compare-table caption,
+  .keio-inq-table-caption,
   .keio-inq-compare-table thead,
   .keio-inq-compare-table tbody,
   .keio-inq-compare-table tr,
   .keio-inq-compare-table th,
-  .keio-inq-compare-table td {
+  .keio-inq-compare-table tbody th,
+  .keio-inq-compare-table td,
+  .keio-inq-compare-table tbody td {
     display: block;
     width: 100%;
+    box-sizing: border-box;
+  }
+
+  .keio-inq-table-caption {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    padding: 0 2px;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .keio-inq-compare-table thead {
@@ -7121,21 +7135,36 @@ a.keio-quick-info-card:hover {
   }
 
   .keio-inq-compare-table tr {
-    margin-block-end: 14px;
+    margin-block-end: 12px;
     border: 1px solid var(--inq-gold-soft);
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
     background: var(--inq-surface);
+    box-shadow: 0 2px 8px rgba(23, 37, 84, 0.04);
+  }
+
+  .keio-inq-compare-table tr:last-child {
+    margin-block-end: 0;
   }
 
   .keio-inq-compare-table tbody th {
     position: static;
+    width: 100%;
     border-bottom: 1px solid var(--inq-gold-soft);
-    padding: 10px 12px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    background: #f8f4ea;
   }
 
   .keio-inq-compare-table tbody td {
-    padding: 10px 12px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .keio-inq-compare-table tbody td:last-child {
+    border-bottom: none;
   }
 
   .keio-inq-compare-table tbody td:nth-child(2)::before {
@@ -9138,5 +9167,243 @@ body,
 
   .keio-channel-step-flow {
     padding: 8px 10px;
+  }
+}
+
+/* =========================================================================
+   2026-12-22 00:00 PDCA（Top 2：八街4中学 定期テスト対策＋ワーク3周×自力再現）
+   ＆ スマホ幅でのHQE入れ子枠線・比較表レイアウト最適化
+   ========================================================================= */
+.keio-test-prep-detail {
+  margin-top: 22px;
+  padding: clamp(18px, 3vw, 26px) clamp(16px, 3vw, 26px);
+  border-radius: 12px;
+  background: #fdfaf3;
+  border: 1px solid rgba(184, 148, 72, 0.5);
+  border-top: 4px solid #172554;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.keio-test-prep-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.keio-test-prep-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #825e18;
+}
+
+.keio-test-prep-title {
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: clamp(16.5px, 2vw, 20px);
+  line-height: 1.45;
+  color: #172554;
+}
+
+.keio-test-prep-lead {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #334155;
+}
+
+.keio-test-prep-lead strong {
+  color: #172554;
+}
+
+.keio-test-prep-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.keio-test-prep-step {
+  background: #ffffff;
+  border: 1px solid rgba(184, 148, 72, 0.42);
+  border-radius: 10px;
+  padding: 16px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.keio-test-prep-step-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #172554;
+  color: #f2d28b;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.keio-test-prep-step-title {
+  font-family: var(--keio-font-display);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #172554;
+}
+
+.keio-test-prep-step-desc {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.68;
+  color: #475569;
+}
+
+@media (max-width: 900px) {
+  .keio-test-prep-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* スマホ幅でのHQE親子アコーディオン＆比較表の多重枠線解消・ワイド整形 */
+@media (max-width: 768px) {
+  .keio-inq-compare-table,
+  .keio-inq-compare-table caption,
+  .keio-inq-table-caption,
+  .keio-inq-compare-table thead,
+  .keio-inq-compare-table tbody,
+  .keio-inq-compare-table tr,
+  .keio-inq-compare-table th,
+  .keio-inq-compare-table tbody th,
+  .keio-inq-compare-table td,
+  .keio-inq-compare-table tbody td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .keio-inq-compare-table thead {
+    display: none;
+  }
+
+  .keio-inq-table-caption {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    padding: 0 2px;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .keio-inq-compare-table tr {
+    margin-block-end: 12px;
+    border: 1px solid var(--inq-gold-soft);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--inq-surface);
+    box-shadow: 0 2px 8px rgba(23, 37, 84, 0.04);
+  }
+
+  .keio-inq-compare-table tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .keio-inq-compare-table tbody th {
+    position: static;
+    width: 100%;
+    border-bottom: 1px solid var(--inq-gold-soft);
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    background: #f8f4ea;
+  }
+
+  .keio-inq-compare-table tbody td {
+    padding: 11px 14px;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .keio-inq-compare-table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .keio-inq-compare-table tbody td:nth-child(2)::before {
+    content: var(--label-jr);
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #2b6cb0;
+    margin-bottom: 3px;
+  }
+
+  .keio-inq-compare-table tbody td:nth-child(3)::before {
+    content: var(--label-sr);
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--inq-navy);
+    margin-bottom: 3px;
+  }
+}
+
+@media (max-width: 640px) {
+  .keio-spiral-banner {
+    padding: 20px 12px;
+  }
+
+  .keio-pillar-card {
+    padding: 18px 14px;
+  }
+
+  .keio-pillar-card--expanded {
+    padding: 16px 12px 14px;
+  }
+
+  .keio-hqe-inline-wrap--nested {
+    padding: 14px 0 4px;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .keio-inq-acc-card {
+    border-left-width: 3px;
+    border-radius: 10px;
+  }
+
+  .keio-inq-acc-trigger {
+    padding: 14px 12px;
+  }
+
+  .keio-inq-acc-panel {
+    padding: 12px 10px 14px;
+    gap: 14px;
+  }
+
+  .keio-inq-table-wrapper {
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .keio-inq-course-card {
+    padding: 14px 12px;
+  }
+
+  .keio-inq-spiral-step {
+    padding: 13px 12px;
+  }
+
+  .keio-inq-diagram-card {
+    padding: 10px;
   }
 }

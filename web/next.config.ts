@@ -41,6 +41,10 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: contentSecurityPolicy,
   },
+  {
+    key: "X-DNS-Prefetch-Control",
+    value: "on",
+  },
 ];
 
 // 3D モデル・Draco デコーダ向けの直リンク防止＆キャッシュ最適化ヘッダー
@@ -92,6 +96,19 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/images/:path*",
+        headers: [
+          {
+            key: "Cross-Origin-Resource-Policy",
+            value: "same-origin",
+          },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/media/:path*",
         headers: [
           {
             key: "Cross-Origin-Resource-Policy",
