@@ -443,12 +443,25 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           </div>
 
           <div className="keio-relief-order-bar">
-            <div className="keio-relief-order-steps">
-              <span className="keio-relief-order-tag">学びの順番</span>
-              <p className="keio-relief-order-text">
-                <strong>まずは土台（系統学習）でテスト・内申を守り、</strong>
-                慣れたら<strong>四つ葉スパイラル</strong>（科学的探究・キャリア探究・自律学習）へ無理なく広げます。
-              </p>
+            <div className="keio-relief-order-content">
+              <div className="keio-relief-order-steps">
+                <span className="keio-relief-order-tag">学びの順番</span>
+                <p className="keio-relief-order-text">
+                  <strong>まずは土台（系統学習）でテスト・内申を守り、</strong>
+                  慣れたら<strong>四つ葉スパイラル</strong>（科学的探究・キャリア探究・自律学習）へ無理なく広げます。
+                </p>
+              </div>
+              <figure className="keio-relief-order-visual">
+                <img
+                  src={MEDIA_ASSETS.learningOrderStep.src}
+                  alt={MEDIA_ASSETS.learningOrderStep.alt}
+                  width={MEDIA_ASSETS.learningOrderStep.width}
+                  height={MEDIA_ASSETS.learningOrderStep.height}
+                  className="keio-relief-order-img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
             </div>
             <a
               href={SITE_LINKS.lineUrl}

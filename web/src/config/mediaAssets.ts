@@ -59,6 +59,14 @@ export const MEDIA_ASSETS = {
     height: 768,
     sourceRef: "watermarked_img_6551161290713260639.png",
   },
+  /** 学びの順番（土台から四つ葉スパイラルへのステップアップ）イラスト */
+  learningOrderStep: {
+    src: "/images/editorial/learning-order-step.webp",
+    alt: "まずは系統学習の土台でテスト・内申を守り、慣れたら四つ葉スパイラル（科学的探究・キャリア探究・自律学習）へ無理なく広げる学びの順番イメージ",
+    width: 1200,
+    height: 670,
+    sourceRef: "keio_gakuin_learning_order_1797901593973.jpg",
+  },
 } as const satisfies Record<string, ImageAssetSpec>;
 
 /** 動画アセット一元管理（prefers-reduced-motion 時は静止画ポスターへフォールバック） */
