@@ -24,11 +24,11 @@ export const UNIFIED_MENU_ITEMS: SiteNavItem[] = [
     label: "HQE Jr./Sr.",
     highlight: true,
   },
-  { id: "keio-formats", label: "指導形態・コース" },
-  { id: "keio-tuition", label: "授業料一覧" },
+  { id: "keio-courses", label: "学年別コース・指導" },
   { id: "keio-voices", label: "合格体験談" },
-  { id: "keio-exam-calendar", label: "テスト・入試日程" },
+  { id: "keio-tuition", label: "授業料一覧" },
   { id: "keio-notices", label: "お知らせ" },
+  { id: "keio-exam-calendar", label: "テスト・入試日程" },
   { id: "keio-access", label: "アクセス・無料相談", accent: true },
 ];
 

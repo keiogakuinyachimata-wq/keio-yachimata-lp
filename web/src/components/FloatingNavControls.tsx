@@ -175,6 +175,12 @@ export function FloatingNavControls({
           </span>
           <span>料金・コース</span>
         </Link>
+        <Link href={`${spPrefix}#keio-notices`} className="keio-sp-bottom-btn">
+          <span className="keio-sp-bottom-sub" aria-hidden="true">
+            知
+          </span>
+          <span>お知らせ</span>
+        </Link>
         <Link
           href={`${spPrefix}#keio-exam-calendar`}
           className="keio-sp-bottom-btn"
@@ -183,12 +189,6 @@ export function FloatingNavControls({
             時
           </span>
           <span>時間帯・日程</span>
-        </Link>
-        <Link href={`${spPrefix}#keio-notices`} className="keio-sp-bottom-btn">
-          <span className="keio-sp-bottom-sub" aria-hidden="true">
-            知
-          </span>
-          <span>お知らせ</span>
         </Link>
         <Link
           href={`${spPrefix}#keio-access`}

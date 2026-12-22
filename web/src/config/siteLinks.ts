@@ -36,6 +36,8 @@ export interface SiteLinksConfig {
   address: string;
   /** Google マップ検索 URL */
   googleMapsUrl: string;
+  /** Google マップ iframe 埋め込み URL */
+  googleMapsEmbedUrl: string;
   /** 全国学習塾協会 学習塾認証 AAA 番号 */
   certificationLabel: string;
   certificationNumber: string;
@@ -58,6 +60,8 @@ export const SITE_LINKS: SiteLinksConfig = {
   address: "〒289-1115 千葉県八街市八街ほ835-25 大平商店 2F",
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E8%91%89%E7%9C%8C%E5%85%AB%E8%A1%97%E5%B8%82%E5%85%AB%E8%A1%97%E3%81%BB835-25+%E5%A4%A7%E5%B9%B3%E5%95%86%E5%BA%97",
+  googleMapsEmbedUrl:
+    "https://maps.google.com/maps?q=%E5%8D%83%E8%91%89%E7%9C%8C%E5%85%AB%E8%A1%97%E5%B8%82%E5%85%AB%E8%A1%97%E3%81%BB835-25+%E5%A4%A7%E5%B9%B3%E5%95%86%E5%BA%97&hl=ja&z=16&output=embed",
   certificationLabel: "公益社団法人 全国学習塾協会「学習塾認証AAA」取得・正会員",
   certificationNumber: "100067",
 };

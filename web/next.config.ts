@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// 多層防御用 Content-Security-Policy（自ドメイン・YouTube埋め込み/サムネイル・Draco/WebGL のみ許可）
+// 多層防御用 Content-Security-Policy（自ドメイン・YouTube埋め込み/サムネイル・Googleマップ埋め込み・Draco/WebGL のみ許可）
 const contentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:",
@@ -8,7 +8,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com",
   "font-src 'self' data:",
   "connect-src 'self' data: blob:",
-  "frame-src 'self' https://www.youtube-nocookie.com",
+  "frame-src 'self' https://www.youtube-nocookie.com https://maps.google.com https://www.google.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -61,6 +61,17 @@ export default function AccessContactSection() {
             </div>
           </dl>
 
+          <div className="keio-access-map-embed">
+            <iframe
+              src={SITE_LINKS.googleMapsEmbedUrl}
+              title="理系・文系総合進学塾 慶桜学院（千葉県八街市八街ほ835-25 大平商店 2F）のGoogleマップ"
+              className="keio-access-map-iframe"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+
           <div className="keio-access-map-actions">
             <a
               href={SITE_LINKS.googleMapsUrl}
