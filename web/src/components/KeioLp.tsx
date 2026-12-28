@@ -1553,6 +1553,7 @@ export function KeioLp({
           <a href={SITE_LINKS.phoneHref} className="keio-footer-sns-link">
             {SITE_LINKS.phoneDisplay}
           </a>
+          （{SITE_LINKS.openDaysDisplay} {SITE_LINKS.phoneHoursDisplay}）
         </p>
         <p className="keio-footer-cert">
           {SITE_LINKS.certificationLabel}（認証番号：

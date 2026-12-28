@@ -11096,6 +11096,171 @@ body.keio-lp-body {
   }
 }
 
+/* =========================================================================
+   Phase 4：/inquiry（科学的探究 HQE 特設ページ）60:30:10 Anti-Slop 統一
+   - トップページと完全に同じ #FAF9F6 / #F2EFE9 / #1D1D1F / #515154 / #16306E へ統一
+   - グラデーション・過剰シャドウ排除、明朝見出し auto-phrase、余白リズム整備
+   ========================================================================= */
+
+.keio-inq-shell {
+  background: #faf9f6;
+  color: #1d1d1f;
+}
+
+.keio-inq-header {
+  background: rgba(250, 249, 246, 0.96);
+  border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.keio-inq-back-link,
+.keio-inq-nav-btn,
+.keio-inq-nav-link {
+  color: #1d1d1f;
+  background: transparent;
+  border-color: rgba(29, 29, 31, 0.16);
+}
+
+.keio-inq-nav-link--cta {
+  background: #16306e;
+  border-color: #16306e;
+  color: #faf9f6;
+}
+
+.keio-inq-hero {
+  background: transparent;
+  background-image: none;
+  border: none;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.keio-inq-eyebrow,
+.keio-inq-kicker,
+.keio-inq-cta-eyebrow,
+.keio-inq-empathy-num,
+.keio-inq-diff-num {
+  color: #16306e;
+}
+
+.keio-inq-cert-tag,
+.keio-inq-summary-badge,
+.keio-inq-course-code,
+.keio-inq-course-style,
+.keio-inq-empathy-tag,
+.keio-inq-acc-badge,
+.keio-inq-private-badge {
+  background: #f2efe9;
+  color: #16306e;
+  border: 1px solid rgba(22, 48, 110, 0.18);
+}
+
+.keio-inq-hero-title,
+.keio-inq-section-title,
+.keio-inq-acc-title,
+.keio-inq-cta-title,
+.keio-inq-course-name {
+  font-family: var(--keio-font-display);
+  color: #1d1d1f;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.keio-inq-hero-lead,
+.keio-inq-section-lead,
+.keio-inq-summary-text,
+.keio-inq-empathy-answer-body,
+.keio-inq-course-lead,
+.keio-inq-diff-body,
+.keio-inq-private-desc,
+.keio-inq-cta-lead,
+.keio-inq-cta-note,
+.keio-inq-faq-answer {
+  color: #515154;
+  line-height: 1.88;
+}
+
+.keio-inq-hqe-badge-card,
+.keio-inq-summary-card,
+.keio-inq-empathy-card,
+.keio-inq-acc-card,
+.keio-inq-course-card,
+.keio-inq-course-card--jr,
+.keio-inq-course-card--sr,
+.keio-inq-diff-card,
+.keio-inq-diagram-card,
+.keio-inq-private-box,
+.keio-inq-cta-box {
+  background: #faf9f6;
+  background-image: none;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.keio-inq-hqe-badge-card,
+.keio-inq-course-card--jr,
+.keio-inq-private-box,
+.keio-inq-cta-box {
+  background: #f2efe9;
+}
+
+.keio-inq-course-card--jr {
+  border-left: 3px solid #16306e;
+}
+
+.keio-inq-bulk-btn,
+.keio-inq-acc-action-pill,
+.keio-inq-diagram-zoom-pill {
+  background: #16306e;
+  color: #faf9f6;
+  border-color: #16306e;
+}
+
+.keio-inq-bulk-btn--ghost,
+.keio-inq-btn-secondary,
+.keio-inq-copy-btn {
+  background: transparent;
+  color: #16306e;
+  border: 1px solid rgba(22, 48, 110, 0.35);
+}
+
+.keio-inq-parent-merit {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-left: 3px solid #16306e;
+}
+
+.keio-inq-faq-list {
+  border-top: 1px solid rgba(29, 29, 31, 0.14);
+}
+
+.keio-inq-faq-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 0;
+}
+
+.keio-inq-footer {
+  background: #faf9f6;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+  color: #515154;
+}
+
+@media (max-width: 768px) {
+  .keio-inq-header {
+    position: static;
+  }
+
+  .keio-inq-section {
+    margin-bottom: 76px;
+  }
+}
+
 .keio-yotsuba-figure {
   background: #faf9f6;
   border: 1px solid rgba(29, 29, 31, 0.1);

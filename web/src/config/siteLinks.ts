@@ -30,6 +30,10 @@ export interface SiteLinksConfig {
   phoneDisplay: string;
   /** 教室代表電話番号（tel: リンク用） */
   phoneHref: string;
+  /** 開校曜日（確定一次情報） */
+  openDaysDisplay: string;
+  /** 電話受付時間（確定一次情報） */
+  phoneHoursDisplay: string;
   /** 公式メールアドレス */
   email: string;
   /** 教室所在地 */
@@ -56,6 +60,8 @@ export const SITE_LINKS: SiteLinksConfig = {
   lineUrl: "https://lin.ee/3nGd3KG",
   phoneDisplay: "043-497-3769",
   phoneHref: "tel:043-497-3769",
+  openDaysDisplay: "全曜日（毎日開校）",
+  phoneHoursDisplay: "8:00〜21:40",
   email: "keiogakuin.yachimata@icloud.com",
   address: "〒289-1115 千葉県八街市八街ほ835-25 大平商店 2F",
   googleMapsUrl:

@@ -35,6 +35,17 @@ export default function AccessContactSection() {
                 <a href={SITE_LINKS.phoneHref} className="keio-access-link">
                   {SITE_LINKS.phoneDisplay}
                 </a>
+                （受付 {SITE_LINKS.phoneHoursDisplay}）
+              </dd>
+            </div>
+            <div className="keio-access-row">
+              <dt>開校曜日</dt>
+              <dd>{SITE_LINKS.openDaysDisplay}</dd>
+            </div>
+            <div className="keio-access-row">
+              <dt>電話受付時間</dt>
+              <dd>
+                {SITE_LINKS.openDaysDisplay} {SITE_LINKS.phoneHoursDisplay}
               </dd>
             </div>
             <div className="keio-access-row">
@@ -128,16 +139,17 @@ export default function AccessContactSection() {
             href={SITE_LINKS.phoneHref}
             className="keio-contact-channel keio-contact-channel--phone"
           >
-            <span className="keio-channel-badge">お急ぎの方・直接相談</span>
+            <span className="keio-channel-badge">
+              お急ぎの方・{SITE_LINKS.openDaysDisplay} {SITE_LINKS.phoneHoursDisplay}
+            </span>
             <strong className="keio-channel-title">
               お電話でのお問い合わせ：{SITE_LINKS.phoneDisplay}
             </strong>
             <span className="keio-channel-desc">
-              スマートフォンからはタップですぐ発信できます。学習状況や送迎車についてもお気軽にご質問ください。
-              {/* [要確認：開校曜日・電話受付時間] 確定後に具体的な受付曜日・時間帯を追記（未確定のため推測記載せず） */}
+              {SITE_LINKS.openDaysDisplay} {SITE_LINKS.phoneHoursDisplay} 受付。スマートフォンからはタップですぐ発信できます。学習状況や送迎車についてもお気軽にご質問ください。
             </span>
             <span className="keio-channel-night-note">
-              ※ 授業中などで電話に出られない場合は、24時間受付の公式LINEより一言お送りいただければ順次ご案内します。
+              ※ 授業中などで電話に出られない場合や夜間は、24時間受付の公式LINEより一言お送りいただければ順次ご案内します。
             </span>
           </a>
 

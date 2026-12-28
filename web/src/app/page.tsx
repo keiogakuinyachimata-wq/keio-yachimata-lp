@@ -46,7 +46,22 @@ function buildStructuredDataJson(): string {
         },
         description:
           "千葉県八街市の小学生・中学生・高校生対応の総合進学塾。系統学習・科学的探究（HatsugaQuestEducation）・キャリア探究・自律学習の4つの学びを循環させる「四つ葉スパイラル学習指導プログラム」で、一般選抜から総合型・学校推薦型選抜まで対応する確かな学力と自走力を育てます。",
-        // [要確認：開校曜日・電話受付時間] 確定後に openingHoursSpecification を追記（未確定のため推測記載せず省略）
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday",
+            ],
+            opens: "08:00",
+            closes: "21:40",
+          },
+        ],
       },
       {
         "@type": "FAQPage",

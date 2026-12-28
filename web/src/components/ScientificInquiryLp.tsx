@@ -932,7 +932,7 @@ export default function ScientificInquiryLp() {
               href={SITE_LINKS.phoneHref}
               className="keio-lp-btn keio-lp-btn--primary"
             >
-              お電話で相談（{SITE_LINKS.phoneDisplay}）
+              お電話で相談（{SITE_LINKS.phoneDisplay}｜{SITE_LINKS.phoneHoursDisplay}）
             </a>
             <button
               type="button"
@@ -948,7 +948,7 @@ export default function ScientificInquiryLp() {
             </Link>
           </div>
           <p className="keio-inq-cta-note">
-            ※公式LINEでは「科学的探究の体験希望」「学年・気になること」をお送りいただくだけで個別にご案内します。
+            ※お電話受付：{SITE_LINKS.openDaysDisplay} {SITE_LINKS.phoneHoursDisplay}／公式LINEでは「科学的探究の体験希望」「学年・気になること」をお送りいただくだけで24時間個別にご案内します。
           </p>
         </section>
       </main>
@@ -971,6 +971,7 @@ export default function ScientificInquiryLp() {
           <a href={SITE_LINKS.phoneHref} className="keio-footer-sns-link">
             {SITE_LINKS.phoneDisplay}
           </a>
+          （{SITE_LINKS.openDaysDisplay} {SITE_LINKS.phoneHoursDisplay}）
         </p>
         <p className="keio-footer-cert">
           {SITE_LINKS.certificationLabel}（認証番号:
@@ -1011,9 +1012,9 @@ export default function ScientificInquiryLp() {
       >
         <div className="keio-inq-modal-inner">
           <div className="keio-inq-modal-header">
-            <h1 id={modalTitleId} className="keio-inq-modal-title">
-              四つ葉スパイラル学習カリキュラム図解（拡大表示）
-            </h1>
+            <h2 id={modalTitleId} className="keio-inq-modal-title">
+              四つ葉スパイラル学習指導プログラム図解（拡大表示）
+            </h2>
             <button
               type="button"
               onClick={handleCloseSpiralModal}
