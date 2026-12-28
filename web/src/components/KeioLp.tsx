@@ -175,7 +175,7 @@ export function KeioLp({
 
   return (
     <div className="keio-page-shell">
-      {/* ヘッダー：上段に中央ロゴ帯（PC/スマホ共通）、下段に主要ナビ＆対象切替 */}
+      {/* ヘッダー：上段に全幅公式ロゴ帯（PC/スマホ共通）、下段に主要ナビ＆対象切替 */}
       <header className="keio-header keio-header--centered">
         <div className="keio-header-banner-band">
           <a
@@ -183,22 +183,16 @@ export function KeioLp({
             className="keio-header-banner-link"
             aria-label="理系・文系総合進学塾 慶桜学院 八街校 トップへ"
           >
-            <picture>
-              <source
-                media="(max-width: 768px)"
-                srcSet={MEDIA_ASSETS.officialBannerCompact.src}
-              />
-              <img
-                src={MEDIA_ASSETS.officialBannerWide.src}
-                alt={MEDIA_ASSETS.officialBannerWide.alt}
-                width={MEDIA_ASSETS.officialBannerWide.width}
-                height={MEDIA_ASSETS.officialBannerWide.height}
-                className="keio-header-banner-img"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
+            <img
+              src={MEDIA_ASSETS.officialBannerWide.src}
+              alt={MEDIA_ASSETS.officialBannerWide.alt}
+              width={MEDIA_ASSETS.officialBannerWide.width}
+              height={MEDIA_ASSETS.officialBannerWide.height}
+              className="keio-header-banner-img"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
           </a>
         </div>
 

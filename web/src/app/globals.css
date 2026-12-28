@@ -9553,9 +9553,11 @@ body.keio-lp-body {
 }
 
 .keio-header-banner-band {
-  background: #f2efe9;
+  background: #fbf8ee;
   border-bottom: 1px solid rgba(29, 29, 31, 0.08);
-  padding: 6px 16px;
+  padding: 4px 16px;
+  width: 100%;
+  overflow: hidden;
 }
 
 .keio-header-banner-img {
@@ -10006,17 +10008,41 @@ body.keio-lp-body {
     margin-bottom: 84px;
   }
 
+  /* スマホ幅（375px〜768px）：ロゴ帯を左右端まで全幅展開しつつ、縦幅上限とFV余白を最適化 */
+  .keio-header-banner-band {
+    width: 100%;
+    padding: 0;
+    background: #fbf8ee;
+    overflow: hidden;
+  }
+
+  .keio-header-banner-link {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
   .keio-header-banner-img {
-    max-height: 76px;
+    width: 100%;
+    max-width: none;
+    /* 元画像1600×333（比率4.805:1）の上下ラインを切らず、左右無地余白のみ自然トリミングしてロゴ本体を大きく表示 */
+    height: max(20.9vw, clamp(118px, 36.8vw, 144px));
+    max-height: 164px;
+    object-fit: cover;
+    object-position: center;
   }
 
   .keio-header-utility-bar {
-    padding: 8px 16px;
+    padding: 6px 16px;
   }
 
   .keio-lp-hero.keio-lp-hero--editorial.keio-hero-top {
-    margin: 0 0 44px;
-    padding: 36px 0 40px;
+    margin: 0 0 40px;
+    padding: 20px 0 36px;
+  }
+
+  .keio-hero-badges {
+    margin-bottom: 14px;
   }
 
   .keio-fv-grid.keio-fv-grid--video {

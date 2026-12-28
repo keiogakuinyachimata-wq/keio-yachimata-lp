@@ -232,22 +232,16 @@ export default function ScientificInquiryLp() {
             className="keio-header-banner-link"
             aria-label="理系・文系総合進学塾 慶桜学院 八街校 トップページへ戻る"
           >
-            <picture>
-              <source
-                media="(max-width: 768px)"
-                srcSet={MEDIA_ASSETS.officialBannerCompact.src}
-              />
-              <img
-                src={MEDIA_ASSETS.officialBannerWide.src}
-                alt={MEDIA_ASSETS.officialBannerWide.alt}
-                width={MEDIA_ASSETS.officialBannerWide.width}
-                height={MEDIA_ASSETS.officialBannerWide.height}
-                className="keio-header-banner-img"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
+            <img
+              src={MEDIA_ASSETS.officialBannerWide.src}
+              alt={MEDIA_ASSETS.officialBannerWide.alt}
+              width={MEDIA_ASSETS.officialBannerWide.width}
+              height={MEDIA_ASSETS.officialBannerWide.height}
+              className="keio-header-banner-img"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
           </Link>
         </div>
 
