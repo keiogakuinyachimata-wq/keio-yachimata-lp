@@ -515,7 +515,7 @@ export const EXAM_CALENDAR_EVENTS: ExamEvent[] = [
     schoolOrOrg: "千葉県教育委員会（公式発表）",
     targetGrades: "中3",
     status: "confirmed",
-    advice: "過去問演習とリスニング・記述対策の総仕上げ。出願（2/2〜4）・志願変更（2/9〜10）日程も要確認。",
+    advice: "過去問演習とリスニング・記述対策の総仕上げ。出願情報登録・納付（1/12〜2/1）・出願書類受付（2/2〜4正午）・志願変更（2/9〜10午後4時）日程も要確認。",
   },
   {
     id: "r9-univ-nat-zenki",
