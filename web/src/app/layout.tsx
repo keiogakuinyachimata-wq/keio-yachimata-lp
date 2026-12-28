@@ -18,11 +18,41 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const SITE_BASE_URL = "https://keio-hp-web--keio-hp.asia-east1.hosted.app";
+const SITE_TITLE =
+  "理系・文系総合進学塾 慶桜学院 | 四つ葉スパイラル学習カリキュラム";
+const SITE_DESCRIPTION =
+  "八街市エリア対応の理系・文系総合進学塾 慶桜学院。系統学習・科学的探究・キャリア探究・自律学習の4つの学びを循環させる「四つ葉スパイラル学習カリキュラム」で、一般入試から総合型・学校推薦型選抜まで対応する確かな学力と自走する力を育てます。";
+
 export const metadata: Metadata = {
-  title:
-    "理系・文系総合進学塾 慶桜学院 | 四つ葉スパイラル学習カリキュラム",
-  description:
-    "八街市エリア対応の理系・文系総合進学塾 慶桜学院。系統学習・科学的探究・キャリア探究・自律学習の4つの学びを循環させる「四つ葉スパイラル学習カリキュラム」で、一般入試から総合型・学校推薦型選抜まで対応する確かな学力と自走する力を育てます。",
+  metadataBase: new URL(SITE_BASE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    url: "/",
+    siteName: "理系・文系総合進学塾 慶桜学院",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/images/editorial/yotsuba-spiral.webp",
+        width: 1024,
+        height: 768,
+        alt: "理系・文系総合進学塾 慶桜学院 四つ葉スパイラル学習カリキュラム",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/images/editorial/yotsuba-spiral.webp"],
+  },
 };
 
 export default function RootLayout({

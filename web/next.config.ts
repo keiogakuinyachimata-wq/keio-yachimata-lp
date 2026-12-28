@@ -120,6 +120,19 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/icon.png",
+        headers: [
+          {
+            key: "Cross-Origin-Resource-Policy",
+            value: "same-origin",
+          },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
     ];
   },
 };

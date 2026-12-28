@@ -85,7 +85,7 @@ export default function AccessContactSection() {
         </div>
 
         {/* 右：すぐ相談できる3つの窓口 */}
-        <div className="keio-contact-channels">
+        <div id="keio-contact-channels" className="keio-contact-channels">
           <a
             href={SITE_LINKS.lineUrl}
             target="_blank"
@@ -93,13 +93,13 @@ export default function AccessContactSection() {
             className="keio-contact-channel keio-contact-channel--line"
           >
             <span className="keio-channel-badge">
-              おすすめ・24時間受付／アプリ不要
+              おすすめ・24時間受付／アプリ・個人情報入力不要
             </span>
             <strong className="keio-channel-title">
               公式 LINE で相談・体験生アカウント発行 ↗
             </strong>
             <span className="keio-channel-desc">
-              友だち追加後、「体験希望」「相談したい」と送るだけで、専用システム（keio-system）の体験生アカウントをご案内します。
+              友だち追加後、<strong>「体験希望」「中2・相談」</strong>と一言送るだけで、専用システム（keio-system）の体験生アカウントをご案内します。
             </span>
             <div
               className="keio-channel-step-flow"
@@ -109,7 +109,9 @@ export default function AccessContactSection() {
               <span className="keio-channel-step-arrow" aria-hidden="true">
                 →
               </span>
-              <span className="keio-channel-step-item">②「体験希望」と送信</span>
+              <span className="keio-channel-step-item">
+                ②「体験希望」と一言送信
+              </span>
               <span className="keio-channel-step-arrow" aria-hidden="true">
                 →
               </span>
@@ -118,7 +120,7 @@ export default function AccessContactSection() {
               </span>
             </div>
             <span className="keio-channel-night-note">
-              ※ アプリのインストールは不要です（スマホのブラウザで開けます）。夜間・早朝でも24時間いつでも気兼ねなく送信いただけます。相談履歴や学習計画が残り、家族で共有できます。体験当日は学校ワークや直近のテスト答案1冊をご持参いただくだけでOKです。
+              ※ 面倒な会員登録や個人情報の事前入力、アプリのインストールは不要です（スマホのブラウザで開けます）。夜間・早朝でも24時間いつでも気兼ねなく送信いただけます。営業電話や強引な勧誘は一切ありません。体験当日は学校ワークや直近のテスト答案1冊をご持参いただくだけでOKです。
             </span>
           </a>
 

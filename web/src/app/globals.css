@@ -3131,6 +3131,7 @@ body.keio-lp-body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  scroll-margin-top: 150px;
 }
 
 .keio-contact-channel {
@@ -9462,4 +9463,11 @@ body,
     aspect-ratio: 4 / 3;
     min-height: 240px;
   }
+}
+
+/* HQE 特設ページ（/inquiry）導線リンク行 */
+.keio-hqe-dedicated-link-row {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
 }

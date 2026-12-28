@@ -191,7 +191,7 @@ export function FloatingNavControls({
           <span>時間帯・日程</span>
         </Link>
         <Link
-          href={`${spPrefix}#keio-access`}
+          href={`${spPrefix}#keio-contact-channels`}
           className="keio-sp-bottom-btn keio-sp-bottom-btn--cta"
         >
           <span className="keio-sp-bottom-sub" aria-hidden="true">

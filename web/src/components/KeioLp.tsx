@@ -569,10 +569,19 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
                         >
                           <HqeInquiryAccordion
                             nestedInCard
-                            contactSectionId="keio-access"
+                            contactSectionId="keio-contact-channels"
                           />
                         </div>
                       )}
+
+                      <div className="keio-hqe-dedicated-link-row">
+                        <Link
+                          href="/inquiry"
+                          className="keio-pillar-link keio-tap-feedback"
+                        >
+                          科学的探究（HQE Jr. / Sr.）特設ページを詳しく見る →
+                        </Link>
+                      </div>
                     </div>
                   ) : (
                     pillar.linkHref &&
@@ -995,7 +1004,11 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
           {SITE_LINKS.certificationLabel}（認証番号：
           {SITE_LINKS.certificationNumber}）
         </p>
-        <nav className="keio-footer-sns" aria-label="公式SNS・連絡先リンク">
+        <nav className="keio-footer-sns" aria-label="公式SNS・連絡先・関連ページリンク">
+          <Link href="/inquiry" className="keio-footer-sns-link">
+            科学的探究（HQE Jr./Sr.）特設ページ
+          </Link>
+          <span aria-hidden="true">／</span>
           <a
             href={SITE_LINKS.lineUrl}
             target="_blank"
