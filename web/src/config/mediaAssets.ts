@@ -51,13 +51,13 @@ export const MEDIA_ASSETS = {
     height: 480,
     sourceRef: "ABDA4629-361D-45C0-81E4-737E6F7E092D_2.png",
   },
-  /** 四葉スパイラル（系統学習×科学的探究×キャリア探究×自律学習）図解 */
+  /** 四つ葉スパイラル学習指導プログラム（系統学習×科学的探究×キャリア探究×自律学習）公式図解 */
   yotsubaSpiralDiagram: {
-    src: "/images/editorial/yotsuba-spiral.webp",
-    alt: "慶桜学院 独自メソッド 四つ葉スパイラル図解（系統学習・科学的探究・キャリア探究・自律学習の4つの学びが交差・循環する構造）",
-    width: 1024,
-    height: 768,
-    sourceRef: "watermarked_img_6551161290713260639.png",
+    src: "/images/editorial/yotsuba-spiral-v2.webp",
+    alt: "慶桜学院 独自メソッド 四つ葉スパイラル学習指導プログラム公式図解（系統学習・科学的探究 HatsugaQuestEducation・キャリア探究・自律学習の4つの学びがらせん状に交差・循環する構造）",
+    width: 1400,
+    height: 1064,
+    sourceRef: "media_1798447603305_9ff9de58.jpg",
   },
   /** 学びの順番（土台から四つ葉スパイラルへのステップアップ）イラスト */
   learningOrderStep: {

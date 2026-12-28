@@ -21,10 +21,10 @@ export const metadata: Metadata = {
     description: INQUIRY_DESCRIPTION,
     images: [
       {
-        url: "/images/editorial/yotsuba-spiral.webp",
-        width: 1024,
-        height: 768,
-        alt: "慶桜学院 科学的探究プログラム HATSUGA QUEST EDUCATION（HQE Jr. / Sr.）",
+        url: "/images/editorial/yotsuba-spiral-v2.webp",
+        width: 1400,
+        height: 1064,
+        alt: "慶桜学院 科学的探究プログラム HatsugaQuestEducation（HQE Jr. / Sr.）",
       },
     ],
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: INQUIRY_TITLE,
     description: INQUIRY_DESCRIPTION,
-    images: ["/images/editorial/yotsuba-spiral.webp"],
+    images: ["/images/editorial/yotsuba-spiral-v2.webp"],
   },
 };
 

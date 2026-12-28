@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
-  FOUR_PILLARS,
   IMMEDIATE_RELIEF_ITEMS,
   LP_DATA,
   UNIVERSITY_ADMISSIONS_TRACKS,
@@ -268,13 +267,13 @@ export function KeioLp({
               </h1>
 
               <p className="keio-fv-subcopy">
-                「系統学習」「科学的探究」「キャリア探究」の3つを循環させ、受験突破と自ら未来を選び取る力を育みます。
+                「キャリア探究」「系統学習」「科学的探究」「自律学習」の4つをらせん状に循環させる独自の「四つ葉スパイラル学習指導プログラム」で、受験突破と自ら未来を選び取る力を育みます。
               </p>
 
               <p id="lp-hero-sub" className="keio-fv-sub">
                 {audience === "student"
-                  ? "答えを急がない、ごまかさない、気合いや勘に頼らない。小中高一貫の系統学習で自力再現の土台を固め、科学的探究（HatsugaQuestEducation）とキャリア探究で自分の未来を動かします。"
-                  : "小・中・高の税込授業料を全公開。小中高一貫の系統学習（科学的学習法×GPDCA）と科学的探究・キャリア探究の循環で、一般選抜から総合型・学校推薦型選抜までお子さまの選択肢を守り抜きます。無料送迎車・毎日開放自習室完備。"}
+                  ? "目先の点数だけをゴールにしない。小中高一貫の系統学習で「わかる」を自分で「できる」へ定着させ、科学的探究（HatsugaQuestEducation）・キャリア探究・自律学習で自らの意思で未来を動かします。"
+                  : "小・中・高の税込授業料を全公開。小中高一貫の系統学習（科学的学習法×GPDCA）と科学的探究（HQE）・キャリア探究・自律学習の循環で、一般選抜から総合型・学校推薦型選抜までお子さまの選択肢を守り抜きます。無料送迎車・毎日開放自習室完備。"}
               </p>
 
               {/* 二者導線クイック切替（生徒向け／保護者向け） */}
@@ -526,32 +525,51 @@ export function KeioLp({
           </div>
         </section>
 
-        {/* 4. 教育理念と3つの教育体系 ＋ 四つ葉スパイラル統合セクション */}
+        {/* 4. 教育理念と「四つ葉スパイラル学習指導プログラム（4つの葉）」統合セクション */}
         <RevealSection id="keio-spiral" className="keio-spiral-banner" delayMs={20}>
           <div className="keio-spiral-intro">
             <span className="keio-section-eyebrow">
-              PHILOSOPHY &amp; THREE PILLARS｜慶桜学院の教育理念と 3 つの教育体系
+              YOTSUBA SPIRAL PROGRAM｜慶桜学院の教育理念と四つ葉スパイラル学習指導プログラム
             </span>
             <h2 className="keio-spiral-title">
               「わかる」から、自分で「できる」へ。そして、自らの意思で未来を切り拓く人へ。
             </h2>
             <p className="keio-spiral-lead">
-              慶桜学院では、<strong>「系統学習」「科学的探究」「キャリア探究」</strong>の 3 つを循環させることで、確かな受験突破力と、自ら未来を選び取る力の双方を育みます。5教科の穴を場当たりで埋めない理系・文系総合進学塾の一貫体制で、教科や入試方式が変わってもブレない軸を築きます。
+              慶桜学院が目指すのは、目先のテストの点数や合格だけをゴールにした指導ではありません。学ぶ目的と自分の生き方を見つめる<strong>「キャリア探究」</strong>、確かな学力の土台を築く<strong>「系統学習」</strong>、未知の問いに挑む力を育む<strong>「科学的探究」</strong>、そして自ら学びを律し継続する<strong>「自律学習」</strong>。これら4つの学びが独立するのではなく、互いに影響し合いながららせん状（スパイラル）に循環する独自の総合学習プログラムです。
             </p>
             <div className="keio-spiral-basis-pills" role="list">
               <span className="keio-spiral-basis-pill" role="listitem">
-                柱 1：系統学習（一貫カリキュラム × 科学的学習法 × 問題解決型指導）
+                【葉1】系統学習
               </span>
               <span className="keio-spiral-basis-pill" role="listitem">
-                柱 2：科学的探究（HatsugaQuestEducation）
+                【葉2】科学的探究（HatsugaQuestEducation）
               </span>
               <span className="keio-spiral-basis-pill" role="listitem">
-                柱 3：キャリア探究（主体的な進路選択・決定）
+                【葉3】キャリア探究
+              </span>
+              <span className="keio-spiral-basis-pill" role="listitem">
+                【葉4】自律学習
               </span>
             </div>
           </div>
 
-          {/* 柱 1：系統学習（GPDCAサイクルを3つ目の特徴に統合した論理図解） */}
+          {/* 全体構造図解（新公式図解：4つの葉がらせん状に交差・循環する全体像） */}
+          <figure className="keio-yotsuba-figure keio-yotsuba-figure--hero">
+            <img
+              src={MEDIA_ASSETS.yotsubaSpiralDiagram.src}
+              alt={MEDIA_ASSETS.yotsubaSpiralDiagram.alt}
+              width={MEDIA_ASSETS.yotsubaSpiralDiagram.width}
+              height={MEDIA_ASSETS.yotsubaSpiralDiagram.height}
+              className="keio-yotsuba-img"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="keio-yotsuba-caption">
+              系統学習・科学的探究（HQE）・キャリア探究・自律学習の4領域が交差・循環し、受験突破と自ら未来を選び取る力を育みます。
+            </figcaption>
+          </figure>
+
+          {/* 【葉1】系統学習（GPDCAサイクルを3つ目の特徴に統合した論理図解） */}
           <div
             className="keio-systematic-arch"
             role="region"
@@ -559,7 +577,7 @@ export function KeioLp({
           >
             <div className="keio-systematic-arch-parent">
               <span className="keio-systematic-arch-eyebrow">
-                PILLAR 01｜柱 1：系統学習
+                LEAF 01｜【葉1】系統学習 — 確かな学力の土台を築く
               </span>
               <h3
                 id="keio-systematic-arch-title"
@@ -568,7 +586,7 @@ export function KeioLp({
                 系統学習を構成する 3 つの特徴
               </h3>
               <p className="keio-systematic-arch-lead">
-                慶桜学院の系統学習は、小中高一貫の概念接続、脳科学・認知科学に基づく学習法、そして GPDCAサイクルを内包した問題解決型学習指導の 3 つを一体で実践し、「わかったつもり」を自力再現へ引き上げます。
+                人間が本来学びやすく、身に付きやすい論理的な指導体系で、基礎から難関校合格レベルまでの土台を完成させます。小中高一貫カリキュラム・科学的学習法・GPDCAサイクルを内包した問題解決型学習指導を一体で実践します。
               </p>
             </div>
 
@@ -594,7 +612,7 @@ export function KeioLp({
                   小中高一貫カリキュラム
                 </h4>
                 <p className="keio-systematic-item-body">
-                  小中高の学習内容を<strong>概念の繋がり</strong>でシームレスに接続した、学習者にとって学びやすい学習指導計画。学年や学校の区切りで分断せず、基礎から入試水準まで一貫した見通しで学べます。
+                  小・中・高の学習内容を学年の枠にとらわれず<strong>「概念の繋がり」</strong>でシームレスに接続し、つまずきの前段階まで遡って解消する、学習者にとって学びやすい学習指導計画です。
                 </p>
               </li>
 
@@ -609,7 +627,7 @@ export function KeioLp({
                 </div>
                 <h4 className="keio-systematic-item-title">科学的学習法</h4>
                 <p className="keio-systematic-item-body">
-                  脳科学や認知科学に基づく学習法（<strong>検索学習</strong>、<strong>分散学習</strong>など）を具体的な指導の形に落とし込み実践します。
+                  脳科学や認知科学の知見に基づき、<strong>検索学習（見ずに思い出して解く）</strong>や<strong>分散学習（適切な間隔をあけた反復と振り返り）</strong>などを具体的な指導の形に落とし込んで実践し、記憶力と応用力を育てます。
                 </p>
                 <div
                   className="keio-systematic-subtags"
@@ -634,7 +652,7 @@ export function KeioLp({
                   問題解決型学習指導
                 </h4>
                 <p className="keio-systematic-item-body">
-                  <strong>GPDCAサイクル</strong>で常に認知特性と学力を測定しつつ、学習計画と指導法を点検し、合格に向けて改善し続ける指導を行います。
+                  <strong>GPDCAサイクル</strong>で常に一人ひとりの認知特性と学力を測定しつつ、学習計画と指導法を点検し、合格に向けて軌道修正・改善し続けます。
                 </p>
                 <ol
                   className="keio-gpdca-strip"
@@ -665,25 +683,26 @@ export function KeioLp({
             </ol>
           </div>
 
-          {/* 柱 2：科学的探究（HatsugaQuestEducation） ＆ 柱 3：キャリア探究 の論理図解 */}
+          {/* 【葉2】科学的探究（HQE） ／ 【葉3】キャリア探究 ／ 【葉4】自律学習 */}
           <div className="keio-edu-pillars-stack">
-            {/* 柱 2：科学的探究 */}
+            {/* 【葉2】科学的探究 */}
             <section
+              id="keio-hqe"
               className="keio-edu-pillar-block"
               aria-labelledby="keio-pillar-hqe-title"
             >
               <div className="keio-edu-pillar-head">
                 <span className="keio-systematic-arch-eyebrow">
-                  PILLAR 02｜柱 2：科学的探究教育プログラム
+                  LEAF 02｜【葉2】科学的探究 — HatsugaQuestEducation（HQE）
                 </span>
                 <h3
                   id="keio-pillar-hqe-title"
                   className="keio-systematic-arch-title"
                 >
-                  科学的探究「HatsugaQuestEducation」
+                  科学的探究教育プログラム「HatsugaQuestEducation（HQE）」
                 </h3>
                 <p className="keio-systematic-arch-lead">
-                  科学的思考と手法で課題解決を行う過程を通じて非認知能力を養成し、あわせて次期学習指導要領で重視される探究的課題や、総合型選抜・学校推薦型選抜（公募制など）の課題も解決して合格を目指します。
+                  科学的思考と手法を用いて課題解決を行う過程を通じ、非認知能力を養成するとともに、次期学習指導要領で重視される探究課題や、総合型選抜・学校推薦型選抜（公募制等）の課題も解決し合格を目指します。
                 </p>
               </div>
 
@@ -713,6 +732,43 @@ export function KeioLp({
                 </li>
               </ol>
 
+              {/* 2段階プログラム対比：HQE Jr. × HQE Sr. */}
+              <div className="keio-hqe-stages-grid">
+                <article className="keio-hqe-stage-card">
+                  <div className="keio-systematic-item-top">
+                    <span className="keio-systematic-item-num" aria-hidden="true">
+                      (1)
+                    </span>
+                    <span className="keio-systematic-item-kicker">
+                      小・中学生向け｜グループ探究
+                    </span>
+                  </div>
+                  <h4 className="keio-systematic-item-title">
+                    HQE Jr.（劇場型謎解き科学探究）
+                  </h4>
+                  <p className="keio-systematic-item-body">
+                    物語の主人公となって世界観に没入し、その中で与えられた謎（課題）を、仲間と協力しながら科学的アプローチ（観察・仮説・検証・考察）で解決するグループ探究。知的好奇心と科学的思考の型、協働力を育みます。
+                  </p>
+                </article>
+
+                <article className="keio-hqe-stage-card keio-hqe-stage-card--sr">
+                  <div className="keio-systematic-item-top">
+                    <span className="keio-systematic-item-num" aria-hidden="true">
+                      (2)
+                    </span>
+                    <span className="keio-systematic-item-kicker">
+                      高校生・既卒生向け｜個人探究
+                    </span>
+                  </div>
+                  <h4 className="keio-systematic-item-title">
+                    HQE Sr.（個人探究）
+                  </h4>
+                  <p className="keio-systematic-item-body">
+                    自ら問いを立て、科学的アプローチ（調査・仮説検証・データ分析・論文／プレゼン表現）によって課題解決を行う個人探究。自律的な研究力と論理的表現力を深め、特別選抜入試やその先の研究へと繋げます。
+                  </p>
+                </article>
+              </div>
+
               <div className="keio-edu-pillar-bento">
                 <div className="keio-edu-pillar-panel keio-edu-pillar-panel--wide">
                   <h4 className="keio-edu-pillar-subhead">
@@ -731,32 +787,78 @@ export function KeioLp({
 
                 <div className="keio-edu-pillar-panel">
                   <h4 className="keio-edu-pillar-subhead">
-                    探究課題・推薦入試への直結
+                    探究課題・特別選抜入試への直結
                   </h4>
                   <p className="keio-edu-pillar-text">
-                    次期学習指導要領で重視される探究的課題への対応力を磨き、総合型選抜・学校推薦型選抜（公募制など）で求められる一次データ・論理構成・表現力を合格水準まで引き上げます。
+                    次期学習指導要領で重視される探究課題への対応力を磨き、総合型選抜・学校推薦型選抜（公募制等）で求められる一次データ・論理構成・表現力を合格水準まで引き上げます。
                   </p>
+                </div>
+              </div>
+
+              {/* 既存 HQE Jr./Sr. 詳細アコーディオン ＆ 特設ページ導線を直結 */}
+              <div className="keio-pillar-footer keio-pillar-footer--hqe keio-hqe-inline-controls">
+                <button
+                  type="button"
+                  className={`keio-hqe-parent-trigger keio-tap-feedback ${
+                    hqeParentOpen ? "is-open" : ""
+                  }`}
+                  aria-expanded={hqeParentOpen}
+                  aria-controls="keio-hqe-child-panel"
+                  onClick={() => setHqeParentOpen((prev) => !prev)}
+                >
+                  <span>
+                    {hqeParentOpen
+                      ? "HQE Jr. / Sr. の詳細・受講メリットを閉じる"
+                      : "HQE Jr. / Sr. の詳細・受講メリットをこの場で開く"}
+                  </span>
+                  <span
+                    className="keio-hqe-parent-trigger-pill"
+                    aria-hidden="true"
+                  >
+                    {hqeParentOpen ? "閉じる −" : "開く ＋"}
+                  </span>
+                </button>
+
+                {hqeParentOpen && (
+                  <div
+                    id="keio-hqe-child-panel"
+                    className="keio-hqe-child-panel"
+                  >
+                    <HqeInquiryAccordion
+                      nestedInCard
+                      contactSectionId="keio-contact-channels"
+                    />
+                  </div>
+                )}
+
+                <div className="keio-hqe-dedicated-link-row">
+                  <Link
+                    href="/inquiry"
+                    className="keio-pillar-link keio-tap-feedback"
+                  >
+                    科学的探究（HQE Jr. / Sr.）特設ページを詳しく見る →
+                  </Link>
                 </div>
               </div>
             </section>
 
-            {/* 柱 3：キャリア探究 */}
+            {/* 【葉3】キャリア探究 */}
             <section
               className="keio-edu-pillar-block keio-edu-pillar-block--career"
               aria-labelledby="keio-pillar-career-title"
             >
               <div className="keio-edu-pillar-head">
                 <span className="keio-systematic-arch-eyebrow">
-                  PILLAR 03｜柱 3：キャリア探究
+                  LEAF 03｜【葉3】キャリア探究 — 学ぶ意味を知り、自ら進路を選び取る
                 </span>
                 <h3
                   id="keio-pillar-career-title"
                   className="keio-systematic-arch-title"
                 >
-                  キャリア探究 — 自らの意思で進路を選択・決定する力
+                  偏差値だけで決めない、主体的な進路選択・決定の力
                 </h3>
                 <p className="keio-systematic-arch-lead">
-                  キャリアセミナーや対話を通じて3つの視点から多角的に分析を行い、自分の生き方を主体的に考え、自らの意思で進路を選択・決定できる力を育みます。
+                  キャリアセミナーや対話を通じて自分の生き方を主体的に考え、自らの意思で進路を選択・決定できる力を育む指導です。
                 </p>
               </div>
 
@@ -775,7 +877,7 @@ export function KeioLp({
                   <div className="keio-career-analysis-body">
                     <strong>業界・学問領域の分析</strong>
                     <p>
-                      社会課題や仕事の広がり、大学で学ぶ学問領域の違いを知り、「なぜ学ぶのか」の軸を育てます。
+                      社会課題や仕事の広がり、大学で学ぶ学問領域の違いを多角的に分析し、視野を広げます。
                     </p>
                   </div>
                 </li>
@@ -784,114 +886,66 @@ export function KeioLp({
                   <div className="keio-career-analysis-body">
                     <strong>高校・大学の分析</strong>
                     <p>
-                      偏差値だけでなく教育内容・入試方式・将来の進路まで比較分析し、納得の進路選択・決定へ導きます。
+                      偏差値だけでなく教育内容・入試方式・将来の進路まで比較し、納得の進路選択へ繋げます。
                     </p>
                   </div>
                 </li>
               </ol>
+
+              <div className="keio-career-motivation-note">
+                <span className="keio-career-motivation-label">内発的動機の確立</span>
+                <p>
+                  「なぜ今学ぶのか」「将来どうありたいか」を明確にすることで、日々の系統学習や探究活動へ向かう主体的なエネルギーを引き出します。
+                </p>
+              </div>
             </section>
-          </div>
 
-          <figure className="keio-yotsuba-figure">
-            <img
-              src={MEDIA_ASSETS.yotsubaSpiralDiagram.src}
-              alt={MEDIA_ASSETS.yotsubaSpiralDiagram.alt}
-              width={MEDIA_ASSETS.yotsubaSpiralDiagram.width}
-              height={MEDIA_ASSETS.yotsubaSpiralDiagram.height}
-              className="keio-yotsuba-img"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-
-          <div className="keio-pillars-grid">
-            {FOUR_PILLARS.map((pillar) => {
-              const isHqePillar = pillar.id === "scientific-inquiry";
-              return (
-                <article
-                  key={pillar.id}
-                  id={isHqePillar ? "keio-hqe" : undefined}
-                  className={`keio-pillar-card ${
-                    isHqePillar && hqeParentOpen
-                      ? "keio-pillar-card--expanded"
-                      : ""
-                  }`}
+            {/* 【葉4】自律学習 */}
+            <section
+              className="keio-edu-pillar-block keio-edu-pillar-block--autonomous"
+              aria-labelledby="keio-pillar-autonomous-title"
+            >
+              <div className="keio-edu-pillar-head">
+                <span className="keio-systematic-arch-eyebrow">
+                  LEAF 04｜【葉4】自律学習 — 自ら計画し、考え抜き、学び続ける力を完成させる
+                </span>
+                <h3
+                  id="keio-pillar-autonomous-title"
+                  className="keio-systematic-arch-title"
                 >
-                  <div className="keio-pillar-top">
-                    <span className="keio-pillar-num" aria-hidden="true">
-                      {pillar.number}
-                    </span>
-                    <span className="keio-pillar-sub">{pillar.subtitle}</span>
-                  </div>
-                  <h3 className="keio-pillar-title">{pillar.title}</h3>
-                  <p className="keio-pillar-summary">{pillar.summary}</p>
-                  <ul className="keio-pillar-points">
-                    {pillar.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
+                  受け身から卒業し、「自走する学習者」へ
+                </h3>
+                <p className="keio-systematic-arch-lead">
+                  教えられて受け身で学ぶ状態から卒業し、自分自身で学習をマネジメントできる力を完成させます。受験本番はもちろん、進学後や社会に出てからも一生使える「学び続ける力」を確立します。
+                </p>
+              </div>
 
-                  {isHqePillar ? (
-                    <div className="keio-pillar-footer keio-pillar-footer--hqe">
-                      <button
-                        type="button"
-                        className={`keio-hqe-parent-trigger keio-tap-feedback ${
-                          hqeParentOpen ? "is-open" : ""
-                        }`}
-                        aria-expanded={hqeParentOpen}
-                        aria-controls="keio-hqe-child-panel"
-                        onClick={() => setHqeParentOpen((prev) => !prev)}
-                      >
-                        <span>
-                          {hqeParentOpen
-                            ? "HQE Jr. / Sr. の違い・受講メリットを閉じる"
-                            : "HQE Jr. / Sr. の違い・受講メリットを見る"}
-                        </span>
-                        <span
-                          className="keio-hqe-parent-trigger-pill"
-                          aria-hidden="true"
-                        >
-                          {hqeParentOpen ? "閉じる −" : "開く ＋"}
-                        </span>
-                      </button>
-
-                      {hqeParentOpen && (
-                        <div
-                          id="keio-hqe-child-panel"
-                          className="keio-hqe-child-panel"
-                        >
-                          <HqeInquiryAccordion
-                            nestedInCard
-                            contactSectionId="keio-contact-channels"
-                          />
-                        </div>
-                      )}
-
-                      <div className="keio-hqe-dedicated-link-row">
-                        <Link
-                          href="/inquiry"
-                          className="keio-pillar-link keio-tap-feedback"
-                        >
-                          科学的探究（HQE Jr. / Sr.）特設ページを詳しく見る →
-                        </Link>
-                      </div>
-                    </div>
-                  ) : (
-                    pillar.linkHref &&
-                    pillar.linkLabel && (
-                      <div className="keio-pillar-footer">
-                        <a
-                          href={pillar.linkHref}
-                          className="keio-pillar-link keio-tap-feedback"
-                        >
-                          {pillar.linkLabel}
-                        </a>
-                      </div>
-                    )
-                  )}
+              <div className="keio-autonomous-grid">
+                <article className="keio-autonomous-panel">
+                  <span className="keio-systematic-item-num" aria-hidden="true">
+                    (1)
+                  </span>
+                  <h4 className="keio-edu-pillar-subhead">
+                    自己調整学習とメタ認知の習慣化
+                  </h4>
+                  <p className="keio-edu-pillar-text">
+                    「今の自分に何が足りないか」を客観視（メタ認知）しながら、目標からの逆算による計画立案、集中して取り組む学習習慣、振り返りによる改善を自ら回せるように導きます。
+                  </p>
                 </article>
-              );
-            })}
+
+                <article className="keio-autonomous-panel">
+                  <span className="keio-systematic-item-num" aria-hidden="true">
+                    (2)
+                  </span>
+                  <h4 className="keio-edu-pillar-subhead">
+                    「わかる」を「自分でできる」へ定着
+                  </h4>
+                  <p className="keio-edu-pillar-text">
+                    授業で理解した内容を、自らの手で再現し使いこなせるレベルまで演習・定着させます。毎日開放の個別自習ブースと公式LINE質問で、日々の自走習慣を途切れさせません。
+                  </p>
+                </article>
+              </div>
+            </section>
           </div>
 
           {/* 開閉式「慶桜学院が絶対にやらない3つの約束」（初期折りたたみ） */}

@@ -10648,6 +10648,110 @@ body.keio-lp-body {
   color: #1d1d1f;
 }
 
+.keio-yotsuba-figure--hero {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 16px;
+  padding: clamp(16px, 2.5vw, 28px);
+  margin: 0 0 44px;
+  box-shadow: none;
+}
+
+.keio-yotsuba-figure--hero .keio-yotsuba-img {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.keio-yotsuba-caption {
+  margin: 14px auto 0;
+  max-width: 66ch;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #515154;
+}
+
+/* HQE 2段階プログラム対比（HQE Jr. 劇場型謎解き × HQE Sr. 個人探究） */
+.keio-hqe-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.keio-hqe-stage-card {
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-left: 3px solid #16306e;
+  border-radius: 12px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keio-hqe-stage-card--sr {
+  background: #faf9f6;
+  border-left-color: rgba(22, 48, 110, 0.65);
+}
+
+.keio-hqe-inline-controls {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+/* キャリア探究：内発的動機の確立ハイライト */
+.keio-career-motivation-note {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-left: 3px solid #16306e;
+  border-radius: 10px;
+}
+
+.keio-career-motivation-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #16306e;
+  margin-bottom: 6px;
+}
+
+.keio-career-motivation-note p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #1d1d1f;
+}
+
+/* 【葉4】自律学習：2分割 1px 罫線パネル */
+.keio-edu-pillar-block--autonomous {
+  background: #faf9f6;
+}
+
+.keio-autonomous-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.keio-autonomous-panel {
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 12px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .keio-career-analysis-body p {
   margin: 0;
   font-size: 14.5px;
@@ -11352,7 +11456,9 @@ body.keio-lp-body {
     border-bottom: none;
   }
 
-  .keio-edu-pillar-bento {
+  .keio-edu-pillar-bento,
+  .keio-hqe-stages-grid,
+  .keio-autonomous-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

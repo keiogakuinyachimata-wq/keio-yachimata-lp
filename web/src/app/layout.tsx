@@ -40,10 +40,10 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/editorial/yotsuba-spiral.webp",
-        width: 1024,
-        height: 768,
-        alt: "理系・文系総合進学塾 慶桜学院 四つ葉スパイラル学習カリキュラム",
+        url: "/images/editorial/yotsuba-spiral-v2.webp",
+        width: 1400,
+        height: 1064,
+        alt: "理系・文系総合進学塾 慶桜学院 四つ葉スパイラル学習指導プログラム",
       },
     ],
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/images/editorial/yotsuba-spiral.webp"],
+    images: ["/images/editorial/yotsuba-spiral-v2.webp"],
   },
 };
 
