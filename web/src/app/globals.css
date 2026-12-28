@@ -10504,6 +10504,157 @@ body.keio-lp-body {
   line-height: 1.3;
 }
 
+/* 柱 2：科学的探究（HatsugaQuestEducation）＆ 柱 3：キャリア探究 */
+.keio-edu-pillars-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 0 44px;
+}
+
+.keio-edu-pillar-block {
+  padding: clamp(28px, 4.5vw, 48px);
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 16px;
+}
+
+.keio-edu-pillar-block--career {
+  background: #f2efe9;
+}
+
+.keio-edu-pillar-head {
+  max-width: 68ch;
+  margin-bottom: 24px;
+}
+
+/* 科学的探究の 5 プロセスストリップ */
+.keio-hqe-process-strip {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(29, 29, 31, 0.14);
+  border-bottom: 1px solid rgba(29, 29, 31, 0.14);
+}
+
+.keio-hqe-process-strip li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 14px;
+  border-right: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.keio-hqe-process-strip li:last-child {
+  border-right: none;
+}
+
+.keio-hqe-process-strip span {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #16306e;
+}
+
+.keio-hqe-process-strip strong {
+  font-family: var(--keio-font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+/* 非対称 Bento（左 1.35fr 非認知能力 ／ 右 1fr 入試・探究課題接続） */
+.keio-edu-pillar-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.keio-edu-pillar-panel {
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 12px;
+  padding: 24px 26px;
+}
+
+.keio-edu-pillar-subhead {
+  margin: 0 0 14px;
+  font-family: var(--keio-font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.keio-noncog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.keio-noncog-list li {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d1d1f;
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 6px;
+  padding: 6px 12px;
+  line-height: 1.45;
+}
+
+.keio-edu-pillar-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.88;
+  color: #515154;
+}
+
+/* キャリア探究 3 つの分析軸（繊細な 1px 罫線リスト） */
+.keio-career-analysis-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(29, 29, 31, 0.14);
+}
+
+.keio-career-analysis-list li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.14);
+}
+
+.keio-career-analysis-num {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 13px;
+  font-weight: 800;
+  color: #16306e;
+  padding-top: 3px;
+}
+
+.keio-career-analysis-body strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--keio-font-display);
+  font-size: 17.5px;
+  color: #1d1d1f;
+}
+
+.keio-career-analysis-body p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #515154;
+}
+
 .keio-yotsuba-figure {
   background: #faf9f6;
   border: 1px solid rgba(29, 29, 31, 0.1);
@@ -11180,6 +11331,34 @@ body.keio-lp-body {
 
   .keio-gpdca-strip span {
     font-size: 10px;
+  }
+
+  .keio-edu-pillar-block {
+    padding: 24px 18px;
+  }
+
+  .keio-hqe-process-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .keio-hqe-process-strip li {
+    border-right: none;
+    border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+    padding: 12px 10px;
+  }
+
+  .keio-hqe-process-strip li:last-child {
+    grid-column: 1 / -1;
+    border-bottom: none;
+  }
+
+  .keio-edu-pillar-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .keio-career-analysis-list li {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
   }
 
   .keio-easy-3step {

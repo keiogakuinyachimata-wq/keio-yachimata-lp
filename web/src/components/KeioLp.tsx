@@ -262,17 +262,19 @@ export function KeioLp({
                 className="keio-fv-title"
                 tabIndex={-1}
               >
-                「自分の頭で考える力」を一生モノにする塾。
+                「わかる」から、自分で「できる」へ。
+                <br />
+                そして、自らの意思で未来を切り拓く人へ。
               </h1>
 
               <p className="keio-fv-subcopy">
-                答えを急がない。ごまかさない。気合いや勘に頼らない。
+                「系統学習」「科学的探究」「キャリア探究」の3つを循環させ、受験突破と自ら未来を選び取る力を育みます。
               </p>
 
               <p id="lp-hero-sub" className="keio-fv-sub">
                 {audience === "student"
-                  ? "AIや丸暗記に頼らず、テスト本番でも初見問題でも立て直せる力へ。小中高一貫の系統学習と本物の問いを深める探究学習を循環させ、講師が隣で自力再現まで伴走します。"
-                  : "小・中・高の税込授業料を全公開。小中高一貫の系統学習（科学的学習法×GPDCA）と探究・進路設計の「二刀流」で、お子さまの将来の選択肢を守り抜きます。無料送迎車・毎日開放自習室完備。"}
+                  ? "答えを急がない、ごまかさない、気合いや勘に頼らない。小中高一貫の系統学習で自力再現の土台を固め、科学的探究（HatsugaQuestEducation）とキャリア探究で自分の未来を動かします。"
+                  : "小・中・高の税込授業料を全公開。小中高一貫の系統学習（科学的学習法×GPDCA）と科学的探究・キャリア探究の循環で、一般選抜から総合型・学校推薦型選抜までお子さまの選択肢を守り抜きます。無料送迎車・毎日開放自習室完備。"}
               </p>
 
               {/* 二者導線クイック切替（生徒向け／保護者向け） */}
@@ -524,32 +526,32 @@ export function KeioLp({
           </div>
         </section>
 
-        {/* 4. 四つ葉スパイラル統合セクション（理系・文系総合進学塾の理由 ＋ 図解 ＋ 4つの学び2×2 ＋ HQE導線 ＋ 3つの約束） */}
+        {/* 4. 教育理念と3つの教育体系 ＋ 四つ葉スパイラル統合セクション */}
         <RevealSection id="keio-spiral" className="keio-spiral-banner" delayMs={20}>
           <div className="keio-spiral-intro">
             <span className="keio-section-eyebrow">
-              KEIO ORIGINAL METHOD｜理系・文系総合進学塾の学び方
+              PHILOSOPHY &amp; THREE PILLARS｜慶桜学院の教育理念と 3 つの教育体系
             </span>
             <h2 className="keio-spiral-title">
-              理系も文系もつながる、4つの学び「四つ葉スパイラル」
+              「わかる」から、自分で「できる」へ。そして、自らの意思で未来を切り拓く人へ。
             </h2>
             <p className="keio-spiral-lead">
-              理系・文系総合進学塾だからこそ、<strong>5教科の穴を場当たりで埋めない</strong>指導ができます。数学・理科の論理力と国語・英語・社会の読解・言語化を一体で鍛えるため、<strong>教科や入試が変わっても軸がブレない</strong>「自分の頭で考える力」が育ちます。
+              慶桜学院では、<strong>「系統学習」「科学的探究」「キャリア探究」</strong>の 3 つを循環させることで、確かな受験突破力と、自ら未来を選び取る力の双方を育みます。5教科の穴を場当たりで埋めない理系・文系総合進学塾の一貫体制で、教科や入試方式が変わってもブレない軸を築きます。
             </p>
             <div className="keio-spiral-basis-pills" role="list">
               <span className="keio-spiral-basis-pill" role="listitem">
-                5教科の穴を場当たりで埋めない
+                柱 1：系統学習（一貫カリキュラム × 科学的学習法 × 問題解決型指導）
               </span>
               <span className="keio-spiral-basis-pill" role="listitem">
-                教科や入試が変わっても軸がブレない
+                柱 2：科学的探究（HatsugaQuestEducation）
               </span>
               <span className="keio-spiral-basis-pill" role="listitem">
-                理系・文系総合進学塾の一貫体制
+                柱 3：キャリア探究（主体的な進路選択・決定）
               </span>
             </div>
           </div>
 
-          {/* 導き手としての「系統学習」を構成する3つの特徴（論理図解：GPDCAは問題解決型学習指導に統合） */}
+          {/* 柱 1：系統学習（GPDCAサイクルを3つ目の特徴に統合した論理図解） */}
           <div
             className="keio-systematic-arch"
             role="region"
@@ -557,23 +559,23 @@ export function KeioLp({
           >
             <div className="keio-systematic-arch-parent">
               <span className="keio-systematic-arch-eyebrow">
-                SYSTEMATIC LEARNING｜導き手としての「系統学習」
+                PILLAR 01｜柱 1：系統学習
               </span>
               <h3
                 id="keio-systematic-arch-title"
                 className="keio-systematic-arch-title"
               >
-                「系統学習」を支える 3 つの特徴
+                系統学習を構成する 3 つの特徴
               </h3>
               <p className="keio-systematic-arch-lead">
-                慶桜学院の系統学習は、気合や暗記に頼らず「小中高一貫のつながり」「脳科学・認知科学の学習法」「GPDCAサイクルを内包した問題解決型指導」の 3 つを一体で運用することで、確かな学力と自力再現力を育てます。
+                慶桜学院の系統学習は、小中高一貫の概念接続、脳科学・認知科学に基づく学習法、そして GPDCAサイクルを内包した問題解決型学習指導の 3 つを一体で実践し、「わかったつもり」を自力再現へ引き上げます。
               </p>
             </div>
 
             <div className="keio-systematic-connector" aria-hidden="true">
               <span className="keio-systematic-connector-line" />
               <span className="keio-systematic-connector-label">
-                系統学習を構成する 3 つの柱
+                系統学習を支える 3 つの仕組み
               </span>
               <span className="keio-systematic-connector-line" />
             </div>
@@ -582,7 +584,7 @@ export function KeioLp({
               <li className="keio-systematic-item keio-systematic-item--lead">
                 <div className="keio-systematic-item-top">
                   <span className="keio-systematic-item-num" aria-hidden="true">
-                    01
+                    (1)
                   </span>
                   <span className="keio-systematic-item-kicker">
                     CONSISTENT CURRICULUM｜学びの地図
@@ -592,14 +594,14 @@ export function KeioLp({
                   小中高一貫カリキュラム
                 </h4>
                 <p className="keio-systematic-item-body">
-                  小中高の学習内容を<strong>概念の繋がり</strong>でシームレスに接続した、学習者にとって学びやすい学習指導計画。学年ごとの分断をなくし、既習知識と新しい単元を論理的に結びつけます。
+                  小中高の学習内容を<strong>概念の繋がり</strong>でシームレスに接続した、学習者にとって学びやすい学習指導計画。学年や学校の区切りで分断せず、基礎から入試水準まで一貫した見通しで学べます。
                 </p>
               </li>
 
               <li className="keio-systematic-item">
                 <div className="keio-systematic-item-top">
                   <span className="keio-systematic-item-num" aria-hidden="true">
-                    02
+                    (2)
                   </span>
                   <span className="keio-systematic-item-kicker">
                     EVIDENCE-BASED METHOD｜定着の仕組み
@@ -607,7 +609,7 @@ export function KeioLp({
                 </div>
                 <h4 className="keio-systematic-item-title">科学的学習法</h4>
                 <p className="keio-systematic-item-body">
-                  脳科学や認知科学に基づく学習法を実践。<strong>検索学習</strong>（思い出す練習）や<strong>分散学習</strong>（適切な間隔での反復）などを、日々の授業・演習・テスト対策の具体的な指導の形に落とし込んで実践します。
+                  脳科学や認知科学に基づく学習法（<strong>検索学習</strong>、<strong>分散学習</strong>など）を具体的な指導の形に落とし込み実践します。
                 </p>
                 <div
                   className="keio-systematic-subtags"
@@ -622,7 +624,7 @@ export function KeioLp({
               <li className="keio-systematic-item">
                 <div className="keio-systematic-item-top">
                   <span className="keio-systematic-item-num" aria-hidden="true">
-                    03
+                    (3)
                   </span>
                   <span className="keio-systematic-item-kicker">
                     PROBLEM-SOLVING × GPDCA｜改善の循環
@@ -632,7 +634,7 @@ export function KeioLp({
                   問題解決型学習指導
                 </h4>
                 <p className="keio-systematic-item-body">
-                  <strong>GPDCAサイクル</strong>で常に一人ひとりの認知特性と学力を測定しつつ、学習計画と指導法を点検し、志望校合格に向けて改善し続ける指導を行います。
+                  <strong>GPDCAサイクル</strong>で常に認知特性と学力を測定しつつ、学習計画と指導法を点検し、合格に向けて改善し続ける指導を行います。
                 </p>
                 <ol
                   className="keio-gpdca-strip"
@@ -661,6 +663,133 @@ export function KeioLp({
                 </ol>
               </li>
             </ol>
+          </div>
+
+          {/* 柱 2：科学的探究（HatsugaQuestEducation） ＆ 柱 3：キャリア探究 の論理図解 */}
+          <div className="keio-edu-pillars-stack">
+            {/* 柱 2：科学的探究 */}
+            <section
+              className="keio-edu-pillar-block"
+              aria-labelledby="keio-pillar-hqe-title"
+            >
+              <div className="keio-edu-pillar-head">
+                <span className="keio-systematic-arch-eyebrow">
+                  PILLAR 02｜柱 2：科学的探究教育プログラム
+                </span>
+                <h3
+                  id="keio-pillar-hqe-title"
+                  className="keio-systematic-arch-title"
+                >
+                  科学的探究「HatsugaQuestEducation」
+                </h3>
+                <p className="keio-systematic-arch-lead">
+                  科学的思考と手法で課題解決を行う過程を通じて非認知能力を養成し、あわせて次期学習指導要領で重視される探究的課題や、総合型選抜・学校推薦型選抜（公募制など）の課題も解決して合格を目指します。
+                </p>
+              </div>
+
+              <ol
+                className="keio-hqe-process-strip"
+                aria-label="科学的探究の5つのプロセス"
+              >
+                <li>
+                  <span>01</span>
+                  <strong>問いの設定</strong>
+                </li>
+                <li>
+                  <span>02</span>
+                  <strong>仮説</strong>
+                </li>
+                <li>
+                  <span>03</span>
+                  <strong>検証</strong>
+                </li>
+                <li>
+                  <span>04</span>
+                  <strong>考察</strong>
+                </li>
+                <li>
+                  <span>05</span>
+                  <strong>表現</strong>
+                </li>
+              </ol>
+
+              <div className="keio-edu-pillar-bento">
+                <div className="keio-edu-pillar-panel keio-edu-pillar-panel--wide">
+                  <h4 className="keio-edu-pillar-subhead">
+                    探究プロセスで養成する非認知能力
+                  </h4>
+                  <ul className="keio-noncog-list">
+                    <li>主体性</li>
+                    <li>科学的プロセスによる創造的課題解決力</li>
+                    <li>批判的思考力</li>
+                    <li>協働力</li>
+                    <li>試行錯誤するレジリエンス</li>
+                    <li>論理的表現力</li>
+                    <li>自己効力感・自信</li>
+                  </ul>
+                </div>
+
+                <div className="keio-edu-pillar-panel">
+                  <h4 className="keio-edu-pillar-subhead">
+                    探究課題・推薦入試への直結
+                  </h4>
+                  <p className="keio-edu-pillar-text">
+                    次期学習指導要領で重視される探究的課題への対応力を磨き、総合型選抜・学校推薦型選抜（公募制など）で求められる一次データ・論理構成・表現力を合格水準まで引き上げます。
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* 柱 3：キャリア探究 */}
+            <section
+              className="keio-edu-pillar-block keio-edu-pillar-block--career"
+              aria-labelledby="keio-pillar-career-title"
+            >
+              <div className="keio-edu-pillar-head">
+                <span className="keio-systematic-arch-eyebrow">
+                  PILLAR 03｜柱 3：キャリア探究
+                </span>
+                <h3
+                  id="keio-pillar-career-title"
+                  className="keio-systematic-arch-title"
+                >
+                  キャリア探究 — 自らの意思で進路を選択・決定する力
+                </h3>
+                <p className="keio-systematic-arch-lead">
+                  キャリアセミナーや対話を通じて3つの視点から多角的に分析を行い、自分の生き方を主体的に考え、自らの意思で進路を選択・決定できる力を育みます。
+                </p>
+              </div>
+
+              <ol className="keio-career-analysis-list">
+                <li>
+                  <span className="keio-career-analysis-num">01</span>
+                  <div className="keio-career-analysis-body">
+                    <strong>自己分析・他己分析</strong>
+                    <p>
+                      対話と振り返りを通じて、自分の価値観・関心・強みの輪郭を客観的に言葉にします。
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span className="keio-career-analysis-num">02</span>
+                  <div className="keio-career-analysis-body">
+                    <strong>業界・学問領域の分析</strong>
+                    <p>
+                      社会課題や仕事の広がり、大学で学ぶ学問領域の違いを知り、「なぜ学ぶのか」の軸を育てます。
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span className="keio-career-analysis-num">03</span>
+                  <div className="keio-career-analysis-body">
+                    <strong>高校・大学の分析</strong>
+                    <p>
+                      偏差値だけでなく教育内容・入試方式・将来の進路まで比較分析し、納得の進路選択・決定へ導きます。
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </section>
           </div>
 
           <figure className="keio-yotsuba-figure">
