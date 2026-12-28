@@ -5,6 +5,13 @@
     "ignore": [
       "node_modules",
       ".git",
+      ".env",
+      ".env.*",
+      "*.pem",
+      "*.key",
+      "*service-account*.json",
+      "*firebase-adminsdk*.json",
+      "*.log",
       "firebase-debug.log",
       "firebase-debug.*.log",
       "functions"

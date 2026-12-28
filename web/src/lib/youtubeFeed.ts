@@ -8,6 +8,8 @@ export interface LatestYouTubeVideo {
 
 const VALID_VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 const VALID_CHANNEL_ID_RE = /^UC[A-Za-z0-9_-]{22}$/;
+const MAX_XML_BYTES = 262_144; // 異常な巨大応答によるメモリ消費を防止（256KB上限）
+const MAX_TITLE_LENGTH = 120;
 
 function decodeXmlEntities(text: string): string {
   return text
@@ -16,7 +18,9 @@ function decodeXmlEntities(text: string): string {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
-    .trim();
+    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .trim()
+    .slice(0, MAX_TITLE_LENGTH);
 }
 
 /**
@@ -56,6 +60,7 @@ export async function fetchLatestPublicYouTubeVideo(): Promise<LatestYouTubeVide
     if (!res.ok) return null;
 
     const xml = await res.text();
+    if (xml.length > MAX_XML_BYTES) return null;
     // 最初の <entry> ブロックから動画 ID とタイトルのみ抽出
     const entryMatch = xml.match(/<entry>([\s\S]*?)<\/entry>/);
     if (!entryMatch) return null;

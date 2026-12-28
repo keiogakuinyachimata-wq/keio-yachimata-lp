@@ -1,22 +1,37 @@
-# OS / Obsidian ローカルファイル
+# OS / Obsidian ローカルファイル（個人作業状態の誤追跡防止）
 .DS_Store
 .obsidian/.DS_Store
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
 
 # Firebase ローカルログ・キャッシュ
 firebase-debug.log
 firebase-debug.*.log
 .firebase/
 
-# 機密情報・認証鍵の誤コミット防止
+# 機密情報・認証鍵・名簿データの誤コミット防止（ゼロリーク多層防御）
 .env
 .env.*
+.npmrc
 *.pem
 *.key
+*.p8
 *.p12
+*.pfx
+*.jks
+*.keystore
 *service-account*.json
 *serviceAccount*.json
 *firebase-adminsdk*.json
 credentials*.json
+*secret*.json
+*secret*.yaml
+*secret*.yml
+*token*.json
+*.sqlite
+*.db
+*student_list*
+*_pii*
 
 # 3D・デザイン制作元データ（重い元ファイルは Git・Web 配信から除外）
 assets_raw/

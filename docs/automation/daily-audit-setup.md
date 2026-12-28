@@ -26,7 +26,13 @@ tags:
 - `git commit`、`git push`、`firebase deploy` の自動実行を **一切禁止** する。
 - 自動実行の完了範囲は以下に厳格限定する：
   1. `docs/obsidian/daily/YYYY-MM-DD_親子HP監査と教育市場インテリジェンス.md` の生成・保存
-  2. `docs/obsidian/03_親子12ペルソナUX継続改善ログ.md` の「未承認の改善バックログ」への優先度【高】項目の追記（重複整理）
+  2. `docs/obsidian/daily/YYYY-MM-DD_セキュリティゼロリーク監査.md` の生成・保存（読み取り専用監査）
+  3. `docs/obsidian/03_親子12ペルソナUX継続改善ログ.md` の「未承認の改善バックログ」への優先度【高】項目の追記（重複整理）
+
+### A-2. レポート・ログの機密マスキング規約（ゼロリーク絶対遵守）
+- **記録禁止対象**: API キー、Firebase 管理鍵、認証トークン、パスワード、個人携帯番号、未公開住所、生徒・保護者の氏名／連絡先／成績データ、認証必須・非公開 URL、端末ローカルユーザー名を含む絶対パス。
+- **検知時の出力形式**: 実際の値は絶対に平文出力せず、**「種別（例：`API_KEY_PATTERN` / `PII_MOBILE`）・ファイル名・件数」のみ** 記録する（識別が必要な場合も `[REDACTED]` で完全マスク）。
+- **履歴書き換え禁止**: 過去コミットに機密混入の疑いを検知しても、`git filter-repo` や `git rebase` 等の破壊的操作は自動実行せず、場所と種別のみを報告してオーナーの指示を仰ぐ。
 
 ### B. 外部情報取得の絶対遵守ルール（合法性・安全性・サーバー配慮）
 | 項目 | 厳守ルール |
@@ -49,21 +55,24 @@ tags:
 以下の指示文を、使用する自動実行ランナーへそのまま設定する（`YYYY-MM-DD` は実行日の日本時間）。
 
 ```text
-【日次自律監査・分析タスク（本番コード変更厳禁）】
-対象ワークスペース：/Users/k.o/慶桜学院HP作成
+【日次自律監査・分析タスク（本番コード変更厳禁・ゼロリーク厳守）】
+対象ワークスペース：<PROJECT_ROOT>
 
-以下の2つの専門スキルを順次読み込み、安全ルールと外部情報取得ルールを厳守して実行してください。
+以下の3つの専門スキルを順次読み込み、安全ルール・機密マスキング規約・外部情報取得ルールを厳守して実行してください。
 1. `.agents/skills/daily-parent-student-critic/SKILL.md`
    - 現行HPコード（web/src/）と前日レポートを読み取り、12ペルソナ視点の忖度なし批判レビュー（(a)〜(e)）を作成。
 2. `.agents/skills/edu-policy-market-intelligence/SKILL.md`
    - 公開検索要約経由（最大4〜6クエリ以内・直接スクレイピング禁止）で文科省・千葉県教委・大学入試センター・千葉大等国公立/有名私大・教育市場の最新公開動向を分析（(a)〜(c)、出典・確認日・不確実性ラベル必須）。
+3. `.agents/skills/security-zero-leak-auditor/SKILL.md`
+   - 読み取り専用で秘密情報・PII・HTTPセキュリティヘッダ/CSP・XSS/外部リンク・依存関係・Git/Obsidian隔離を監査（値は一切出力せず種別・ファイル名・対策案のみ記録）。
 
 【出力先（これ以外のファイルは絶対に変更しない）】
 - `docs/obsidian/daily/YYYY-MM-DD_親子HP監査と教育市場インテリジェンス.md`（新規作成）
+- `docs/obsidian/daily/YYYY-MM-DD_セキュリティゼロリーク監査.md`（新規作成）
 - `docs/obsidian/03_親子12ペルソナUX継続改善ログ.md`（優先度【高】の未承認バックログのみ追記・重複整理）
 
 【絶対禁止】
-- `/web` 配下の変更、`git commit`、`git push`、本番デプロイは一切実行しないこと。
+- `/web` 配下の変更、`git commit`、`git push`、`git filter-repo`/`rebase`、本番デプロイ、秘密情報/PIIの平文出力は一切実行しないこと。
 ```
 
 ---
@@ -95,7 +104,7 @@ Antigravity 内で毎日 07:00 JST に上記共通プロンプトを自律実行
   <string>com.keiogakuin.daily-audit</string>
 
   <key>WorkingDirectory</key>
-  <string>/Users/k.o/慶桜学院HP作成</string>
+  <string><PROJECT_ROOT></string>
 
   <!-- ご利用の AI CLI コマンド（例: agy 等）に合わせて引数を確定してから有効化 -->
   <key>ProgramArguments</key>
