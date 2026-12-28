@@ -53,11 +53,11 @@ export const MEDIA_ASSETS = {
   },
   /** 四つ葉スパイラル学習指導プログラム（系統学習×科学的探究×キャリア探究×自律学習）公式図解 */
   yotsubaSpiralDiagram: {
-    src: "/images/editorial/yotsuba-spiral-v2.webp",
+    src: "/images/editorial/yotsuba-spiral-v3.webp",
     alt: "慶桜学院 独自メソッド 四つ葉スパイラル学習指導プログラム公式図解（系統学習・科学的探究 HatsugaQuestEducation・キャリア探究・自律学習の4つの学びがらせん状に交差・循環する構造）",
     width: 1400,
     height: 1064,
-    sourceRef: "media_1798447603305_9ff9de58.jpg",
+    sourceRef: "media_1798447912977_136b6454.jpg",
   },
   /** 学びの順番（土台から四つ葉スパイラルへのステップアップ）イラスト */
   learningOrderStep: {
