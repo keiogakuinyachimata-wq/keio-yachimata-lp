@@ -236,82 +236,10 @@ export function KeioLp({
         className="keio-lp-wrap"
         aria-labelledby={audience === "student" ? "tab-student" : "tab-parent"}
       >
-        {/* 視覚的目印（Differentiation Anchor）：ページ全体を縦貫する∞スパイラル軌道ライン */}
-        <div className="keio-spiral-rail" aria-hidden="true">
-          <span className="keio-spiral-rail-progress" />
-        </div>
-
-        {/* ページ上部・統一メニュー（右下クイックメニューと項目・順序を完全統一） */}
-        <nav
-          className="keio-quick-nav keio-quick-nav--top"
-          aria-label="ページ内メニュー"
-        >
-          <div className="keio-quick-nav-head">
-            <span className="keio-quick-nav-eyebrow">MENU</span>
-            <span className="keio-quick-nav-caption">
-              知りたい項目をタップしてすぐ移動できます
-            </span>
-          </div>
-          <div className="keio-quick-nav-grid">
-            {UNIFIED_MENU_ITEMS.map((item) => {
-              const href = resolveUnifiedMenuHref(item, "home");
-              const isPageLink = Boolean(item.href);
-              return (
-                <Link
-                  key={item.id}
-                  href={href}
-                  onClick={
-                    item.id === "keio-hqe"
-                      ? () => setHqeParentOpen(true)
-                      : undefined
-                  }
-                  className={`keio-quick-nav-link keio-tap-feedback ${
-                    item.accent ? "keio-quick-nav-link--accent" : ""
-                  } ${item.highlight ? "keio-quick-nav-link--hqe" : ""}`}
-                >
-                  <span>{item.label}</span>
-                  <span className="keio-quick-nav-arrow" aria-hidden="true">
-                    {isPageLink ? "→" : "↓"}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </nav>
-
-        {/* 1. 共感と壁（メニュー直下：生徒モヤモヤ／保護者3不安） */}
-        <section
-          id="keio-empathy"
-          className="keio-lp-section keio-ed-split-section keio-empathy--top"
-          aria-live="polite"
-        >
-          <div className="keio-ed-split-head">
-            <span className="keio-section-eyebrow">WE UNDERSTAND</span>
-            <h2 className="keio-lp-section-title">{data.empathyHeading}</h2>
-            <p className="keio-section-lead">{data.empathyLead}</p>
-          </div>
-          <div className="keio-ed-empathy-list">
-            {data.empathyItems.map((item, idx) => (
-              <article key={item.tag} className="keio-ed-empathy-row">
-                <div className="keio-ed-empathy-meta">
-                  <span className="keio-ed-index" aria-hidden="true">
-                    0{idx + 1}
-                  </span>
-                  <span className="keio-ed-tag">{item.tag}</span>
-                </div>
-                <div className="keio-ed-empathy-body">
-                  <p className="keio-ed-worry">{item.worry}</p>
-                  <p className="keio-ed-answer">{item.guideAnswer}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* 2. Hero：最重要メッセージ ＋ 塾長の30秒動画（prefers-reduced-motion静止画フォールバック） ＋ 体験予約CTA */}
+        {/* 1. Hero（最上部・静かな確信のファーストビュー ＋ 塾長ご挨拶動画 ＋ 安心CTA） */}
         <section
           id="keio-greeting"
-          className="keio-lp-hero keio-lp-hero--editorial keio-hero-after-empathy"
+          className="keio-lp-hero keio-lp-hero--editorial keio-hero-top"
           aria-live="polite"
         >
           <div className="keio-fv-grid keio-fv-grid--video">
@@ -319,6 +247,9 @@ export function KeioLp({
               <div className="keio-hero-badges">
                 <span id="lp-badge" className="keio-fv-badge">
                   理系・文系総合進学塾｜千葉県八街市
+                </span>
+                <span className="keio-fv-meta-sep" aria-hidden="true">
+                  ／
                 </span>
                 <span className="keio-fv-cert-pill">
                   全国学習塾協会 学習塾認証AAA（{SITE_LINKS.certificationNumber}）
@@ -393,7 +324,7 @@ export function KeioLp({
                 </a>
                 <a
                   id="lp-cta-secondary"
-                  className="keio-lp-btn keio-lp-btn--primary keio-tap-feedback"
+                  className="keio-lp-btn keio-lp-btn--outline keio-tap-feedback"
                   href={primaryCtaLink.href}
                   target={primaryCtaLink.isExternal ? "_blank" : undefined}
                   rel={
@@ -412,14 +343,14 @@ export function KeioLp({
               </p>
             </div>
 
-            {/* 塾長の30秒動画（prefers-reduced-motion時は静止画ポスターフォールバック） */}
+            {/* 塾長ご挨拶動画（prefers-reduced-motion時は静止画ポスターフォールバック） */}
             <aside
               className="keio-fv-video-card"
-              aria-label="塾長からの30秒ご挨拶動画"
+              aria-label="塾長からのご挨拶動画"
             >
               <div className="keio-fv-video-head">
                 <span className="keio-fv-video-eyebrow">
-                  PRINCIPAL MESSAGE｜30秒動画
+                  PRINCIPAL MESSAGE｜約44秒
                 </span>
                 <strong className="keio-fv-video-title">
                   塾長からのご挨拶
@@ -459,9 +390,76 @@ export function KeioLp({
                 </div>
               )}
               <p className="keio-fv-video-caption">
-                再生ボタンをタップしてご覧ください（音声あり／強引な勧誘は一切ありません）
+                再生ボタンをタップしてご覧ください（音声あり・強引な勧誘なし）
               </p>
             </aside>
+          </div>
+        </section>
+
+        {/* ページ内・統一メニュー（右下クイックメニューと項目・順序を完全統一） */}
+        <nav
+          className="keio-quick-nav keio-quick-nav--top"
+          aria-label="ページ内メニュー"
+        >
+          <div className="keio-quick-nav-head">
+            <span className="keio-quick-nav-eyebrow">CONTENTS</span>
+            <span className="keio-quick-nav-caption">
+              知りたい項目へすぐ移動できます
+            </span>
+          </div>
+          <div className="keio-quick-nav-grid">
+            {UNIFIED_MENU_ITEMS.map((item) => {
+              const href = resolveUnifiedMenuHref(item, "home");
+              const isPageLink = Boolean(item.href);
+              return (
+                <Link
+                  key={item.id}
+                  href={href}
+                  onClick={
+                    item.id === "keio-hqe"
+                      ? () => setHqeParentOpen(true)
+                      : undefined
+                  }
+                  className={`keio-quick-nav-link keio-tap-feedback ${
+                    item.accent ? "keio-quick-nav-link--accent" : ""
+                  } ${item.highlight ? "keio-quick-nav-link--hqe" : ""}`}
+                >
+                  <span>{item.label}</span>
+                  <span className="keio-quick-nav-arrow" aria-hidden="true">
+                    {isPageLink ? "→" : "↓"}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* 2. つまずきへの穏やかな共感（生徒モヤモヤ／保護者3不安） */}
+        <section
+          id="keio-empathy"
+          className="keio-lp-section keio-ed-split-section keio-empathy--top"
+          aria-live="polite"
+        >
+          <div className="keio-ed-split-head">
+            <span className="keio-section-eyebrow">WE UNDERSTAND</span>
+            <h2 className="keio-lp-section-title">{data.empathyHeading}</h2>
+            <p className="keio-section-lead">{data.empathyLead}</p>
+          </div>
+          <div className="keio-ed-empathy-list">
+            {data.empathyItems.map((item, idx) => (
+              <article key={item.tag} className="keio-ed-empathy-row">
+                <div className="keio-ed-empathy-meta">
+                  <span className="keio-ed-index" aria-hidden="true">
+                    0{idx + 1}
+                  </span>
+                  <span className="keio-ed-tag">{item.tag}</span>
+                </div>
+                <div className="keio-ed-empathy-body">
+                  <p className="keio-ed-worry">{item.worry}</p>
+                  <p className="keio-ed-answer">{item.guideAnswer}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -544,15 +542,75 @@ export function KeioLp({
             </p>
             <div className="keio-spiral-basis-pills" role="list">
               <span className="keio-spiral-basis-pill" role="listitem">
-                ✓ 5教科の穴を場当たりで埋めない
+                5教科の穴を場当たりで埋めない
               </span>
               <span className="keio-spiral-basis-pill" role="listitem">
-                ✓ 教科や入試が変わっても軸がブレない
+                教科や入試が変わっても軸がブレない
               </span>
               <span className="keio-spiral-basis-pill" role="listitem">
-                ✓ 理系・文系総合進学塾の一貫体制
+                理系・文系総合進学塾の一貫体制
               </span>
             </div>
+          </div>
+
+          {/* 系統学習 × 探究学習 × GPDCA の論理構造図解（脱・精神論の仕組み化） */}
+          <div
+            className="keio-method-triad"
+            role="region"
+            aria-label="系統学習・探究学習・GPDCAの論理構造"
+          >
+            <div className="keio-method-triad-head">
+              <span className="keio-method-triad-eyebrow">
+                LEARNING ARCHITECTURE｜学びが定着する3つの仕組み
+              </span>
+              <p className="keio-method-triad-lead">
+                気合や根性ではなく、「基礎を固める系統学習」「調べ学習で終わらせない探究学習」「毎日回すGPDCA」の3つを連動させて自走力を育てます。
+              </p>
+            </div>
+            <ol className="keio-method-triad-grid">
+              <li className="keio-method-triad-item">
+                <div className="keio-method-triad-top">
+                  <span className="keio-method-triad-num" aria-hidden="true">
+                    01
+                  </span>
+                  <span className="keio-method-triad-kicker">
+                    SYSTEMATIC｜基礎の構築
+                  </span>
+                </div>
+                <h3 className="keio-method-triad-title">系統学習</h3>
+                <p className="keio-method-triad-body">
+                  丸暗記ではなく「なぜそうなるか」の概念から理解し、類題をヒントなしで解き直す<strong>自力再現</strong>まで確認します。
+                </p>
+              </li>
+              <li className="keio-method-triad-item">
+                <div className="keio-method-triad-top">
+                  <span className="keio-method-triad-num" aria-hidden="true">
+                    02
+                  </span>
+                  <span className="keio-method-triad-kicker">
+                    INQUIRY｜調べ学習の先へ
+                  </span>
+                </div>
+                <h3 className="keio-method-triad-title">探究学習（HQE）</h3>
+                <p className="keio-method-triad-body">
+                  単なる検索・調べ学習で止めず、<strong>問い → 仮説 → 実験・データ検証 → 言語化</strong>の筋道で思考力を鍛えます。
+                </p>
+              </li>
+              <li className="keio-method-triad-item">
+                <div className="keio-method-triad-top">
+                  <span className="keio-method-triad-num" aria-hidden="true">
+                    03
+                  </span>
+                  <span className="keio-method-triad-kicker">
+                    GPDCA｜自律学習サイクル
+                  </span>
+                </div>
+                <h3 className="keio-method-triad-title">GPDCA 運用</h3>
+                <p className="keio-method-triad-body">
+                  <strong>目標（G）→ 計画（P）→ 実行（D）→ 確認（C）→ 改善（A）</strong>を毎回のノート・ワーク・自習習慣に落とし込みます。
+                </p>
+              </li>
+            </ol>
           </div>
 
           <figure className="keio-yotsuba-figure">
@@ -886,6 +944,36 @@ export function KeioLp({
             </h2>
             <p className="keio-section-lead">{data.flowLead}</p>
           </div>
+
+          {/* 安心の3ステップ相談ガイド（迷わず踏み出せる最小要約） */}
+          <div
+            className="keio-easy-3steps"
+            role="region"
+            aria-label="安心の3ステップ相談導線"
+          >
+            <div className="keio-easy-3step">
+              <span className="keio-easy-3step-num">01</span>
+              <div className="keio-easy-3step-body">
+                <strong>LINE・お電話で一言相談</strong>
+                <span>「体験希望」「中2・相談」だけでOK（個人情報入力不要）</span>
+              </div>
+            </div>
+            <div className="keio-easy-3step">
+              <span className="keio-easy-3step-num">02</span>
+              <div className="keio-easy-3step-body">
+                <strong>専用アカウントで日程調整</strong>
+                <span>ご家庭の都合に合わせて体験・個別相談の日時を確定</span>
+              </div>
+            </div>
+            <div className="keio-easy-3step">
+              <span className="keio-easy-3step-num">03</span>
+              <div className="keio-easy-3step-body">
+                <strong>ワーク1冊で無料体験・相談</strong>
+                <span>予習・教材購入不要、強引な勧誘は一切ありません</span>
+              </div>
+            </div>
+          </div>
+
           <ol className="keio-flow-grid">
             {data.flowSteps.map((step) => (
               <li

@@ -1,20 +1,21 @@
 :root {
-  --keio-bg: #f7f8fb;
-  --keio-surface: #ffffff;
-  --keio-glass-bg: #ffffff;
-  --keio-glass-border: rgba(255, 255, 255, 0.96);
-  --keio-ink: #111c33;
-  --keio-muted: #4b5a75;
+  /* Phase 1: Anti-Slop Editorial 60:30:10 配色トークン */
+  --keio-bg: #faf9f6;
+  --keio-surface: #faf9f6;
+  --keio-surface-subtle: #f2efe9;
+  --keio-glass-bg: #faf9f6;
+  --keio-glass-border: rgba(29, 29, 31, 0.12);
+  --keio-ink: #1d1d1f;
+  --keio-muted: #515154;
   --keio-primary: #16306e;
-  --keio-primary-deep: #0b1633;
-  --keio-accent: #b45309;
-  --keio-accent-soft: #fef3c7;
-  --keio-border: #dde4f0;
-  --keio-radius: 16px;
-  --keio-shadow: 0 4px 16px rgba(15, 29, 64, 0.045),
-    0 1px 2px rgba(15, 29, 64, 0.04);
-  --keio-shadow-hover: 0 10px 24px rgba(15, 29, 64, 0.075),
-    0 2px 6px rgba(15, 29, 64, 0.04);
+  --keio-primary-deep: #102454;
+  --keio-accent: #16306e;
+  --keio-accent-soft: #f2efe9;
+  --keio-border: rgba(29, 29, 31, 0.12);
+  --keio-radius: 12px;
+  --keio-shadow: none;
+  --keio-shadow-hover: none;
+  --keio-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --keio-font-display: var(--font-display-serif), "Hiragino Mincho ProN",
     "Yu Mincho", Georgia, serif;
   --keio-font-eyebrow: var(--font-eyebrow-sans), -apple-system,
@@ -9470,4 +9471,1634 @@ body,
   margin-top: 10px;
   display: flex;
   justify-content: flex-end;
+}
+
+/* =========================================================================
+   Phase 1：Anti-Slop Editorial UI 土台刷新 ＋ 静かな確信のファーストビュー
+   - 配色（60:30:10）：#FAF9F6 / #F2EFE9 / #1D1D1F / #515154 / #16306E（単色）
+   - 組版：見出し auto-phrase + balance、本文 line-height 1.88
+   - 余白：セクション上下 PC 120px〜152px ／ スマホ 76px〜88px
+   - モーション：transform / opacity のみ、cubic-bezier(0.22, 1, 0.36, 1)、20px
+   ========================================================================= */
+
+body.keio-lp-body {
+  background-color: #faf9f6;
+  color: #1d1d1f;
+  line-height: 1.88;
+  font-feature-settings: "palt" 1;
+}
+
+.keio-page-shell {
+  background-color: #faf9f6;
+  padding: 0 0 72px;
+}
+
+/* 見出し共通：自然な日本語改行・端正な組版階層 */
+.keio-fv-title,
+.keio-lp-section-title,
+.keio-relief-title,
+.keio-spiral-title,
+.keio-bottom-cta-title {
+  font-family: var(--keio-font-display);
+  color: #1d1d1f;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.keio-lp-section-title {
+  border-left: none;
+  padding-left: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.42;
+  letter-spacing: 0.015em;
+}
+
+.keio-section-eyebrow {
+  color: #16306e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 10px;
+}
+
+.keio-section-lead {
+  color: #515154;
+  line-height: 1.9;
+  max-width: 64ch;
+}
+
+/* セクション上下余白（PC 120〜152px ／ スマホ 76〜88px） */
+.keio-lp-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.keio-lp-section {
+  margin-top: 0;
+  margin-bottom: clamp(120px, 11vw, 152px);
+}
+
+/* ヘッダー：過度なガラスぼかし・強い影を排したミニマル設計 */
+.keio-header.keio-header--centered {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: rgba(250, 249, 246, 0.96);
+  border-bottom: 1px solid rgba(29, 29, 31, 0.1);
+  box-shadow: none;
+}
+
+.keio-header-banner-band {
+  background: #f2efe9;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.08);
+  padding: 6px 16px;
+}
+
+.keio-header-banner-img {
+  max-height: 92px;
+}
+
+.keio-header-utility-bar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 28px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.keio-header-nav {
+  gap: 6px;
+}
+
+.keio-header-nav-link {
+  color: #1d1d1f;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 12px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.22s var(--keio-ease-editorial),
+    background-color 0.22s var(--keio-ease-editorial),
+    opacity 0.22s var(--keio-ease-editorial);
+}
+
+.keio-header-nav-link--cta {
+  background: #16306e;
+  color: #faf9f6;
+  border-color: #16306e;
+  padding: 8px 16px;
+}
+
+.keio-lp-tabs {
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.keio-lp-tab {
+  min-height: 36px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #515154;
+  background: transparent;
+  border-radius: 999px;
+  transition: background-color 0.22s var(--keio-ease-editorial),
+    color 0.22s var(--keio-ease-editorial);
+}
+
+.keio-lp-tab[aria-selected="true"] {
+  background: #16306e;
+  color: #faf9f6;
+  box-shadow: none;
+}
+
+/* ファーストビュー（最上部・静かな確信のHero） */
+.keio-lp-hero.keio-lp-hero--editorial.keio-hero-top {
+  margin: 0 0 64px;
+  padding: clamp(56px, 7vw, 96px) 0 clamp(48px, 6vw, 72px);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.keio-lp-hero.keio-lp-hero--editorial.keio-hero-top::before {
+  display: none;
+}
+
+.keio-fv-grid.keio-fv-grid--video {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 296px);
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.keio-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.keio-fv-badge,
+.keio-fv-cert-pill {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #515154;
+}
+
+.keio-fv-badge {
+  color: #16306e;
+  font-weight: 700;
+}
+
+.keio-fv-meta-sep {
+  color: rgba(29, 29, 31, 0.28);
+  font-size: 12px;
+}
+
+.keio-fv-title {
+  margin: 0 0 20px;
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: #1d1d1f;
+}
+
+.keio-fv-annotation {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #515154;
+}
+
+.keio-fv-subcopy {
+  margin: 0 0 24px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid #16306e;
+  font-family: var(--keio-font-display);
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 600;
+  line-height: 1.6;
+  color: #1d1d1f;
+  background: transparent;
+}
+
+.keio-fv-sub {
+  margin: 0 0 28px;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: #515154;
+  max-width: 58ch;
+}
+
+/* 生徒・保護者クイック切替（繊細な1px罫線・余白設計） */
+.keio-fv-path-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+  max-width: 520px;
+}
+
+.keio-fv-path-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-height: 58px;
+  padding: 12px 16px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform 0.24s var(--keio-ease-editorial),
+    opacity 0.24s var(--keio-ease-editorial),
+    border-color 0.24s var(--keio-ease-editorial),
+    background-color 0.24s var(--keio-ease-editorial);
+}
+
+.keio-fv-path-btn.is-active {
+  background: #faf9f6;
+  border-color: #16306e;
+  box-shadow: inset 0 0 0 1px #16306e;
+}
+
+.keio-fv-path-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #16306e;
+}
+
+.keio-fv-path-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1d1d1f;
+  line-height: 1.45;
+}
+
+/* CTA ボタン：塾ブランドカラー1色（#16306E）単色・グラデーション排除 */
+.keio-lp-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.keio-lp-btn {
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: none;
+  background-image: none;
+  transition: transform 0.24s var(--keio-ease-editorial),
+    opacity 0.24s var(--keio-ease-editorial);
+}
+
+.keio-lp-btn--line,
+.keio-lp-btn--primary {
+  background: #16306e;
+  color: #faf9f6;
+  border: 1px solid #16306e;
+  box-shadow: none;
+}
+
+.keio-lp-btn--outline,
+.keio-lp-btn--secondary,
+.keio-lp-btn--ghost-dark {
+  background: transparent;
+  color: #16306e;
+  border: 1px solid rgba(22, 48, 110, 0.35);
+  box-shadow: none;
+}
+
+.keio-fv-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #515154;
+}
+
+.keio-fv-note-answer-bring {
+  display: block;
+  margin-top: 4px;
+  color: #515154;
+}
+
+/* 塾長ご挨拶動画枠（サンドベージュ＋繊細な1px罫線・過剰装飾なし） */
+.keio-fv-video-card {
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 14px;
+  padding: 16px;
+  gap: 12px;
+  box-shadow: none;
+}
+
+.keio-fv-video-eyebrow {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #16306e;
+}
+
+.keio-fv-video-title {
+  font-family: var(--keio-font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.keio-fv-video-frame,
+.keio-fv-video-fallback {
+  border-radius: 10px;
+  background: #1d1d1f;
+}
+
+.keio-fv-video-toggle {
+  background: #16306e;
+  border: 1px solid rgba(250, 249, 246, 0.3);
+  color: #faf9f6;
+}
+
+.keio-fv-video-caption {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #515154;
+}
+
+/* ページ内統一メニュー（Hero直下・1px罫線ミニマル目次） */
+.keio-quick-nav.keio-quick-nav--top {
+  margin: 0 0 clamp(96px, 9vw, 128px);
+  padding: 24px 0 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.keio-quick-nav-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.keio-quick-nav-eyebrow {
+  color: #16306e;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.keio-quick-nav-caption {
+  color: #515154;
+  font-size: 13px;
+}
+
+.keio-quick-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.keio-quick-nav-link {
+  min-height: 48px;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 0;
+  color: #1d1d1f;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: opacity 0.22s var(--keio-ease-editorial),
+    transform 0.22s var(--keio-ease-editorial),
+    color 0.22s var(--keio-ease-editorial);
+}
+
+.keio-quick-nav-link--hqe {
+  background: #f2efe9;
+  color: #1d1d1f;
+  border-color: rgba(29, 29, 31, 0.12);
+}
+
+.keio-quick-nav-link--accent {
+  background: #16306e;
+  color: #faf9f6;
+  border-color: #16306e;
+}
+
+.keio-quick-nav-link--accent .keio-quick-nav-arrow {
+  color: #faf9f6;
+}
+
+.keio-quick-nav-arrow {
+  color: #515154;
+}
+
+/* モーション規約の統一：transform / opacity のみ、cubic-bezier(0.22, 1, 0.36, 1)、20px */
+.keio-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s var(--keio-ease-editorial),
+    transform 0.65s var(--keio-ease-editorial);
+}
+
+.keio-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PCマウス端末のみに限定した控えめホバー（タッチ端末での貼り付き禁止） */
+@media (hover: hover) and (pointer: fine) {
+  .keio-header-nav-link:hover {
+    color: #16306e;
+    background: #f2efe9;
+  }
+
+  .keio-header-nav-link--cta:hover {
+    background: #102454;
+    color: #faf9f6;
+  }
+
+  .keio-lp-btn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+
+  .keio-fv-path-btn:hover {
+    border-color: rgba(22, 48, 110, 0.45);
+  }
+
+  .keio-quick-nav-link:hover {
+    color: #16306e;
+    opacity: 0.82;
+    transform: none;
+  }
+
+  .keio-quick-nav-link--accent:hover {
+    color: #faf9f6;
+    background: #102454;
+    opacity: 1;
+  }
+}
+
+/* キーボードフォーカス可視性（WCAG AA） */
+.keio-header-nav-link:focus-visible,
+.keio-lp-tab:focus-visible,
+.keio-fv-path-btn:focus-visible,
+.keio-lp-btn:focus-visible,
+.keio-quick-nav-link:focus-visible,
+.keio-fv-video-toggle:focus-visible {
+  outline: 2px solid #16306e;
+  outline-offset: 3px;
+}
+
+/* モバイルファースト調整（375px〜768px） */
+@media (max-width: 768px) {
+  .keio-lp-wrap {
+    padding: 0 20px;
+  }
+
+  .keio-lp-section {
+    margin-bottom: 84px;
+  }
+
+  .keio-header-banner-img {
+    max-height: 76px;
+  }
+
+  .keio-header-utility-bar {
+    padding: 8px 16px;
+  }
+
+  .keio-lp-hero.keio-lp-hero--editorial.keio-hero-top {
+    margin: 0 0 44px;
+    padding: 36px 0 40px;
+  }
+
+  .keio-fv-grid.keio-fv-grid--video {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .keio-fv-title {
+    font-size: clamp(26px, 7.2vw, 34px);
+    line-height: 1.38;
+  }
+
+  .keio-fv-path-switch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-width: none;
+  }
+
+  .keio-fv-path-btn {
+    padding: 10px 12px;
+  }
+
+  .keio-lp-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .keio-lp-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .keio-fv-video-card {
+    max-width: 320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .keio-quick-nav.keio-quick-nav--top {
+    margin: 0 0 72px;
+  }
+
+  .keio-quick-nav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .keio-quick-nav-link--accent {
+    grid-column: 1 / -1;
+  }
+}
+
+/* prefers-reduced-motion 完全対応 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .keio-reveal,
+  .keio-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .keio-lp-btn,
+  .keio-fv-path-btn,
+  .keio-quick-nav-link,
+  .keio-header-nav-link,
+  .keio-lp-tab {
+    transition: none;
+  }
+}
+
+/* =========================================================================
+   Phase 2〜3：全セクション Anti-Slop Editorial 統一
+   - グラデーション・発光シャドウ・均等3列丸アイコンカード・多重枠線の徹底排除
+   - 非対称 Bento Grid ＋ 繊細な 1px 罫線リストで知性と温かみを統一
+   ========================================================================= */
+
+/* --- 共通：見出し・本文の読みやすさ＆過度な影・グラデ無効化 --- */
+.keio-section-head {
+  margin-bottom: 36px;
+}
+
+.keio-section-lead {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: #515154;
+}
+
+/* --- ② つまずきへの穏やかな共感（1px 罫線リスト） --- */
+.keio-ed-split-section {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.keio-ed-empathy-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(29, 29, 31, 0.14);
+}
+
+.keio-ed-empathy-row {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 24px;
+  padding: 28px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.keio-ed-empathy-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.keio-ed-index {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #16306e;
+}
+
+.keio-ed-tag {
+  display: inline-block;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.keio-ed-worry {
+  margin: 0 0 10px;
+  font-family: var(--keio-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #1d1d1f;
+}
+
+.keio-ed-answer {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.88;
+  color: #515154;
+}
+
+/* --- Immediate Relief（30% サンドベージュ帯 ＋ 非対称 Bento Grid） --- */
+.keio-relief-section {
+  margin: 0 0 clamp(120px, 11vw, 152px);
+  padding: clamp(40px, 5vw, 64px) clamp(24px, 4vw, 48px);
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.keio-relief-title {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.8vw, 30px);
+  line-height: 1.45;
+  color: #1d1d1f;
+}
+
+.keio-relief-lead {
+  margin: 0 0 32px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #515154;
+  max-width: 64ch;
+}
+
+/* 非対称 Bento Grid：01 を上段フル幅、02・03 を下段2列 */
+.keio-relief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.keio-relief-card {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 12px;
+  padding: 24px 26px;
+  box-shadow: none;
+}
+
+.keio-relief-card:first-child {
+  grid-column: 1 / -1;
+}
+
+.keio-relief-num {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 12px;
+  font-weight: 700;
+  color: #16306e;
+  letter-spacing: 0.12em;
+}
+
+.keio-relief-badge {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #515154;
+}
+
+.keio-relief-card-title {
+  margin: 10px 0 10px;
+  font-family: var(--keio-font-display);
+  font-size: 18px;
+  line-height: 1.5;
+  color: #1d1d1f;
+}
+
+.keio-relief-card-body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.88;
+  color: #515154;
+}
+
+.keio-relief-order-bar {
+  margin-top: 28px;
+  padding: 24px 0 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.keio-relief-order-tag {
+  background: #16306e;
+  color: #faf9f6;
+  border-radius: 4px;
+  font-size: 11.5px;
+  padding: 3px 10px;
+}
+
+.keio-relief-order-text {
+  color: #1d1d1f;
+  line-height: 1.85;
+}
+
+/* --- ③ 系統学習 × 探究学習 × GPDCA 論理構造図解 ＆ 四つ葉スパイラル --- */
+.keio-spiral-banner {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: clamp(120px, 11vw, 152px);
+  box-shadow: none;
+}
+
+.keio-spiral-intro {
+  margin-bottom: 36px;
+}
+
+.keio-spiral-title {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.42;
+  color: #1d1d1f;
+}
+
+.keio-spiral-lead {
+  color: #515154;
+  line-height: 1.9;
+  max-width: 64ch;
+}
+
+.keio-spiral-basis-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+
+.keio-spiral-basis-pill {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #16306e;
+}
+
+.keio-spiral-basis-pill::before {
+  content: "— ";
+  color: rgba(22, 48, 110, 0.45);
+}
+
+/* 新規：系統学習 × 探究学習 × GPDCA の論理図解ブロック */
+.keio-method-triad {
+  margin: 0 0 40px;
+  padding: clamp(28px, 4vw, 44px);
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 14px;
+}
+
+.keio-method-triad-head {
+  margin-bottom: 24px;
+}
+
+.keio-method-triad-eyebrow {
+  display: block;
+  font-family: var(--keio-font-eyebrow);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #16306e;
+  margin-bottom: 8px;
+}
+
+.keio-method-triad-lead {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #515154;
+  max-width: 64ch;
+}
+
+.keio-method-triad-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(29, 29, 31, 0.14);
+}
+
+.keio-method-triad-item {
+  padding: 22px 22px 10px 0;
+  border-right: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.keio-method-triad-item:not(:first-child) {
+  padding-left: 22px;
+}
+
+.keio-method-triad-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.keio-method-triad-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.keio-method-triad-num {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 13px;
+  font-weight: 700;
+  color: #16306e;
+}
+
+.keio-method-triad-kicker {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #515154;
+}
+
+.keio-method-triad-title {
+  margin: 0 0 8px;
+  font-family: var(--keio-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.keio-method-triad-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #515154;
+}
+
+.keio-yotsuba-figure {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 0 0 36px;
+  box-shadow: none;
+}
+
+/* 四つ葉 4 柱：繊細な 1px 罫線 Bento 構造 */
+.keio-pillars-grid {
+  gap: 16px;
+}
+
+.keio-pillar-card {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-top: 2px solid #16306e;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: none;
+}
+
+.keio-pillar-num {
+  color: #16306e;
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+
+.keio-pillar-sub {
+  color: #515154;
+}
+
+.keio-pillar-title {
+  font-family: var(--keio-font-display);
+  color: #1d1d1f;
+}
+
+.keio-pillar-summary,
+.keio-pillar-points li {
+  color: #515154;
+  line-height: 1.85;
+}
+
+.keio-hqe-parent-trigger {
+  background: #f2efe9;
+  color: #1d1d1f;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.keio-hqe-parent-trigger-pill {
+  background: #16306e;
+  color: #faf9f6;
+}
+
+.keio-policy-accordion {
+  margin-top: 32px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.keio-policy-badge {
+  background: #16306e;
+  color: #faf9f6;
+}
+
+.keio-policy-heading {
+  font-family: var(--keio-font-display);
+  color: #1d1d1f;
+}
+
+.keio-policy-oneliner,
+.keio-policy-never-list span {
+  color: #515154;
+  line-height: 1.85;
+}
+
+.keio-policy-never-box {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 10px;
+}
+
+/* --- 学年別コース：非対称 Bento Grid（中学生をワイド主役、小・高を2列） --- */
+.keio-course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.keio-course-card {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: none;
+}
+
+.keio-course-card--featured {
+  grid-column: 1 / -1;
+  background: #f2efe9;
+  border-color: rgba(22, 48, 110, 0.28);
+}
+
+.keio-course-grade {
+  background: #16306e;
+  color: #faf9f6;
+  border-radius: 4px;
+}
+
+.keio-course-tag {
+  background: transparent;
+  color: #515154;
+  border: none;
+  padding: 0;
+}
+
+.keio-course-title {
+  font-family: var(--keio-font-display);
+  color: #1d1d1f;
+  line-height: 1.48;
+}
+
+.keio-course-summary,
+.keio-course-points li {
+  color: #515154;
+  line-height: 1.88;
+}
+
+.keio-course-steps-box {
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+  border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 0;
+  padding: 14px 0;
+}
+
+.keio-course-step-row dt {
+  color: #16306e;
+}
+
+.keio-course-step-row dd {
+  color: #1d1d1f;
+  line-height: 1.8;
+}
+
+.keio-course-link {
+  background: transparent;
+  border: 1px solid rgba(29, 29, 31, 0.16);
+  color: #1d1d1f;
+  border-radius: 8px;
+}
+
+.keio-course-link--primary {
+  background: #16306e;
+  border-color: #16306e;
+  color: #faf9f6;
+}
+
+/* --- 大学入試二刀流 ＆ すごろくロードマップ（フラット＆静謐化） --- */
+.keio-admissions-card,
+.keio-admissions-card--general,
+.keio-admissions-card--comprehensive {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-top: 2px solid #16306e;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: none;
+}
+
+.keio-admissions-card--comprehensive {
+  background: #f2efe9;
+}
+
+.keio-admissions-badge {
+  background: transparent;
+  color: #16306e;
+  border: none;
+  padding: 0;
+  font-weight: 700;
+}
+
+.keio-admissions-pillar-chip {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  color: #1d1d1f;
+}
+
+.keio-sgrk-wrap {
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.keio-sgrk-panel {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  box-shadow: none;
+}
+
+/* --- ⑤ 実用情報：AAA認証・3指導形態・5大サポート・合格体験談 --- */
+.keio-aaa-banner {
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 14px;
+  box-shadow: none;
+  padding: 28px 32px;
+}
+
+.keio-aaa-emblem {
+  background: #16306e;
+  color: #faf9f6;
+  border: none;
+  box-shadow: none;
+}
+
+.keio-aaa-eyebrow {
+  color: #16306e;
+}
+
+.keio-aaa-title {
+  font-family: var(--keio-font-display);
+  color: #1d1d1f;
+}
+
+.keio-aaa-desc {
+  color: #515154;
+  line-height: 1.88;
+}
+
+/* 3つの指導形態：1px 罫線リスト化（均等3列カード脱却） */
+.keio-formats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid rgba(29, 29, 31, 0.14);
+}
+
+.keio-format-card {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 14px 32px;
+  padding: 28px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.keio-format-head {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.keio-format-title {
+  grid-column: 1;
+  margin: 0;
+  font-family: var(--keio-font-display);
+  font-size: 20px;
+  color: #1d1d1f;
+}
+
+.keio-format-target-note,
+.keio-format-desc,
+.keio-format-points {
+  grid-column: 2;
+}
+
+.keio-format-ratio {
+  background: #16306e;
+  color: #faf9f6;
+  border-radius: 4px;
+}
+
+.keio-format-target-note {
+  background: #f2efe9;
+  border: none;
+  border-left: 2px solid #16306e;
+  border-radius: 0;
+  color: #1d1d1f;
+}
+
+/* 特別講座・テスト対策・志望校・5大サポート */
+.keio-special-card,
+.keio-target-card,
+.keio-test-prep-detail,
+.keio-test-prep-step,
+.keio-gallery-card,
+.keio-gallery-subcard,
+.keio-voice-card {
+  background: #faf9f6;
+  background-image: none;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.keio-test-prep-detail {
+  background: #f2efe9;
+  padding: 28px 32px;
+}
+
+.keio-support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.keio-support-card {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: none;
+}
+
+.keio-support-card:first-child {
+  grid-column: 1 / -1;
+  background: #f2efe9;
+}
+
+.keio-support-num {
+  color: #16306e;
+  background: transparent;
+  padding: 0;
+}
+
+.keio-support-tag,
+.keio-special-badge,
+.keio-target-badge,
+.keio-voice-badge {
+  background: #f2efe9;
+  color: #16306e;
+  border: 1px solid rgba(22, 48, 110, 0.18);
+}
+
+/* --- 授業料・スカラシップ・HP特典（多色グラデ排除・端正な表組み） --- */
+.keio-campaign-box,
+.keio-scholarship-box,
+.keio-tuition-notes-box,
+.keio-tuition-cta-bridge {
+  background: #f2efe9;
+  background-image: none;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.keio-campaign-pill,
+.keio-scholarship-badge,
+.keio-campaign-badge {
+  background: #16306e;
+  background-image: none;
+  color: #faf9f6;
+}
+
+.keio-campaign-card,
+.keio-scholarship-card,
+.keio-tuition-table-card {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.keio-tuition-tab {
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  color: #1d1d1f;
+  box-shadow: none;
+}
+
+.keio-tuition-tab.is-active {
+  background: #16306e;
+  background-image: none;
+  border-color: #16306e;
+  color: #faf9f6;
+  box-shadow: none;
+}
+
+/* --- お知らせ・カレンダー・YouTube/Instagram --- */
+.keio-notice-item,
+.keio-video-card,
+.keio-instagram-card {
+  background: #faf9f6;
+  background-image: none;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.keio-notice-filter-btn {
+  background: transparent;
+  border: 1px solid rgba(29, 29, 31, 0.16);
+  color: #1d1d1f;
+}
+
+.keio-notice-filter-btn.is-active {
+  background: #16306e;
+  border-color: #16306e;
+  color: #faf9f6;
+}
+
+.keio-lp-btn--youtube,
+.keio-lp-btn--instagram {
+  background: #16306e;
+  background-image: none;
+  color: #faf9f6;
+  border: 1px solid #16306e;
+  box-shadow: none;
+}
+
+/* --- ④ 安心の3ステップ相談導線 ＆ 体験フロー ＆ FAQ --- */
+.keio-easy-3steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-bottom: 32px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.keio-easy-3step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 20px;
+  border-right: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.keio-easy-3step:last-child {
+  border-right: none;
+}
+
+.keio-easy-3step-num {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 13px;
+  font-weight: 800;
+  color: #16306e;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.keio-easy-3step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.keio-easy-3step-body strong {
+  font-size: 15px;
+  color: #1d1d1f;
+  line-height: 1.45;
+}
+
+.keio-easy-3step-body span {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #515154;
+}
+
+.keio-flow-card,
+.keio-flow-card--featured {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.keio-flow-card--featured {
+  background: #f2efe9;
+  border-color: rgba(22, 48, 110, 0.3);
+}
+
+.keio-flow-step-badge {
+  background: #16306e;
+  color: #faf9f6;
+}
+
+.keio-ed-faq-list {
+  border-top: 1px solid rgba(29, 29, 31, 0.14);
+}
+
+.keio-ed-faq-item {
+  background: transparent;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.14);
+}
+
+/* --- アクセス・3つの相談窓口（多色グラデ撤去・#16306E 単色統一） --- */
+.keio-access-info-card,
+.keio-access-photo-card,
+.keio-recruit-bar {
+  background: #faf9f6;
+  background-image: none;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.keio-contact-channel,
+.keio-contact-channel--line,
+.keio-contact-channel--phone,
+.keio-contact-channel--mail {
+  background: #faf9f6;
+  background-image: none;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 12px;
+  color: #1d1d1f;
+  box-shadow: none;
+}
+
+.keio-contact-channel--line {
+  background: #f2efe9;
+  border-color: #16306e;
+  border-left: 4px solid #16306e;
+}
+
+.keio-channel-badge {
+  background: #16306e;
+  color: #faf9f6;
+}
+
+.keio-channel-title {
+  color: #1d1d1f;
+}
+
+.keio-channel-desc,
+.keio-channel-night-note {
+  color: #515154;
+  line-height: 1.8;
+}
+
+.keio-channel-step-item {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  color: #1d1d1f;
+}
+
+/* --- 下部CTA ＆ フッター ＆ スマホ固定バー・FAB（60:30:10 統一） --- */
+.keio-bottom-cta {
+  background: #f2efe9;
+  background-image: none;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 16px;
+  color: #1d1d1f;
+  box-shadow: none;
+}
+
+.keio-bottom-cta-eyebrow {
+  color: #16306e;
+}
+
+.keio-bottom-cta-title {
+  color: #1d1d1f;
+}
+
+.keio-guarantee-pill {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  color: #1d1d1f;
+}
+
+.keio-bottom-trial-guide {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  color: #1d1d1f;
+}
+
+.keio-bottom-trial-guide-title,
+.keio-bottom-trial-guide-list strong {
+  color: #1d1d1f;
+}
+
+.keio-bottom-trial-guide-list span,
+.keio-cta-note--bottom,
+.keio-cta-night-sub {
+  color: #515154;
+}
+
+.keio-footer {
+  background: #faf9f6;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+  color: #515154;
+}
+
+.keio-footer-logo--emblem {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  box-shadow: none;
+}
+
+.keio-fab-trigger {
+  background: #16306e;
+  color: #faf9f6;
+  border: 1px solid #16306e;
+  box-shadow: none;
+}
+
+.keio-fab-panel {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.16);
+  box-shadow: none;
+}
+
+.keio-sp-bottom-bar {
+  background: rgba(250, 249, 246, 0.98);
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+  box-shadow: none;
+}
+
+.keio-sp-bottom-btn {
+  color: #1d1d1f;
+}
+
+.keio-sp-bottom-btn--cta {
+  background: #16306e;
+  background-image: none;
+  color: #faf9f6;
+}
+
+/* --- Phase 2〜3 モバイルレスポンシブ（375px〜768px） --- */
+@media (max-width: 768px) {
+  .keio-ed-empathy-row,
+  .keio-format-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .keio-format-target-note,
+  .keio-format-desc,
+  .keio-format-points {
+    grid-column: 1;
+  }
+
+  .keio-relief-section {
+    margin: 0 0 84px;
+    padding: 32px 20px;
+  }
+
+  .keio-relief-grid,
+  .keio-method-triad-grid,
+  .keio-course-grid,
+  .keio-support-grid,
+  .keio-easy-3steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .keio-method-triad-item {
+    padding: 18px 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+  }
+
+  .keio-method-triad-item:not(:first-child) {
+    padding-left: 0;
+  }
+
+  .keio-method-triad-item:last-child {
+    border-bottom: none;
+  }
+
+  .keio-easy-3step {
+    border-right: none;
+    border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+    padding: 16px 18px;
+  }
+
+  .keio-easy-3step:last-child {
+    border-bottom: none;
+  }
+
+  .keio-spiral-banner {
+    margin-bottom: 84px;
+  }
+
+  .keio-aaa-banner,
+  .keio-test-prep-detail {
+    padding: 22px 18px;
+  }
 }

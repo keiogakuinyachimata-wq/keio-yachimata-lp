@@ -176,7 +176,7 @@ export const TARGET_SCHOOL_GROUPS: TargetSchoolGroup[] = [
 export const SUPPORT_PILLARS: SupportPillarItem[] = [
   {
     id: "bus",
-    icon: "🚗",
+    icon: "01",
     tag: "通塾サポート",
     title: "無料送迎車完備",
     description:
@@ -184,7 +184,7 @@ export const SUPPORT_PILLARS: SupportPillarItem[] = [
   },
   {
     id: "ipad",
-    icon: "📱",
+    icon: "02",
     tag: "ICT・振替対応",
     title: "iPad 無料貸出",
     description:
@@ -192,7 +192,7 @@ export const SUPPORT_PILLARS: SupportPillarItem[] = [
   },
   {
     id: "study-room",
-    icon: "📚",
+    icon: "03",
     tag: "学習習慣づくり",
     title: "自習室・空き教室を毎日開放",
     description:
@@ -200,7 +200,7 @@ export const SUPPORT_PILLARS: SupportPillarItem[] = [
   },
   {
     id: "line-qa",
-    icon: "💬",
+    icon: "04",
     tag: "家庭学習フォロー",
     title: "公式 LINE で家庭学習中も質問OK",
     description:
@@ -208,7 +208,7 @@ export const SUPPORT_PILLARS: SupportPillarItem[] = [
   },
   {
     id: "counseling",
-    icon: "🤝",
+    icon: "05",
     tag: "保護者連携",
     title: "定期的な三者面談・進路相談",
     description:
