@@ -26,13 +26,27 @@ function buildStructuredDataJson(): string {
         "@type": "EducationalOrganization",
         name: "理系・文系総合進学塾 慶桜学院",
         url: "https://keio-hp-web--keio-hp.asia-east1.hosted.app",
+        logo: "https://keio-hp-web--keio-hp.asia-east1.hosted.app/images/logos/keio-emblem-logo.webp",
+        image:
+          "https://keio-hp-web--keio-hp.asia-east1.hosted.app/images/editorial/yotsuba-spiral-v3.webp",
+        telephone: "+81-43-497-3769",
+        email: SITE_LINKS.email,
+        address: {
+          "@type": "PostalAddress",
+          addressCountry: "JP",
+          postalCode: "289-1115",
+          addressRegion: "千葉県",
+          addressLocality: "八街市",
+          streetAddress: "八街ほ835-25 大平商店 2F",
+        },
         sameAs: [SITE_LINKS.youtubeChannelUrl, SITE_LINKS.instagramUrl],
         areaServed: {
           "@type": "City",
           name: "八街市",
         },
         description:
-          "系統学習・科学的探究・キャリア探究・自律学習の4つの学びを循環させる「四つ葉スパイラル学習カリキュラム」で、一般入試から総合型・学校推薦型選抜まで対応する基礎学力と主体性を育てる総合進学塾。",
+          "千葉県八街市の小学生・中学生・高校生対応の総合進学塾。系統学習・科学的探究（HatsugaQuestEducation）・キャリア探究・自律学習の4つの学びを循環させる「四つ葉スパイラル学習指導プログラム」で、一般選抜から総合型・学校推薦型選抜まで対応する確かな学力と自走力を育てます。",
+        // [要確認：開校曜日・電話受付時間] 確定後に openingHoursSpecification を追記（未確定のため推測記載せず省略）
       },
       {
         "@type": "FAQPage",

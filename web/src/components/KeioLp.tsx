@@ -48,6 +48,7 @@ export function KeioLp({
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [showReducedVideo, setShowReducedVideo] = useState(false);
   const [hqeParentOpen, setHqeParentOpen] = useState(false);
+  const [quickNavMobileOpen, setQuickNavMobileOpen] = useState(false);
   const [personaGrade, setPersonaGrade] = useState<PersonaGradeKey>("junior");
   const [personaGoal, setPersonaGoal] = useState<PersonaGoalKey>("test");
   const [copyrightYear, setCopyrightYear] = useState<number>(initialYear);
@@ -398,9 +399,11 @@ export function KeioLp({
           </div>
         </section>
 
-        {/* ページ内・統一メニュー（右下クイックメニューと項目・順序を完全統一） */}
+        {/* ページ内・統一メニュー（PCは常時3列表示、スマホ375pxは軽量折りたたみでスクロール疲れを解消） */}
         <nav
-          className="keio-quick-nav keio-quick-nav--top"
+          className={`keio-quick-nav keio-quick-nav--top ${
+            quickNavMobileOpen ? "is-mobile-open" : ""
+          }`}
           aria-label="ページ内メニュー"
         >
           <div className="keio-quick-nav-head">
@@ -409,7 +412,26 @@ export function KeioLp({
               知りたい項目へすぐ移動できます
             </span>
           </div>
-          <div className="keio-quick-nav-grid">
+
+          <button
+            type="button"
+            className="keio-quick-nav-sp-toggle keio-tap-feedback"
+            aria-expanded={quickNavMobileOpen}
+            aria-controls="keio-quick-nav-grid"
+            onClick={() => setQuickNavMobileOpen((prev) => !prev)}
+          >
+            <span className="keio-quick-nav-sp-toggle-label">
+              知りたい項目へ移動する（全{UNIFIED_MENU_ITEMS.length}項目）
+            </span>
+            <span
+              className="keio-quick-nav-sp-toggle-pill"
+              aria-hidden="true"
+            >
+              {quickNavMobileOpen ? "閉じる −" : "開く ＋"}
+            </span>
+          </button>
+
+          <div id="keio-quick-nav-grid" className="keio-quick-nav-grid">
             {UNIFIED_MENU_ITEMS.map((item) => {
               const href = resolveUnifiedMenuHref(item, "home");
               const isPageLink = Boolean(item.href);
@@ -417,11 +439,12 @@ export function KeioLp({
                 <Link
                   key={item.id}
                   href={href}
-                  onClick={
-                    item.id === "keio-hqe"
-                      ? () => setHqeParentOpen(true)
-                      : undefined
-                  }
+                  onClick={() => {
+                    if (item.id === "keio-hqe") {
+                      setHqeParentOpen(true);
+                    }
+                    setQuickNavMobileOpen(false);
+                  }}
                   className={`keio-quick-nav-link keio-tap-feedback ${
                     item.accent ? "keio-quick-nav-link--accent" : ""
                   } ${item.highlight ? "keio-quick-nav-link--hqe" : ""}`}

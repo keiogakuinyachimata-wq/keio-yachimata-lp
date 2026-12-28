@@ -134,6 +134,10 @@ export default function AccessContactSection() {
             </strong>
             <span className="keio-channel-desc">
               スマートフォンからはタップですぐ発信できます。学習状況や送迎車についてもお気軽にご質問ください。
+              {/* [要確認：開校曜日・電話受付時間] 確定後に具体的な受付曜日・時間帯を追記（未確定のため推測記載せず） */}
+            </span>
+            <span className="keio-channel-night-note">
+              ※ 授業中などで電話に出られない場合は、24時間受付の公式LINEより一言お送りいただければ順次ご案内します。
             </span>
           </a>
 

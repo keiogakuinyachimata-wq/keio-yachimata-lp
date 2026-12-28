@@ -11024,8 +11024,75 @@ body.keio-lp-body {
 @media (prefers-reduced-motion: reduce) {
   .keio-persona-grade-btn,
   .keio-persona-goal-btn,
-  .keio-persona-action-link {
+  .keio-persona-action-link,
+  .keio-quick-nav-sp-toggle {
     transition: none;
+  }
+}
+
+/* =========================================================================
+   Phase 2（スマホ375px離脱対策）：Hero直下 9項目目次の軽量折りたたみ
+   - PC（769px〜）：常時 3列 1px 罫線表示
+   - スマホ（〜768px）：初期折りたたみ（44px以上タップ領域・余白/改行最適化）
+   ========================================================================= */
+
+.keio-quick-nav-sp-toggle {
+  display: none;
+}
+
+.keio-quick-nav-sp-toggle:focus-visible {
+  outline: 2px solid #16306e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .keio-quick-nav.keio-quick-nav--top {
+    margin: 0 0 56px;
+    padding-top: 8px;
+  }
+
+  .keio-quick-nav.keio-quick-nav--top .keio-quick-nav-head {
+    display: none;
+  }
+
+  .keio-quick-nav-sp-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background: #f2efe9;
+    border: 1px solid rgba(29, 29, 31, 0.14);
+    border-radius: 10px;
+    color: #1d1d1f;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.22s var(--keio-ease-editorial),
+      border-color 0.22s var(--keio-ease-editorial);
+  }
+
+  .keio-quick-nav-sp-toggle-label {
+    word-break: auto-phrase;
+  }
+
+  .keio-quick-nav-sp-toggle-pill {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #16306e;
+  }
+
+  .keio-quick-nav.keio-quick-nav--top .keio-quick-nav-grid {
+    display: none;
+    margin-top: 10px;
+  }
+
+  .keio-quick-nav.keio-quick-nav--top.is-mobile-open .keio-quick-nav-grid {
+    display: grid;
   }
 }
 

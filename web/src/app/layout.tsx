@@ -20,9 +20,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 const SITE_BASE_URL = "https://keio-hp-web--keio-hp.asia-east1.hosted.app";
 const SITE_TITLE =
-  "理系・文系総合進学塾 慶桜学院 | 四つ葉スパイラル学習カリキュラム";
+  "千葉県八街市の進学塾 慶桜学院（小・中・高）｜四つ葉スパイラル学習指導プログラム";
 const SITE_DESCRIPTION =
-  "八街市エリア対応の理系・文系総合進学塾 慶桜学院。系統学習・科学的探究・キャリア探究・自律学習の4つの学びを循環させる「四つ葉スパイラル学習カリキュラム」で、一般入試から総合型・学校推薦型選抜まで対応する確かな学力と自走する力を育てます。";
+  "千葉県八街市の小学生・中学生・高校生対応の理系・文系総合進学塾 慶桜学院。系統学習・科学的探究（HatsugaQuestEducation）・キャリア探究・自律学習を循環させる「四つ葉スパイラル学習指導プログラム」で、確かな基礎学力と自ら未来を選び取る力を育てます。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_BASE_URL),

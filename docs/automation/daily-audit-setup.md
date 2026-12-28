@@ -1,0 +1,166 @@
+---
+title: 毎日1回 自律HP監査＆教育市場インテリジェンス 自動実行セットアップ手順書（未有効化雛形）
+date: 2026-12-28
+status: draft_disabled
+schedule_default: "毎日 07:00 JST（0 7 * * *）"
+tags:
+  - keio-gakuin
+  - automation
+  - daily-audit
+  - safety-guardrails
+---
+
+# 毎日 1 回 自律 HP 監査＆教育市場インテリジェンス 自動実行セットアップ手順書
+
+> [!CAUTION] 重要：現在は「未有効化（雛形のみ）」状態です
+> 安全ルールに従い、本ドキュメントは **設定雛形と手順書のみ** であり、自動実行スケジューラは一切有効化していません。内容・ガードレールをご確認のうえ、オーナーご自身の判断でいずれか 1 つの方式を有効化してください。
+
+---
+
+## 1. 自動実行の絶対安全ルール（コード保護・外部情報取得ガードレール）
+
+どの実行方式を採用する場合でも、以下の制約を **実行プロンプトおよび監査チェックで必ず強制** すること。
+
+### A. 本番コード・Git 保護（絶対禁止事項）
+- `/web` 配下の本番ファイル（HTML / CSS / TSX / TS / 画像 / 設定等）の自動書き換えを **一切禁止** する。
+- `git commit`、`git push`、`firebase deploy` の自動実行を **一切禁止** する。
+- 自動実行の完了範囲は以下に厳格限定する：
+  1. `docs/obsidian/daily/YYYY-MM-DD_親子HP監査と教育市場インテリジェンス.md` の生成・保存
+  2. `docs/obsidian/03_親子12ペルソナUX継続改善ログ.md` の「未承認の改善バックログ」への優先度【高】項目の追記（重複整理）
+
+### B. 外部情報取得の絶対遵守ルール（合法性・安全性・サーバー配慮）
+| 項目 | 厳守ルール |
+| :--- | :--- |
+| **取得対象** | 一般公開されている検索結果・公式発表ページ・報道等の「外から閲覧可能な公開情報」のみ（文科省・千葉県教育委員会・大学入試センター・千葉大等国公立大・有名私大・教育市場） |
+| **対象外・禁止行為** | 認証/ログイン必須領域へのアクセス、非公開 URL/ディレクトリの推測・探索、ポート/脆弱性スキャン、`robots.txt` や利用規約で禁止されたクローリング・スクレイピング、AI 利用制限ソースの収集 |
+| **レート制限・負荷配慮** | 1 日 1 回実行。1 回の実行あたり公開検索クエリ上限 **最大 6 本まで**（原則 4 本以内）。公式検索・要約経由を基本とし、特定サイトへ直接連続リクエストを送らない（やむを得ず単発参照する場合も 1 サイト 1 リクエスト以内・間隔 5 秒以上） |
+| **著作権・事実性** | 全文転載禁止（独自要約のみ）。全項目に **出典（組織名・URL）・確認日（YYYY-MM-DD）・ステータス（確定／報道・二次要約／要確認）** を明記。推測・捏造を禁止し、不明点は必ず「要確認」と記載 |
+
+### C. 実行後の監査チェックリスト（毎月・または随時確認）
+- [ ] `git status -s web/` が常に空（自動実行で `/web` が 1 バイトも変更されていないこと）
+- [ ] `docs/obsidian/daily/` のレポートに出典・確認日・不確実性ラベルが漏れなく付いていること
+- [ ] 検索クエリ数が上限（6 本/日）以内であり、禁止対象ソースが含まれていないこと
+- [ ] 昇格されたバックログが重複肥大化せず、オーナーが朝 1 分で採否判断できる粒度になっていること
+
+---
+
+## 2. 共通実行プロンプト（両スキル順次起動テンプレート）
+
+以下の指示文を、使用する自動実行ランナーへそのまま設定する（`YYYY-MM-DD` は実行日の日本時間）。
+
+```text
+【日次自律監査・分析タスク（本番コード変更厳禁）】
+対象ワークスペース：/Users/k.o/慶桜学院HP作成
+
+以下の2つの専門スキルを順次読み込み、安全ルールと外部情報取得ルールを厳守して実行してください。
+1. `.agents/skills/daily-parent-student-critic/SKILL.md`
+   - 現行HPコード（web/src/）と前日レポートを読み取り、12ペルソナ視点の忖度なし批判レビュー（(a)〜(e)）を作成。
+2. `.agents/skills/edu-policy-market-intelligence/SKILL.md`
+   - 公開検索要約経由（最大4〜6クエリ以内・直接スクレイピング禁止）で文科省・千葉県教委・大学入試センター・千葉大等国公立/有名私大・教育市場の最新公開動向を分析（(a)〜(c)、出典・確認日・不確実性ラベル必須）。
+
+【出力先（これ以外のファイルは絶対に変更しない）】
+- `docs/obsidian/daily/YYYY-MM-DD_親子HP監査と教育市場インテリジェンス.md`（新規作成）
+- `docs/obsidian/03_親子12ペルソナUX継続改善ログ.md`（優先度【高】の未承認バックログのみ追記・重複整理）
+
+【絶対禁止】
+- `/web` 配下の変更、`git commit`、`git push`、本番デプロイは一切実行しないこと。
+```
+
+---
+
+## 3. 自動実行方式の選択と設定雛形（3パターン・すべて未有効化）
+
+### 方式 A（推奨・最も安全）：Antigravity の定期実行（`/schedule` または `/automation`）
+Antigravity 内で毎日 07:00 JST に上記共通プロンプトを自律実行する方式。追加の認証管理やサーバー設定が不要で、検索ツールとローカル Obsidian フォルダへ直接安全に保存できます。
+
+- **有効化手順（オーナー操作）**:
+  1. Antigravity チャットで `/schedule` または `/automation` を実行
+  2. スケジュールに **`0 7 * * *`（Asia/Tokyo：毎日朝 7:00）** を指定
+  3. 実行内容に上記「2. 共通実行プロンプト」を貼り付けて登録（`IsDaemon` 有効化はオーナー承認時に選択）
+
+---
+
+### 方式 B：macOS `launchd`（ローカル Mac 定期起動雛形）
+ローカル Mac が起動している毎朝 07:00 に CLI 経由で安全実行する雛形です（`launchctl load` するまで動作しません）。
+
+1. **配置予定先**: `~/Library/LaunchAgents/com.keiogakuin.daily-audit.plist`（**未配置**）
+2. **設定ファイル雛形**:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.keiogakuin.daily-audit</string>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/k.o/慶桜学院HP作成</string>
+
+  <!-- ご利用の AI CLI コマンド（例: agy 等）に合わせて引数を確定してから有効化 -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-lc</string>
+    <string>echo "Dry-run: replace with approved agent CLI command reading docs/automation/daily-audit-setup.md"</string>
+  </array>
+
+  <!-- 毎日 07:00（ローカル時刻 Asia/Tokyo）に1回実行 -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/keio-daily-audit.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/keio-daily-audit.err.log</string>
+</dict>
+</plist>
+```
+
+3. **有効化／停止コマンド（オーナーが内容確認後に手動実行）**:
+   - 有効化：`launchctl load -w ~/Library/LaunchAgents/com.keiogakuin.daily-audit.plist`
+   - 停止：`launchctl unload -w ~/Library/LaunchAgents/com.keiogakuin.daily-audit.plist`
+
+---
+
+### 方式 C：GitHub Actions（クラウド定期実行雛形・Private リポジトリ向け）
+PC の電源状態に依存せずクラウド上で毎日 07:00 JST（= `22:00 UTC` 前日）に実行し、**`permissions: contents: read` の読み取り専用権限のまま、生成レポートを GitHub Actions Artifact（ZIP）として保存するだけ** の安全設計です（`git commit`・`git push`・ブランチ作成は一切行いません）。
+
+- **配置予定先**: `.github/workflows/daily-audit.yml`（**未配置**）
+- **設定ファイル雛形**:
+
+```yaml
+name: Daily HP Audit & Edu Market Intelligence (Read-Only Draft)
+
+on:
+  # 毎日 07:00 JST (= 22:00 UTC)
+  schedule:
+    - cron: "0 22 * * *"
+  # オーナーの手動テスト実行用
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Guardrail check (verify /web is read-only)
+        run: |
+          echo "Daily audit runner placeholder."
+          echo "Configure approved AI CLI + secret API key and write ONLY to docs/obsidian/daily/."
+          echo "NEVER modify /web or push directly to main."
+```
+
+> [!tip] おすすめの始め方
+> まずは **方式 A（Antigravity `/automation` または `/schedule`）** で 1 週間試し、毎朝 Obsidian の `docs/obsidian/daily/` に届くレポートの粒度を確認してから、必要に応じて方式 B/C を検討するのが最も安全で手軽です。
