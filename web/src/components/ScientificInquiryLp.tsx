@@ -14,6 +14,7 @@ import {
 } from "@/data/inquiryLpData";
 import { AdmissionsSugorokuRoadmap } from "@/components/AdmissionsSugorokuRoadmap";
 import { FloatingNavControls } from "@/components/FloatingNavControls";
+import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import {
   UNIFIED_MENU_ITEMS,
   resolveUnifiedMenuHref,
@@ -453,6 +454,10 @@ export default function ScientificInquiryLp() {
         </section>
 
         {/* 3. Inquiry Accordion：4大テーマのアコーディオン（初期折りたたみ＋一括開閉・URLハッシュ対応） */}
+        <SectionErrorBoundary
+          sectionName="科学的探究（HQE Jr. / Sr.）詳細"
+          fallbackId="inq-details"
+        >
         <section
           id="inq-details"
           className="keio-inq-section"
@@ -858,6 +863,7 @@ export default function ScientificInquiryLp() {
             </article>
           </div>
         </section>
+        </SectionErrorBoundary>
 
         {/* 4. FAQ セクション */}
         <section

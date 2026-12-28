@@ -98,6 +98,16 @@ export function FloatingNavControls({
     setMenuOpen(false);
   };
 
+  /** 同一ページ内アンカー押下時に即時可視化＆HQE展開イベントを通知して確実に移動 */
+  const handleInPageJump = (targetId: string) => {
+    setMenuOpen(false);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("keio:nav-jump", { detail: { id: targetId } })
+      );
+    }
+  };
+
   const activeLabel =
     UNIFIED_MENU_ITEMS.find((item) => item.id === activeId)?.label ?? "トップ";
 
@@ -122,20 +132,35 @@ export function FloatingNavControls({
               {UNIFIED_MENU_ITEMS.map((item) => {
                 const isCurrent = item.id === activeId;
                 const href = resolveUnifiedMenuHref(item, currentPage);
+                const isHashOnly = href.startsWith("#");
+                const linkClass = `keio-fab-link ${isCurrent ? "is-current" : ""} ${
+                  item.accent ? "is-accent" : ""
+                }`;
                 return (
                   <li key={item.id}>
-                    <Link
-                      href={href}
-                      className={`keio-fab-link ${isCurrent ? "is-current" : ""} ${
-                        item.accent ? "is-accent" : ""
-                      }`}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <span>{item.label}</span>
-                      <span className="keio-fab-arrow" aria-hidden="true">
-                        →
-                      </span>
-                    </Link>
+                    {isHashOnly ? (
+                      <a
+                        href={href}
+                        className={linkClass}
+                        onClick={() => handleInPageJump(item.id)}
+                      >
+                        <span>{item.label}</span>
+                        <span className="keio-fab-arrow" aria-hidden="true">
+                          →
+                        </span>
+                      </a>
+                    ) : (
+                      <Link
+                        href={href}
+                        className={linkClass}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        <span>{item.label}</span>
+                        <span className="keio-fab-arrow" aria-hidden="true">
+                          →
+                        </span>
+                      </Link>
+                    )}
                   </li>
                 );
               })}
@@ -169,36 +194,83 @@ export function FloatingNavControls({
         className="keio-sp-bottom-bar"
         aria-label="スマホ下部クイックナビゲーション"
       >
-        <Link href={`${spPrefix}#keio-tuition`} className="keio-sp-bottom-btn">
-          <span className="keio-sp-bottom-sub" aria-hidden="true">
-            ¥
-          </span>
-          <span>料金・コース</span>
-        </Link>
-        <Link href={`${spPrefix}#keio-notices`} className="keio-sp-bottom-btn">
-          <span className="keio-sp-bottom-sub" aria-hidden="true">
-            知
-          </span>
-          <span>お知らせ</span>
-        </Link>
-        <Link
-          href={`${spPrefix}#keio-exam-calendar`}
-          className="keio-sp-bottom-btn"
-        >
-          <span className="keio-sp-bottom-sub" aria-hidden="true">
-            時
-          </span>
-          <span>時間帯・日程</span>
-        </Link>
-        <Link
-          href={`${spPrefix}#keio-contact-channels`}
-          className="keio-sp-bottom-btn keio-sp-bottom-btn--cta"
-        >
-          <span className="keio-sp-bottom-sub" aria-hidden="true">
-            ✉
-          </span>
-          <span>体験・相談</span>
-        </Link>
+        {currentPage === "home" ? (
+          <>
+            <a
+              href="#keio-tuition"
+              className="keio-sp-bottom-btn"
+              onClick={() => handleInPageJump("keio-tuition")}
+            >
+              <span className="keio-sp-bottom-sub" aria-hidden="true">
+                ¥
+              </span>
+              <span>料金・コース</span>
+            </a>
+            <a
+              href="#keio-notices"
+              className="keio-sp-bottom-btn"
+              onClick={() => handleInPageJump("keio-notices")}
+            >
+              <span className="keio-sp-bottom-sub" aria-hidden="true">
+                知
+              </span>
+              <span>お知らせ</span>
+            </a>
+            <a
+              href="#keio-exam-calendar"
+              className="keio-sp-bottom-btn"
+              onClick={() => handleInPageJump("keio-exam-calendar")}
+            >
+              <span className="keio-sp-bottom-sub" aria-hidden="true">
+                時
+              </span>
+              <span>時間帯・日程</span>
+            </a>
+            <a
+              href="#keio-contact-channels"
+              className="keio-sp-bottom-btn keio-sp-bottom-btn--cta"
+              onClick={() => handleInPageJump("keio-contact-channels")}
+            >
+              <span className="keio-sp-bottom-sub" aria-hidden="true">
+                ✉
+              </span>
+              <span>体験・相談</span>
+            </a>
+          </>
+        ) : (
+          <>
+            <Link href={`${spPrefix}#keio-tuition`} className="keio-sp-bottom-btn">
+              <span className="keio-sp-bottom-sub" aria-hidden="true">
+                ¥
+              </span>
+              <span>料金・コース</span>
+            </Link>
+            <Link href={`${spPrefix}#keio-notices`} className="keio-sp-bottom-btn">
+              <span className="keio-sp-bottom-sub" aria-hidden="true">
+                知
+              </span>
+              <span>お知らせ</span>
+            </Link>
+            <Link
+              href={`${spPrefix}#keio-exam-calendar`}
+              className="keio-sp-bottom-btn"
+            >
+              <span className="keio-sp-bottom-sub" aria-hidden="true">
+                時
+              </span>
+              <span>時間帯・日程</span>
+            </Link>
+            <Link
+              href={`${spPrefix}#keio-contact-channels`}
+              className="keio-sp-bottom-btn keio-sp-bottom-btn--cta"
+            >
+              <span className="keio-sp-bottom-sub" aria-hidden="true">
+                ✉
+              </span>
+              <span>体験・相談</span>
+            </Link>
+          </>
+        )}
       </nav>
     </>
   );

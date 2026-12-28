@@ -1942,7 +1942,9 @@ body.keio-lp-body {
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.keio-reveal.is-visible {
+.keio-reveal.is-visible,
+.keio-reveal:target,
+.keio-reveal:has(:target) {
   opacity: 1;
   transform: translateY(0);
 }
@@ -9943,7 +9945,9 @@ body.keio-lp-body {
     transform 0.65s var(--keio-ease-editorial);
 }
 
-.keio-reveal.is-visible {
+.keio-reveal.is-visible,
+.keio-reveal:target,
+.keio-reveal:has(:target) {
   opacity: 1;
   transform: translateY(0);
 }

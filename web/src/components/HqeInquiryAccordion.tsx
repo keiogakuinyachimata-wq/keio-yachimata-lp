@@ -657,9 +657,9 @@ export function HqeInquiryAccordion({
       >
         <div className="keio-inq-modal-inner">
           <div className="keio-inq-modal-header">
-            <h1 id={modalTitleId} className="keio-inq-modal-title">
-              四つ葉スパイラル学習カリキュラム図解（拡大表示）
-            </h1>
+            <h2 id={modalTitleId} className="keio-inq-modal-title">
+              四つ葉スパイラル学習指導プログラム図解（拡大表示）
+            </h2>
             <button
               type="button"
               onClick={handleCloseSpiralModal}

@@ -20,6 +20,7 @@ import { HqeInquiryAccordion } from "@/components/HqeInquiryAccordion";
 import { MEDIA_ASSETS, VIDEO_ASSETS } from "@/config/mediaAssets";
 import { SITE_LINKS, resolveSafeHref } from "@/config/siteLinks";
 import { RevealSection } from "@/components/RevealSection";
+import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { YouTubeIntroSection } from "@/components/YouTubeIntroSection";
 import { NoticesBulletinSection } from "@/components/NoticesBulletinSection";
 import { ExamCalendarSection } from "@/components/ExamCalendarSection";
@@ -73,25 +74,76 @@ export function KeioLp({
     }
   }, [copyrightYear]);
 
-  // HQE関連ハッシュ（#keio-hqe / #hqe-jr / #hqe-sr / #yotsuba-spiral / #hqe-why）で親アコーディオンを自動展開
+  // HQE関連ハッシュ（#keio-hqe / #hqe-jr / #hqe-sr / #yotsuba-spiral / #hqe-why）またはメニュー遷移イベントで親アコーディオンを自動展開
   useEffect(() => {
+    const isHqeTarget = (target: string) =>
+      target === "keio-hqe" ||
+      target === "hqe-jr" ||
+      target === "hqe-sr" ||
+      target === "yotsuba-spiral" ||
+      target === "hqe-why" ||
+      target === "research-terms";
+
     const syncHqeHash = () => {
       const hash = window.location.hash.replace(/^#/, "");
-      if (
-        hash === "keio-hqe" ||
-        hash === "hqe-jr" ||
-        hash === "hqe-sr" ||
-        hash === "yotsuba-spiral" ||
-        hash === "hqe-why" ||
-        hash === "research-terms"
-      ) {
+      if (isHqeTarget(hash)) {
         setHqeParentOpen(true);
       }
     };
+
+    const handleNavJumpEvent = (event: Event) => {
+      const targetId = (event as CustomEvent<{ id?: string }>).detail?.id;
+      if (targetId && isHqeTarget(targetId)) {
+        setHqeParentOpen(true);
+      }
+    };
+
     syncHqeHash();
     window.addEventListener("hashchange", syncHqeHash);
-    return () => window.removeEventListener("hashchange", syncHqeHash);
+    window.addEventListener("keio:nav-jump", handleNavJumpEvent);
+    return () => {
+      window.removeEventListener("hashchange", syncHqeHash);
+      window.removeEventListener("keio:nav-jump", handleNavJumpEvent);
+    };
   }, []);
+
+  /** ページ内メニュー・ボタン押下時に全セクションの可視化と必要に応じたHQE展開を通知 */
+  const handleSectionJump = (targetId: string) => {
+    if (
+      targetId === "keio-hqe" ||
+      targetId === "hqe-jr" ||
+      targetId === "hqe-sr" ||
+      targetId === "yotsuba-spiral" ||
+      targetId === "hqe-why"
+    ) {
+      setHqeParentOpen(true);
+    }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("keio:nav-jump", { detail: { id: targetId } })
+      );
+    }
+  };
+
+  /** コースカード等からHQE子項目（hqe-jr / hqe-sr）を確実に開いて移動 */
+  const handleJumpToHqeChild = (childId: "hqe-jr" | "hqe-sr") => {
+    setHqeParentOpen(true);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("keio:nav-jump", { detail: { id: childId } })
+      );
+      window.history.replaceState(null, "", `#${childId}`);
+      window.dispatchEvent(new Event("hashchange"));
+      window.setTimeout(() => {
+        const el =
+          document.getElementById(childId) ||
+          document.getElementById("keio-hqe");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 120);
+    }
+  };
 
   // prefers-reduced-motion 検知（有効時は塾長動画を静止画ポスターへフォールバック）
   useEffect(() => {
@@ -206,22 +258,35 @@ export function KeioLp({
             <a
               href="#keio-hqe"
               className="keio-header-nav-link"
-              onClick={() => setHqeParentOpen(true)}
+              onClick={() => handleSectionJump("keio-hqe")}
             >
               HQE Jr./Sr.
             </a>
-            <a href="#keio-tuition" className="keio-header-nav-link">
+            <a
+              href="#keio-tuition"
+              className="keio-header-nav-link"
+              onClick={() => handleSectionJump("keio-tuition")}
+            >
               料金・コース
             </a>
-            <a href="#keio-exam-calendar" className="keio-header-nav-link">
+            <a
+              href="#keio-exam-calendar"
+              className="keio-header-nav-link"
+              onClick={() => handleSectionJump("keio-exam-calendar")}
+            >
               時間帯・日程
             </a>
-            <a href="#keio-notices" className="keio-header-nav-link">
+            <a
+              href="#keio-notices"
+              className="keio-header-nav-link"
+              onClick={() => handleSectionJump("keio-notices")}
+            >
               お知らせ
             </a>
             <a
               href="#keio-access"
               className="keio-header-nav-link keio-header-nav-link--cta"
+              onClick={() => handleSectionJump("keio-access")}
             >
               体験・相談
             </a>
@@ -327,6 +392,12 @@ export function KeioLp({
                   rel={
                     primaryCtaLink.isExternal ? "noopener noreferrer" : undefined
                   }
+                  onClick={
+                    primaryCtaLink.href.startsWith("#")
+                      ? () =>
+                          handleSectionJump(primaryCtaLink.href.replace(/^#/, ""))
+                      : undefined
+                  }
                   data-section="flow"
                 >
                   体験・相談の流れを見る
@@ -429,25 +500,36 @@ export function KeioLp({
             {UNIFIED_MENU_ITEMS.map((item) => {
               const href = resolveUnifiedMenuHref(item, "home");
               const isPageLink = Boolean(item.href);
-              return (
+              const linkClass = `keio-quick-nav-link keio-tap-feedback ${
+                item.accent ? "keio-quick-nav-link--accent" : ""
+              } ${item.highlight ? "keio-quick-nav-link--hqe" : ""}`;
+              return isPageLink ? (
                 <Link
                   key={item.id}
                   href={href}
-                  onClick={() => {
-                    if (item.id === "keio-hqe") {
-                      setHqeParentOpen(true);
-                    }
-                    setQuickNavMobileOpen(false);
-                  }}
-                  className={`keio-quick-nav-link keio-tap-feedback ${
-                    item.accent ? "keio-quick-nav-link--accent" : ""
-                  } ${item.highlight ? "keio-quick-nav-link--hqe" : ""}`}
+                  onClick={() => setQuickNavMobileOpen(false)}
+                  className={linkClass}
                 >
                   <span>{item.label}</span>
                   <span className="keio-quick-nav-arrow" aria-hidden="true">
-                    {isPageLink ? "→" : "↓"}
+                    →
                   </span>
                 </Link>
+              ) : (
+                <a
+                  key={item.id}
+                  href={href}
+                  onClick={() => {
+                    handleSectionJump(item.id);
+                    setQuickNavMobileOpen(false);
+                  }}
+                  className={linkClass}
+                >
+                  <span>{item.label}</span>
+                  <span className="keio-quick-nav-arrow" aria-hidden="true">
+                    ↓
+                  </span>
+                </a>
               );
             })}
           </div>
@@ -548,7 +630,11 @@ export function KeioLp({
         </section>
 
         {/* 4. 教育理念と「四つ葉スパイラル学習指導プログラム（4つの葉）」統合セクション */}
-        <RevealSection id="keio-spiral" className="keio-spiral-banner" delayMs={20}>
+        <SectionErrorBoundary
+          sectionName="四つ葉スパイラル学習指導プログラム・科学的探究（HQE）"
+          fallbackId="keio-spiral"
+        >
+        <RevealSection id="keio-spiral" className="keio-spiral-banner" immediate>
           <div className="keio-spiral-intro">
             <span className="keio-section-eyebrow">
               YOTSUBA SPIRAL PROGRAM｜慶桜学院の教育理念と四つ葉スパイラル学習指導プログラム
@@ -716,8 +802,11 @@ export function KeioLp({
                 <a
                   href={activePersonaGuide.actionHref}
                   onClick={
-                    activePersonaGuide.actionHref === "#keio-hqe"
-                      ? () => setHqeParentOpen(true)
+                    activePersonaGuide.actionHref.startsWith("#")
+                      ? () =>
+                          handleSectionJump(
+                            activePersonaGuide.actionHref.replace(/^#/, "")
+                          )
                       : undefined
                   }
                   className="keio-persona-action-link keio-tap-feedback"
@@ -1169,18 +1258,21 @@ export function KeioLp({
               <div className="keio-policy-next-steps">
                 <a
                   href="#keio-tuition"
+                  onClick={() => handleSectionJump("keio-tuition")}
                   className="keio-policy-step-link keio-tap-feedback"
                 >
                   料金を見る
                 </a>
                 <a
                   href="#keio-exam-calendar"
+                  onClick={() => handleSectionJump("keio-exam-calendar")}
                   className="keio-policy-step-link keio-tap-feedback"
                 >
                   テスト日程を見る
                 </a>
                 <a
                   href="#keio-access"
+                  onClick={() => handleSectionJump("keio-access")}
                   className="keio-policy-step-link keio-policy-step-link--accent keio-tap-feedback"
                 >
                   体験・相談の日程を確認 →
@@ -1189,8 +1281,13 @@ export function KeioLp({
             </div>
           </details>
         </RevealSection>
+        </SectionErrorBoundary>
 
         {/* 3. Grade Cards（幼児・小学生 HQE Jr. ／ 中学生 ／ 高校生・既卒 HQE Sr. の3カード） */}
+        <SectionErrorBoundary
+          sectionName="学年別コース・指導"
+          fallbackId="keio-courses"
+        >
         <RevealSection
           id="keio-courses"
           className="keio-lp-section"
@@ -1242,8 +1339,11 @@ export function KeioLp({
                   <div className="keio-course-links">
                     {isElem && (
                       <a
-                        href="#hqe-jr"
-                        onClick={() => setHqeParentOpen(true)}
+                        href="#keio-hqe"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleJumpToHqeChild("hqe-jr");
+                        }}
                         className="keio-course-link keio-course-link--primary keio-tap-feedback"
                       >
                         HQE Jr.（小・中学生探究）を見る →
@@ -1252,6 +1352,7 @@ export function KeioLp({
                     {isJuniorHigh && (
                       <a
                         href="#keio-exam-calendar"
+                        onClick={() => handleSectionJump("keio-exam-calendar")}
                         className="keio-course-link keio-course-link--primary keio-tap-feedback"
                       >
                         八街4中のテスト対策日程を見る →
@@ -1259,8 +1360,11 @@ export function KeioLp({
                     )}
                     {isHigh && (
                       <a
-                        href="#hqe-sr"
-                        onClick={() => setHqeParentOpen(true)}
+                        href="#keio-hqe"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleJumpToHqeChild("hqe-sr");
+                        }}
                         className="keio-course-link keio-course-link--primary keio-tap-feedback"
                       >
                         HQE Sr.（高校・既卒探究）を見る →
@@ -1268,6 +1372,7 @@ export function KeioLp({
                     )}
                     <a
                       href="#keio-tuition"
+                      onClick={() => handleSectionJump("keio-tuition")}
                       className="keio-course-link keio-tap-feedback"
                     >
                       月謝一覧を見る →
@@ -1278,8 +1383,13 @@ export function KeioLp({
             })}
           </div>
         </RevealSection>
+        </SectionErrorBoundary>
 
         {/* 4. University Admissions：「一般選抜」と「総合型・推薦」の二刀流2カラム比較 ＋ 高1→高2→高3ロードマップ */}
+        <SectionErrorBoundary
+          sectionName="大学入試「二刀流」方針"
+          fallbackId="keio-admissions"
+        >
         <RevealSection
           id="keio-admissions"
           className="keio-lp-section"
@@ -1324,18 +1434,33 @@ export function KeioLp({
 
           <AdmissionsSugorokuRoadmap headingLevel="h3" />
         </RevealSection>
+        </SectionErrorBoundary>
 
         {/* 信頼の学習塾認証AAA・3つの指導形態・特別講座・志望校ターゲット・5大サポート・合格体験談 */}
-        <SchoolStrengthsSection />
+        <SectionErrorBoundary
+          sectionName="指導形態・サポート・合格体験談"
+          fallbackId="keio-voices"
+        >
+          <SchoolStrengthsSection />
+        </SectionErrorBoundary>
 
         {/* 授業料一覧・スカラシップ制度・HP限定3大特典 */}
-        <TuitionSection />
+        <SectionErrorBoundary sectionName="授業料一覧" fallbackId="keio-tuition">
+          <TuitionSection />
+        </SectionErrorBoundary>
 
         {/* 慶桜学院からのお知らせ掲示板（模試・季節講習・英検/数検・キャリアセミナー等） */}
-        <NoticesBulletinSection />
+        <SectionErrorBoundary sectionName="お知らせ掲示板" fallbackId="keio-notices">
+          <NoticesBulletinSection />
+        </SectionErrorBoundary>
 
         {/* 定期テスト・実力テスト・模試カレンダー */}
-        <ExamCalendarSection initialTodayJstKey={initialTodayJstKey} />
+        <SectionErrorBoundary
+          sectionName="テスト・入試日程カレンダー"
+          fallbackId="keio-exam-calendar"
+        >
+          <ExamCalendarSection initialTodayJstKey={initialTodayJstKey} />
+        </SectionErrorBoundary>
 
         {/* 体験・入塾までの流れ（体験生用アカウント連携） */}
         <RevealSection id="keio-flow" className="keio-lp-section" delayMs={50}>
@@ -1435,10 +1560,17 @@ export function KeioLp({
         </RevealSection>
 
         {/* 公式 YouTube 紹介動画セクション（公開動画を自動検出） */}
-        <YouTubeIntroSection latestVideo={latestVideo} />
+        <SectionErrorBoundary sectionName="公式YouTube紹介動画" fallbackId="keio-video">
+          <YouTubeIntroSection latestVideo={latestVideo} />
+        </SectionErrorBoundary>
 
         {/* 教室アクセス・お問い合わせ（公式LINE / 電話 / メール）・講師募集 */}
-        <AccessContactSection />
+        <SectionErrorBoundary
+          sectionName="アクセス・お問い合わせ"
+          fallbackId="keio-access"
+        >
+          <AccessContactSection />
+        </SectionErrorBoundary>
 
         {/* 下部アクション導線 */}
         <RevealSection className="keio-bottom-cta" delayMs={80}>
