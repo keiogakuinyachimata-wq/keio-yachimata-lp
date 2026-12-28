@@ -265,18 +265,14 @@ export function KeioLp({
                 「自分の頭で考える力」を一生モノにする塾。
               </h1>
 
-              <p className="keio-fv-annotation">
-                AIや暗記に頼らず、テスト本番でも初見問題でも立て直せる力のこと
-              </p>
-
               <p className="keio-fv-subcopy">
                 答えを急がない。ごまかさない。気合いや勘に頼らない。
               </p>
 
               <p id="lp-hero-sub" className="keio-fv-sub">
                 {audience === "student"
-                  ? "丸暗記ではなく「概念」から理解する系統学習と、本物の問いを深める探究学習を循環させる四つ葉スパイラル。講師が隣で伴走し、自分の手で解ける実力を育てます。"
-                  : "小・中・高の税込授業料を全公開。評定平均・基礎学力と探究・進路設計の「二刀流」で、お子さまの将来の選択肢を守り抜きます。無料送迎車・毎日開放自習室完備。"}
+                  ? "AIや丸暗記に頼らず、テスト本番でも初見問題でも立て直せる力へ。小中高一貫の系統学習と本物の問いを深める探究学習を循環させ、講師が隣で自力再現まで伴走します。"
+                  : "小・中・高の税込授業料を全公開。小中高一貫の系統学習（科学的学習法×GPDCA）と探究・進路設計の「二刀流」で、お子さまの将来の選択肢を守り抜きます。無料送迎車・毎日開放自習室完備。"}
               </p>
 
               {/* 二者導線クイック切替（生徒向け／保護者向け） */}
@@ -553,62 +549,116 @@ export function KeioLp({
             </div>
           </div>
 
-          {/* 系統学習 × 探究学習 × GPDCA の論理構造図解（脱・精神論の仕組み化） */}
+          {/* 導き手としての「系統学習」を構成する3つの特徴（論理図解：GPDCAは問題解決型学習指導に統合） */}
           <div
-            className="keio-method-triad"
+            className="keio-systematic-arch"
             role="region"
-            aria-label="系統学習・探究学習・GPDCAの論理構造"
+            aria-labelledby="keio-systematic-arch-title"
           >
-            <div className="keio-method-triad-head">
-              <span className="keio-method-triad-eyebrow">
-                LEARNING ARCHITECTURE｜学びが定着する3つの仕組み
+            <div className="keio-systematic-arch-parent">
+              <span className="keio-systematic-arch-eyebrow">
+                SYSTEMATIC LEARNING｜導き手としての「系統学習」
               </span>
-              <p className="keio-method-triad-lead">
-                気合や根性ではなく、「基礎を固める系統学習」「調べ学習で終わらせない探究学習」「毎日回すGPDCA」の3つを連動させて自走力を育てます。
+              <h3
+                id="keio-systematic-arch-title"
+                className="keio-systematic-arch-title"
+              >
+                「系統学習」を支える 3 つの特徴
+              </h3>
+              <p className="keio-systematic-arch-lead">
+                慶桜学院の系統学習は、気合や暗記に頼らず「小中高一貫のつながり」「脳科学・認知科学の学習法」「GPDCAサイクルを内包した問題解決型指導」の 3 つを一体で運用することで、確かな学力と自力再現力を育てます。
               </p>
             </div>
-            <ol className="keio-method-triad-grid">
-              <li className="keio-method-triad-item">
-                <div className="keio-method-triad-top">
-                  <span className="keio-method-triad-num" aria-hidden="true">
+
+            <div className="keio-systematic-connector" aria-hidden="true">
+              <span className="keio-systematic-connector-line" />
+              <span className="keio-systematic-connector-label">
+                系統学習を構成する 3 つの柱
+              </span>
+              <span className="keio-systematic-connector-line" />
+            </div>
+
+            <ol className="keio-systematic-bento">
+              <li className="keio-systematic-item keio-systematic-item--lead">
+                <div className="keio-systematic-item-top">
+                  <span className="keio-systematic-item-num" aria-hidden="true">
                     01
                   </span>
-                  <span className="keio-method-triad-kicker">
-                    SYSTEMATIC｜基礎の構築
+                  <span className="keio-systematic-item-kicker">
+                    CONSISTENT CURRICULUM｜学びの地図
                   </span>
                 </div>
-                <h3 className="keio-method-triad-title">系統学習</h3>
-                <p className="keio-method-triad-body">
-                  丸暗記ではなく「なぜそうなるか」の概念から理解し、類題をヒントなしで解き直す<strong>自力再現</strong>まで確認します。
+                <h4 className="keio-systematic-item-title">
+                  小中高一貫カリキュラム
+                </h4>
+                <p className="keio-systematic-item-body">
+                  小中高の学習内容を<strong>概念の繋がり</strong>でシームレスに接続した、学習者にとって学びやすい学習指導計画。学年ごとの分断をなくし、既習知識と新しい単元を論理的に結びつけます。
                 </p>
               </li>
-              <li className="keio-method-triad-item">
-                <div className="keio-method-triad-top">
-                  <span className="keio-method-triad-num" aria-hidden="true">
+
+              <li className="keio-systematic-item">
+                <div className="keio-systematic-item-top">
+                  <span className="keio-systematic-item-num" aria-hidden="true">
                     02
                   </span>
-                  <span className="keio-method-triad-kicker">
-                    INQUIRY｜調べ学習の先へ
+                  <span className="keio-systematic-item-kicker">
+                    EVIDENCE-BASED METHOD｜定着の仕組み
                   </span>
                 </div>
-                <h3 className="keio-method-triad-title">探究学習（HQE）</h3>
-                <p className="keio-method-triad-body">
-                  単なる検索・調べ学習で止めず、<strong>問い → 仮説 → 実験・データ検証 → 言語化</strong>の筋道で思考力を鍛えます。
+                <h4 className="keio-systematic-item-title">科学的学習法</h4>
+                <p className="keio-systematic-item-body">
+                  脳科学や認知科学に基づく学習法を実践。<strong>検索学習</strong>（思い出す練習）や<strong>分散学習</strong>（適切な間隔での反復）などを、日々の授業・演習・テスト対策の具体的な指導の形に落とし込んで実践します。
                 </p>
+                <div
+                  className="keio-systematic-subtags"
+                  aria-label="実践する科学的学習法の例"
+                >
+                  <span>検索学習（Retrieval）</span>
+                  <span>分散学習（Spaced）</span>
+                  <span>自力再現確認</span>
+                </div>
               </li>
-              <li className="keio-method-triad-item">
-                <div className="keio-method-triad-top">
-                  <span className="keio-method-triad-num" aria-hidden="true">
+
+              <li className="keio-systematic-item">
+                <div className="keio-systematic-item-top">
+                  <span className="keio-systematic-item-num" aria-hidden="true">
                     03
                   </span>
-                  <span className="keio-method-triad-kicker">
-                    GPDCA｜自律学習サイクル
+                  <span className="keio-systematic-item-kicker">
+                    PROBLEM-SOLVING × GPDCA｜改善の循環
                   </span>
                 </div>
-                <h3 className="keio-method-triad-title">GPDCA 運用</h3>
-                <p className="keio-method-triad-body">
-                  <strong>目標（G）→ 計画（P）→ 実行（D）→ 確認（C）→ 改善（A）</strong>を毎回のノート・ワーク・自習習慣に落とし込みます。
+                <h4 className="keio-systematic-item-title">
+                  問題解決型学習指導
+                </h4>
+                <p className="keio-systematic-item-body">
+                  <strong>GPDCAサイクル</strong>で常に一人ひとりの認知特性と学力を測定しつつ、学習計画と指導法を点検し、志望校合格に向けて改善し続ける指導を行います。
                 </p>
+                <ol
+                  className="keio-gpdca-strip"
+                  aria-label="問題解決型学習指導に内包されるGPDCAサイクル"
+                >
+                  <li>
+                    <strong>G</strong>
+                    <span>目標</span>
+                  </li>
+                  <li>
+                    <strong>P</strong>
+                    <span>計画</span>
+                  </li>
+                  <li>
+                    <strong>D</strong>
+                    <span>実践</span>
+                  </li>
+                  <li>
+                    <strong>C</strong>
+                    <span>測定・点検</span>
+                  </li>
+                  <li>
+                    <strong>A</strong>
+                    <span>改善</span>
+                  </li>
+                </ol>
               </li>
             </ol>
           </div>

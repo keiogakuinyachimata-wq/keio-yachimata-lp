@@ -10316,76 +10316,108 @@ body.keio-lp-body {
   color: rgba(22, 48, 110, 0.45);
 }
 
-/* 新規：系統学習 × 探究学習 × GPDCA の論理図解ブロック */
-.keio-method-triad {
-  margin: 0 0 40px;
-  padding: clamp(28px, 4vw, 44px);
+/* 導き手としての「系統学習」を構成する3つの特徴（非対称 Bento ＋ 論理図解） */
+.keio-systematic-arch {
+  margin: 0 0 44px;
+  padding: clamp(28px, 4.5vw, 48px);
   background: #f2efe9;
-  border: 1px solid rgba(29, 29, 31, 0.1);
-  border-radius: 14px;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 16px;
 }
 
-.keio-method-triad-head {
-  margin-bottom: 24px;
+.keio-systematic-arch-parent {
+  max-width: 68ch;
 }
 
-.keio-method-triad-eyebrow {
+.keio-systematic-arch-eyebrow {
   display: block;
   font-family: var(--keio-font-eyebrow);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
   color: #16306e;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
-.keio-method-triad-lead {
+.keio-systematic-arch-title {
+  margin: 0 0 12px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(21px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.42;
+  color: #1d1d1f;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.keio-systematic-arch-lead {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.85;
+  font-size: 15px;
+  line-height: 1.9;
   color: #515154;
-  max-width: 64ch;
 }
 
-.keio-method-triad-grid {
+.keio-systematic-connector {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 22px;
+}
+
+.keio-systematic-connector-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(29, 29, 31, 0.16);
+}
+
+.keio-systematic-connector-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #16306e;
+  white-space: nowrap;
+}
+
+/* 非対称 Bento Grid：(1) 小中高一貫カリキュラムを上段フル幅、(2) 科学的学習法・(3) 問題解決型学習指導を下段2列 */
+.keio-systematic-bento {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  border-top: 1px solid rgba(29, 29, 31, 0.14);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.keio-method-triad-item {
-  padding: 22px 22px 10px 0;
-  border-right: 1px solid rgba(29, 29, 31, 0.12);
+.keio-systematic-item {
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.keio-method-triad-item:not(:first-child) {
-  padding-left: 22px;
+.keio-systematic-item--lead {
+  grid-column: 1 / -1;
+  border-left: 3px solid #16306e;
 }
 
-.keio-method-triad-item:last-child {
-  border-right: none;
-  padding-right: 0;
-}
-
-.keio-method-triad-top {
+.keio-systematic-item-top {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-bottom: 8px;
 }
 
-.keio-method-triad-num {
+.keio-systematic-item-num {
   font-family: var(--keio-font-eyebrow);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   color: #16306e;
 }
 
-.keio-method-triad-kicker {
+.keio-systematic-item-kicker {
   font-family: var(--keio-font-eyebrow);
   font-size: 11px;
   font-weight: 600;
@@ -10393,19 +10425,83 @@ body.keio-lp-body {
   color: #515154;
 }
 
-.keio-method-triad-title {
-  margin: 0 0 8px;
+.keio-systematic-item-title {
+  margin: 0;
   font-family: var(--keio-font-display);
-  font-size: 18px;
+  font-size: clamp(18px, 2vw, 21px);
   font-weight: 700;
+  line-height: 1.45;
   color: #1d1d1f;
+  word-break: auto-phrase;
 }
 
-.keio-method-triad-body {
+.keio-systematic-item-body {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.85;
+  font-size: 14.5px;
+  line-height: 1.88;
   color: #515154;
+}
+
+.keio-systematic-item-body strong {
+  color: #1d1d1f;
+  font-weight: 700;
+}
+
+.keio-systematic-subtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(29, 29, 31, 0.1);
+}
+
+.keio-systematic-subtags span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #16306e;
+  background: #f2efe9;
+  border: 1px solid rgba(22, 48, 110, 0.16);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+/* 問題解決型学習指導に内包される GPDCA 5段階ストリップ */
+.keio-gpdca-strip {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(29, 29, 31, 0.1);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.keio-gpdca-strip li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.keio-gpdca-strip strong {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 13px;
+  font-weight: 800;
+  color: #16306e;
+  line-height: 1.2;
+}
+
+.keio-gpdca-strip span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #515154;
+  line-height: 1.3;
 }
 
 .keio-yotsuba-figure {
@@ -11062,25 +11158,28 @@ body.keio-lp-body {
   }
 
   .keio-relief-grid,
-  .keio-method-triad-grid,
+  .keio-systematic-bento,
   .keio-course-grid,
   .keio-support-grid,
   .keio-easy-3steps {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .keio-method-triad-item {
-    padding: 18px 0;
-    border-right: none;
-    border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+  .keio-systematic-arch {
+    padding: 24px 18px;
   }
 
-  .keio-method-triad-item:not(:first-child) {
-    padding-left: 0;
+  .keio-systematic-item {
+    padding: 20px 18px;
   }
 
-  .keio-method-triad-item:last-child {
-    border-bottom: none;
+  .keio-gpdca-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .keio-gpdca-strip span {
+    font-size: 10px;
   }
 
   .keio-easy-3step {
