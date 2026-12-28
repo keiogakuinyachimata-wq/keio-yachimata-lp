@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   EXAM_CALENDAR_EVENTS,
   EXAM_CATEGORIES,
@@ -104,11 +104,30 @@ function isEventInMonth(
   return event.date <= monthEnd && eventEnd >= monthStart;
 }
 
-export function ExamCalendarSection() {
-  const todayJstKey = getTodayJstKey();
-  const [todayYear, todayMonth] = todayJstKey.split("-").map(Number);
-  const [currentYear, setCurrentYear] = useState<number>(todayYear);
-  const [currentMonth, setCurrentMonth] = useState<number>(todayMonth - 1);
+interface ExamCalendarSectionProps {
+  /** サーバー側で確定した初期日付（YYYY-MM-DD / JST）。SSR・Hydration 一致を保証 */
+  initialTodayJstKey?: string;
+}
+
+export function ExamCalendarSection({
+  initialTodayJstKey,
+}: ExamCalendarSectionProps) {
+  const fallbackKey = initialTodayJstKey ?? "2026-12-28";
+  const [todayJstKey, setTodayJstKey] = useState<string>(fallbackKey);
+  const [initYear, initMonth] = fallbackKey.split("-").map(Number);
+  const [currentYear, setCurrentYear] = useState<number>(initYear);
+  const [currentMonth, setCurrentMonth] = useState<number>(initMonth - 1);
+
+  // マウント後にクライアントの最新日本日付へ安全に同期（日付・年跨ぎの Hydration 不一致を防止）
+  useEffect(() => {
+    const clientToday = getTodayJstKey();
+    if (clientToday !== fallbackKey) {
+      setTodayJstKey(clientToday);
+      const [cy, cm] = clientToday.split("-").map(Number);
+      setCurrentYear(cy);
+      setCurrentMonth(cm - 1);
+    }
+  }, [fallbackKey]);
   const [selectedCategory, setSelectedCategory] =
     useState<ExamCategory>("すべて");
   const [selectedJhsSchool, setSelectedJhsSchool] =

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { RevealSection } from "@/components/RevealSection";
 import { SITE_LINKS } from "@/config/siteLinks";
 import {
@@ -68,6 +68,34 @@ function ElementaryJuniorTable({ group }: { group: ElementaryJuniorGroup }) {
  */
 export default function TuitionSection() {
   const [stage, setStage] = useState<TuitionStageKey>("junior");
+  const tabRefs = useRef<Record<TuitionStageKey, HTMLButtonElement | null>>({
+    elementary: null,
+    junior: null,
+    high: null,
+  });
+
+  // WAI-ARIA タブリスト準拠のキーボード操作（左右矢印・Home・End）
+  const handleTabKeyDown = (
+    e: KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number
+  ) => {
+    let nextIndex: number | null = null;
+    if (e.key === "ArrowRight") {
+      nextIndex = (currentIndex + 1) % STAGE_TABS.length;
+    } else if (e.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + STAGE_TABS.length) % STAGE_TABS.length;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = STAGE_TABS.length - 1;
+    }
+    if (nextIndex !== null) {
+      e.preventDefault();
+      const nextKey = STAGE_TABS[nextIndex].key;
+      setStage(nextKey);
+      requestAnimationFrame(() => tabRefs.current[nextKey]?.focus());
+    }
+  };
 
   return (
     <RevealSection id="keio-tuition" className="keio-lp-section">
@@ -100,16 +128,23 @@ export default function TuitionSection() {
 
       {/* 学年タブ切替 */}
       <div className="keio-tuition-tabs" role="tablist" aria-label="学年区分を選択">
-        {STAGE_TABS.map((tab) => {
+        {STAGE_TABS.map((tab, index) => {
           const isActive = stage === tab.key;
           return (
             <button
               key={tab.key}
+              ref={(el) => {
+                tabRefs.current[tab.key] = el;
+              }}
+              id={`tuition-tab-${tab.key}`}
               type="button"
               role="tab"
               aria-selected={isActive}
+              aria-controls="keio-tuition-tabpanel"
+              tabIndex={isActive ? 0 : -1}
               className={`keio-tuition-tab ${isActive ? "is-active" : ""}`}
               onClick={() => setStage(tab.key)}
+              onKeyDown={(e) => handleTabKeyDown(e, index)}
             >
               <span className="keio-tuition-tab-label">{tab.label}</span>
               <span className="keio-tuition-tab-sub">{tab.sub}</span>
@@ -123,7 +158,12 @@ export default function TuitionSection() {
       </p>
 
       {/* 学年別 料金テーブル */}
-      <div className="keio-tuition-panel" role="tabpanel">
+      <div
+        id="keio-tuition-tabpanel"
+        className="keio-tuition-panel"
+        role="tabpanel"
+        aria-labelledby={`tuition-tab-${stage}`}
+      >
         {stage === "elementary" && (
           <div className="keio-tuition-group-stack">
             {ELEMENTARY_TUITION_GROUPS.map((group) => (

@@ -45,9 +45,22 @@ function buildStructuredDataJson(): string {
   return JSON.stringify(structuredData).replace(/</g, "\\u003c");
 }
 
+// 日本時間（Asia/Tokyo）基準で「YYYY-MM-DD」と西暦年を算出（SSR/クライアント初期描画一致用）
+function getServerTodayJst(): { todayJstKey: string; currentYear: number } {
+  const todayJstKey = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+  const currentYear = Number(todayJstKey.slice(0, 4));
+  return { todayJstKey, currentYear };
+}
+
 export default async function HomePage() {
   const jsonLd = buildStructuredDataJson();
   const latestVideo = await fetchLatestPublicYouTubeVideo();
+  const { todayJstKey, currentYear } = getServerTodayJst();
 
   return (
     <>
@@ -56,7 +69,11 @@ export default async function HomePage() {
         // 静的定数 + Unicode エスケープ済みの構造化データのみ出力（外部入力なし）
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
-      <KeioLp latestVideo={latestVideo} />
+      <KeioLp
+        latestVideo={latestVideo}
+        initialTodayJstKey={todayJstKey}
+        initialYear={currentYear}
+      />
     </>
   );
 }

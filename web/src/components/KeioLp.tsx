@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   FOUR_PILLARS,
   IMMEDIATE_RELIEF_ITEMS,
@@ -29,15 +29,32 @@ import type { LatestYouTubeVideo } from "@/lib/youtubeFeed";
 
 interface KeioLpProps {
   latestVideo?: LatestYouTubeVideo | null;
+  initialTodayJstKey?: string;
+  initialYear?: number;
 }
 
-export function KeioLp({ latestVideo = null }: KeioLpProps) {
+export function KeioLp({
+  latestVideo = null,
+  initialTodayJstKey = "2026-12-28",
+  initialYear = 2026,
+}: KeioLpProps) {
   const [audience, setAudience] = useState<AudienceKey>("student");
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [showReducedVideo, setShowReducedVideo] = useState(false);
   const [hqeParentOpen, setHqeParentOpen] = useState(false);
+  const [copyrightYear, setCopyrightYear] = useState<number>(initialYear);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const studentTabRef = useRef<HTMLButtonElement>(null);
+  const parentTabRef = useRef<HTMLButtonElement>(null);
   const data = LP_DATA[audience];
+
+  // 年跨ぎ時の Hydration 不一致を避けつつクライアント側で最新西暦年を反映
+  useEffect(() => {
+    const clientYear = new Date().getFullYear();
+    if (clientYear !== copyrightYear) {
+      setCopyrightYear(clientYear);
+    }
+  }, [copyrightYear]);
 
   // HQE関連ハッシュ（#keio-hqe / #hqe-jr / #hqe-sr / #yotsuba-spiral / #hqe-why）で親アコーディオンを自動展開
   useEffect(() => {
@@ -90,6 +107,29 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
         el.focus();
       }
     });
+  };
+
+  const handleAudienceTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (
+      e.key === "ArrowRight" ||
+      e.key === "ArrowLeft" ||
+      e.key === "Home" ||
+      e.key === "End"
+    ) {
+      e.preventDefault();
+      const nextAudience: AudienceKey =
+        e.key === "Home"
+          ? "student"
+          : e.key === "End"
+            ? "parent"
+            : audience === "student"
+              ? "parent"
+              : "student";
+      setAudience(nextAudience);
+      const nextRef =
+        nextAudience === "student" ? studentTabRef : parentTabRef;
+      requestAnimationFrame(() => nextRef.current?.focus());
+    }
   };
 
   return (
@@ -152,26 +192,38 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             </a>
           </nav>
 
-          <div className="keio-lp-tabs" role="tablist">
+          <div
+            className="keio-lp-tabs"
+            role="tablist"
+            aria-label="表示対象の切り替え"
+          >
             <button
+              ref={studentTabRef}
               id="tab-student"
               type="button"
               className="keio-lp-tab"
               role="tab"
               aria-selected={audience === "student"}
+              aria-controls="keio-audience-panel"
+              tabIndex={audience === "student" ? 0 : -1}
               data-audience="student"
               onClick={() => handleSelectAudience("student")}
+              onKeyDown={handleAudienceTabKeyDown}
             >
               生徒向け
             </button>
             <button
+              ref={parentTabRef}
               id="tab-parent"
               type="button"
               className="keio-lp-tab"
               role="tab"
               aria-selected={audience === "parent"}
+              aria-controls="keio-audience-panel"
+              tabIndex={audience === "parent" ? 0 : -1}
               data-audience="parent"
               onClick={() => handleSelectAudience("parent")}
+              onKeyDown={handleAudienceTabKeyDown}
             >
               保護者向け
             </button>
@@ -179,7 +231,11 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
         </div>
       </header>
 
-      <main className="keio-lp-wrap">
+      <main
+        id="keio-audience-panel"
+        className="keio-lp-wrap"
+        aria-labelledby={audience === "student" ? "tab-student" : "tab-parent"}
+      >
         {/* 視覚的目印（Differentiation Anchor）：ページ全体を縦貫する∞スパイラル軌道ライン */}
         <div className="keio-spiral-rail" aria-hidden="true">
           <span className="keio-spiral-rail-progress" />
@@ -817,7 +873,7 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
         <NoticesBulletinSection />
 
         {/* 定期テスト・実力テスト・模試カレンダー */}
-        <ExamCalendarSection />
+        <ExamCalendarSection initialTodayJstKey={initialTodayJstKey} />
 
         {/* 体験・入塾までの流れ（体験生用アカウント連携） */}
         <RevealSection id="keio-flow" className="keio-lp-section" delayMs={50}>
@@ -1036,8 +1092,8 @@ export function KeioLp({ latestVideo = null }: KeioLpProps) {
             公式 Instagram（{SITE_LINKS.instagramHandle}）
           </a>
         </nav>
-        <p className="keio-footer-copy">
-          © {new Date().getFullYear()} 慶桜学院（千葉県八街市）
+        <p className="keio-footer-copy" suppressHydrationWarning>
+          © {copyrightYear} 慶桜学院（千葉県八街市）
         </p>
       </footer>
 

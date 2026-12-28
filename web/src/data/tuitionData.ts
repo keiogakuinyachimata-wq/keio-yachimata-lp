@@ -1,6 +1,6 @@
 /**
  * 慶桜学院 授業料一覧・スカラシップ制度・HP限定特典データ
- * （令和6年4月現在・税込／ホームページ割引5%適用後価格）
+ * （令和8年〈2026年〉現在・税込／ホームページ割引5%適用後価格）
  */
 
 export type TuitionStageKey = "elementary" | "junior" | "high";
@@ -38,7 +38,7 @@ export interface ScholarshipItem {
 }
 
 export const TUITION_META = {
-  asOf: "令和6年4月現在",
+  asOf: "令和8年（2026年）現在",
   taxNote: "すべて税込表示・ホームページ割引（5%OFF）適用後の価格です。",
   enrollmentFeeNormal: "¥11,000",
   enrollmentFeeCampaign: "無料（¥0）",
