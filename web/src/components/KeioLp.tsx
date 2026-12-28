@@ -8,6 +8,13 @@ import {
   UNIVERSITY_ADMISSIONS_TRACKS,
   type AudienceKey,
 } from "@/data/lpData";
+import {
+  PERSONA_GOAL_TABS,
+  PERSONA_GRADE_TABS,
+  PERSONA_GUIDE_MAP,
+  type PersonaGoalKey,
+  type PersonaGradeKey,
+} from "@/data/personaGuideData";
 import { AdmissionsSugorokuRoadmap } from "@/components/AdmissionsSugorokuRoadmap";
 import { HqeInquiryAccordion } from "@/components/HqeInquiryAccordion";
 import { MEDIA_ASSETS, VIDEO_ASSETS } from "@/config/mediaAssets";
@@ -41,11 +48,21 @@ export function KeioLp({
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [showReducedVideo, setShowReducedVideo] = useState(false);
   const [hqeParentOpen, setHqeParentOpen] = useState(false);
+  const [personaGrade, setPersonaGrade] = useState<PersonaGradeKey>("junior");
+  const [personaGoal, setPersonaGoal] = useState<PersonaGoalKey>("test");
   const [copyrightYear, setCopyrightYear] = useState<number>(initialYear);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const studentTabRef = useRef<HTMLButtonElement>(null);
   const parentTabRef = useRef<HTMLButtonElement>(null);
+  const personaGradeRefs = useRef<
+    Record<PersonaGradeKey, HTMLButtonElement | null>
+  >({
+    elementary: null,
+    junior: null,
+    high: null,
+  });
   const data = LP_DATA[audience];
+  const activePersonaGuide = PERSONA_GUIDE_MAP[personaGrade][personaGoal];
 
   // 年跨ぎ時の Hydration 不一致を避けつつクライアント側で最新西暦年を反映
   useEffect(() => {
@@ -128,6 +145,30 @@ export function KeioLp({
       const nextRef =
         nextAudience === "student" ? studentTabRef : parentTabRef;
       requestAnimationFrame(() => nextRef.current?.focus());
+    }
+  };
+
+  const handlePersonaGradeKeyDown = (
+    e: KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number
+  ) => {
+    let nextIndex: number | null = null;
+    if (e.key === "ArrowRight") {
+      nextIndex = (currentIndex + 1) % PERSONA_GRADE_TABS.length;
+    } else if (e.key === "ArrowLeft") {
+      nextIndex =
+        (currentIndex - 1 + PERSONA_GRADE_TABS.length) %
+        PERSONA_GRADE_TABS.length;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = PERSONA_GRADE_TABS.length - 1;
+    }
+    if (nextIndex !== null) {
+      e.preventDefault();
+      const nextKey = PERSONA_GRADE_TABS[nextIndex].key;
+      setPersonaGrade(nextKey);
+      requestAnimationFrame(() => personaGradeRefs.current[nextKey]?.focus());
     }
   };
 
@@ -245,7 +286,7 @@ export function KeioLp({
             <div className="keio-fv-copy">
               <div className="keio-hero-badges">
                 <span id="lp-badge" className="keio-fv-badge">
-                  理系・文系総合進学塾｜千葉県八街市
+                  小学生・中学生・高校生｜千葉県八街市
                 </span>
                 <span className="keio-fv-meta-sep" aria-hidden="true">
                   ／
@@ -266,47 +307,11 @@ export function KeioLp({
                 そして、自らの意思で未来を切り拓く人へ。
               </h1>
 
-              <p className="keio-fv-subcopy">
-                「キャリア探究」「系統学習」「科学的探究」「自律学習」の4つをらせん状に循環させる独自の「四つ葉スパイラル学習指導プログラム」で、受験突破と自ら未来を選び取る力を育みます。
-              </p>
-
               <p id="lp-hero-sub" className="keio-fv-sub">
                 {audience === "student"
-                  ? "目先の点数だけをゴールにしない。小中高一貫の系統学習で「わかる」を自分で「できる」へ定着させ、科学的探究（HatsugaQuestEducation）・キャリア探究・自律学習で自らの意思で未来を動かします。"
-                  : "小・中・高の税込授業料を全公開。小中高一貫の系統学習（科学的学習法×GPDCA）と科学的探究（HQE）・キャリア探究・自律学習の循環で、一般選抜から総合型・学校推薦型選抜までお子さまの選択肢を守り抜きます。無料送迎車・毎日開放自習室完備。"}
+                  ? "学校のテスト対策から受験・探究まで。4つの学びを循環させる「四つ葉スパイラル学習指導プログラム」で、自分の手で解ける実力と進路を選ぶ力を育てます。"
+                  : "小・中・高の税込月謝を全公開。基礎学力の土台から総合型・推薦入試まで支える「四つ葉スパイラル学習指導プログラム」で、お子さまの選択肢を守ります（無料送迎・自習室毎日開放）。"}
               </p>
-
-              {/* 二者導線クイック切替（生徒向け／保護者向け） */}
-              <div
-                className="keio-fv-path-switch"
-                role="group"
-                aria-label="生徒・保護者別の案内切替"
-              >
-                <button
-                  type="button"
-                  className={`keio-fv-path-btn ${
-                    audience === "student" ? "is-active" : ""
-                  }`}
-                  onClick={() => handleSelectAudience("student")}
-                >
-                  <span className="keio-fv-path-kicker">生徒の方へ</span>
-                  <span className="keio-fv-path-label">
-                    手が止まる・テストが不安
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  className={`keio-fv-path-btn ${
-                    audience === "parent" ? "is-active" : ""
-                  }`}
-                  onClick={() => handleSelectAudience("parent")}
-                >
-                  <span className="keio-fv-path-kicker">保護者の方へ</span>
-                  <span className="keio-fv-path-label">
-                    費用・進路・両立を確認
-                  </span>
-                </button>
-              </div>
 
               <div className="keio-lp-cta-group">
                 <a
@@ -335,7 +340,7 @@ export function KeioLp({
               <p className="keio-fv-note">
                 {data.ctaNote}
                 <span className="keio-fv-note-answer-bring">
-                  ※体験時は定期テスト・実力テストの答案や学校ワーク持参でのご相談もOKです（強引な勧誘は一切ありません）
+                  ※体験時はテスト答案や学校ワーク1冊持参での相談もOK（予習不要・強引な勧誘なし）
                 </span>
               </p>
             </div>
@@ -535,7 +540,10 @@ export function KeioLp({
               「わかる」から、自分で「できる」へ。そして、自らの意思で未来を切り拓く人へ。
             </h2>
             <p className="keio-spiral-lead">
-              慶桜学院が目指すのは、目先のテストの点数や合格だけをゴールにした指導ではありません。学ぶ目的と自分の生き方を見つめる<strong>「キャリア探究」</strong>、確かな学力の土台を築く<strong>「系統学習」</strong>、未知の問いに挑む力を育む<strong>「科学的探究」</strong>、そして自ら学びを律し継続する<strong>「自律学習」</strong>。これら4つの学びが独立するのではなく、互いに影響し合いながららせん状（スパイラル）に循環する独自の総合学習プログラムです。
+              慶桜学院が目指すのは、目先のテストの点数や合格だけをゴールにした指導ではありません。
+            </p>
+            <p className="keio-spiral-lead keio-spiral-lead--second">
+              <strong>「キャリア探究」「系統学習」「科学的探究」「自律学習」</strong>の4つが独立せず、互いに影響し合いながららせん状（スパイラル）に循環する独自の総合学習プログラムで、受験突破と自ら人生を切り拓く力を育みます。
             </p>
             <div className="keio-spiral-basis-pills" role="list">
               <span className="keio-spiral-basis-pill" role="listitem">
@@ -569,6 +577,140 @@ export function KeioLp({
             </figcaption>
           </figure>
 
+          {/* 学年・悩み別インタラクティブ切替タブ（12ペルソナ自分ごと化ガイド） */}
+          <section
+            className="keio-persona-finder"
+            aria-labelledby="keio-persona-finder-title"
+          >
+            <div className="keio-persona-finder-head">
+              <span className="keio-systematic-arch-eyebrow">
+                FIND YOUR PATH｜学年・今の状況から見る四つ葉スパイラル
+              </span>
+              <h3
+                id="keio-persona-finder-title"
+                className="keio-systematic-arch-title"
+              >
+                お子さま・あなたの状況を選ぶと、どう伸ばすかが一目でわかります
+              </h3>
+            </div>
+
+            {/* ステップ1：学年選択（WAI-ARIA tablist） */}
+            <div className="keio-persona-step">
+              <span className="keio-persona-step-label">1. 学年を選ぶ</span>
+              <div
+                className="keio-persona-grade-tabs"
+                role="tablist"
+                aria-label="学年を選択"
+              >
+                {PERSONA_GRADE_TABS.map((tab, idx) => {
+                  const isActive = personaGrade === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      ref={(el) => {
+                        personaGradeRefs.current[tab.key] = el;
+                      }}
+                      id={`persona-grade-tab-${tab.key}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls="keio-persona-guide-panel"
+                      tabIndex={isActive ? 0 : -1}
+                      className={`keio-persona-grade-btn ${
+                        isActive ? "is-active" : ""
+                      }`}
+                      onClick={() => setPersonaGrade(tab.key)}
+                      onKeyDown={(e) => handlePersonaGradeKeyDown(e, idx)}
+                    >
+                      <strong>{tab.label}</strong>
+                      <span>{tab.sub}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* ステップ2：今の悩み・目標選択 */}
+            <div className="keio-persona-step">
+              <span className="keio-persona-step-label">
+                2. 今の状況・悩みを選ぶ
+              </span>
+              <div
+                className="keio-persona-goal-group"
+                role="group"
+                aria-label="今の状況・悩みを選択"
+              >
+                {PERSONA_GOAL_TABS.map((goal) => {
+                  const isActive = personaGoal === goal.key;
+                  return (
+                    <button
+                      key={goal.key}
+                      type="button"
+                      aria-pressed={isActive}
+                      className={`keio-persona-goal-btn ${
+                        isActive ? "is-active" : ""
+                      }`}
+                      onClick={() => setPersonaGoal(goal.key)}
+                    >
+                      {goal.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 結果パネル（12ペルソナ翻訳ビュー） */}
+            <div
+              id="keio-persona-guide-panel"
+              className="keio-persona-result"
+              role="tabpanel"
+              aria-labelledby={`persona-grade-tab-${personaGrade}`}
+              aria-live="polite"
+            >
+              <div className="keio-persona-result-meta">
+                <span className="keio-persona-band">
+                  {activePersonaGuide.bandLabel}
+                </span>
+                <p className="keio-persona-pain">
+                  {activePersonaGuide.painQuote}
+                </p>
+              </div>
+
+              <h4 className="keio-persona-headline">
+                {activePersonaGuide.headline}
+              </h4>
+              <p className="keio-persona-solution">
+                {activePersonaGuide.solution}
+              </p>
+
+              <div className="keio-persona-leaves" aria-label="特に活きる学びの柱">
+                {activePersonaGuide.keyLeaves.map((leaf) => (
+                  <span key={leaf} className="keio-persona-leaf-chip">
+                    {leaf}
+                  </span>
+                ))}
+              </div>
+
+              <div className="keio-persona-result-foot">
+                <p className="keio-persona-first-step">
+                  <strong>最初の一歩：</strong>
+                  {activePersonaGuide.firstStep}
+                </p>
+                <a
+                  href={activePersonaGuide.actionHref}
+                  onClick={
+                    activePersonaGuide.actionHref === "#keio-hqe"
+                      ? () => setHqeParentOpen(true)
+                      : undefined
+                  }
+                  className="keio-persona-action-link keio-tap-feedback"
+                >
+                  {activePersonaGuide.actionLabel}
+                </a>
+              </div>
+            </div>
+          </section>
+
           {/* 【葉1】系統学習（GPDCAサイクルを3つ目の特徴に統合した論理図解） */}
           <div
             className="keio-systematic-arch"
@@ -579,6 +721,9 @@ export function KeioLp({
               <span className="keio-systematic-arch-eyebrow">
                 LEAF 01｜【葉1】系統学習 — 確かな学力の土台を築く
               </span>
+              <p className="keio-leaf-benefit">
+                テスト本番でド忘れしない・初見問題でも立て直せる学力へ
+              </p>
               <h3
                 id="keio-systematic-arch-title"
                 className="keio-systematic-arch-title"
@@ -695,6 +840,9 @@ export function KeioLp({
                 <span className="keio-systematic-arch-eyebrow">
                   LEAF 02｜【葉2】科学的探究 — HatsugaQuestEducation（HQE）
                 </span>
+                <p className="keio-leaf-benefit">
+                  「調べただけ」を卒業し、総合型・推薦入試で語れる根拠と自信へ
+                </p>
                 <h3
                   id="keio-pillar-hqe-title"
                   className="keio-systematic-arch-title"
@@ -851,6 +999,9 @@ export function KeioLp({
                 <span className="keio-systematic-arch-eyebrow">
                   LEAF 03｜【葉3】キャリア探究 — 学ぶ意味を知り、自ら進路を選び取る
                 </span>
+                <p className="keio-leaf-benefit">
+                  「なんとなく志望校」から、納得して机に向かえる自分の軸へ
+                </p>
                 <h3
                   id="keio-pillar-career-title"
                   className="keio-systematic-arch-title"
@@ -909,6 +1060,9 @@ export function KeioLp({
                 <span className="keio-systematic-arch-eyebrow">
                   LEAF 04｜【葉4】自律学習 — 自ら計画し、考え抜き、学び続ける力を完成させる
                 </span>
+                <p className="keio-leaf-benefit">
+                  「勉強しなさい」と言われなくても、自分で計画し続けられる習慣へ
+                </p>
                 <h3
                   id="keio-pillar-autonomous-title"
                   className="keio-systematic-arch-title"

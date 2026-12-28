@@ -9993,6 +9993,11 @@ body.keio-lp-body {
 
 /* モバイルファースト調整（375px〜768px） */
 @media (max-width: 768px) {
+  /* スマホではロゴ帯込みの常時 sticky を解除し、閲覧窓を約 130px 拡大 */
+  .keio-header.keio-header--centered {
+    position: static;
+  }
+
   .keio-lp-wrap {
     padding: 0 20px;
   }
@@ -10757,6 +10762,271 @@ body.keio-lp-body {
   font-size: 14.5px;
   line-height: 1.85;
   color: #515154;
+}
+
+/* =========================================================================
+   Phase 1 追加：学年・悩み別インタラクティブ切替タブ（12ペルソナ自分ごと化）
+   ＆ 各葉の 1 行ベネフィット見出し
+   ========================================================================= */
+
+.keio-spiral-lead--second {
+  margin-top: 10px;
+}
+
+.keio-leaf-benefit {
+  margin: 0 0 8px;
+  padding-left: 12px;
+  border-left: 2px solid #16306e;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: #16306e;
+}
+
+.keio-persona-finder {
+  margin: 0 0 48px;
+  padding: clamp(24px, 4vw, 44px);
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 16px;
+}
+
+.keio-persona-finder-head {
+  margin-bottom: 24px;
+}
+
+.keio-persona-step {
+  margin-bottom: 18px;
+}
+
+.keio-persona-step-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #515154;
+}
+
+.keio-persona-grade-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.keio-persona-grade-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 54px;
+  padding: 10px 12px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 10px;
+  color: #1d1d1f;
+  cursor: pointer;
+  transition: transform 0.22s var(--keio-ease-editorial),
+    opacity 0.22s var(--keio-ease-editorial),
+    background-color 0.22s var(--keio-ease-editorial),
+    color 0.22s var(--keio-ease-editorial);
+}
+
+.keio-persona-grade-btn strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.keio-persona-grade-btn span {
+  font-size: 11.5px;
+  color: #515154;
+}
+
+.keio-persona-grade-btn.is-active {
+  background: #16306e;
+  border-color: #16306e;
+  color: #faf9f6;
+}
+
+.keio-persona-grade-btn.is-active span {
+  color: rgba(250, 249, 246, 0.85);
+}
+
+.keio-persona-goal-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.keio-persona-goal-btn {
+  min-height: 46px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid rgba(29, 29, 31, 0.16);
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1d1d1f;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.22s var(--keio-ease-editorial),
+    border-color 0.22s var(--keio-ease-editorial),
+    color 0.22s var(--keio-ease-editorial);
+}
+
+.keio-persona-goal-btn.is-active {
+  background: #f2efe9;
+  border-color: #16306e;
+  color: #16306e;
+  box-shadow: inset 0 0 0 1px #16306e;
+}
+
+.keio-persona-result {
+  margin-top: 24px;
+  padding: 26px 28px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-left: 3px solid #16306e;
+  border-radius: 12px;
+}
+
+.keio-persona-result-meta {
+  margin-bottom: 12px;
+}
+
+.keio-persona-band {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #16306e;
+}
+
+.keio-persona-pain {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #515154;
+}
+
+.keio-persona-headline {
+  margin: 0 0 10px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1d1d1f;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.keio-persona-solution {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  line-height: 1.88;
+  color: #1d1d1f;
+}
+
+.keio-persona-leaves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.keio-persona-leaf-chip {
+  font-size: 12px;
+  font-weight: 700;
+  color: #16306e;
+  background: #faf9f6;
+  border: 1px solid rgba(22, 48, 110, 0.2);
+  border-radius: 6px;
+  padding: 5px 11px;
+}
+
+.keio-persona-result-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.keio-persona-first-step {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #515154;
+  max-width: 54ch;
+}
+
+.keio-persona-first-step strong {
+  color: #1d1d1f;
+}
+
+.keio-persona-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: #16306e;
+  color: #faf9f6;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.22s var(--keio-ease-editorial),
+    transform 0.22s var(--keio-ease-editorial);
+}
+
+.keio-persona-grade-btn:focus-visible,
+.keio-persona-goal-btn:focus-visible,
+.keio-persona-action-link:focus-visible {
+  outline: 2px solid #16306e;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .keio-persona-grade-btn:hover:not(.is-active),
+  .keio-persona-goal-btn:hover:not(.is-active) {
+    border-color: rgba(22, 48, 110, 0.45);
+  }
+
+  .keio-persona-action-link:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 768px) {
+  .keio-persona-finder {
+    padding: 22px 16px;
+  }
+
+  .keio-persona-goal-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .keio-persona-result {
+    padding: 20px 18px;
+  }
+
+  .keio-persona-action-link {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keio-persona-grade-btn,
+  .keio-persona-goal-btn,
+  .keio-persona-action-link {
+    transition: none;
+  }
 }
 
 .keio-yotsuba-figure {
