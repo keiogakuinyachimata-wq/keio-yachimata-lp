@@ -154,7 +154,7 @@ export default function TuitionSection() {
       </div>
 
       <p className="keio-tuition-scroll-hint">
-        ※スマートフォンでは表を左右にスクロールしてご覧いただけます（税込・月額）
+        ← 表を左右にスワイプして週1〜週3（各講座）の税込月謝をご確認いただけます →
       </p>
 
       {/* 学年別 料金テーブル */}
