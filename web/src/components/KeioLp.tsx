@@ -464,6 +464,58 @@ export function KeioLp({
           </div>
         </section>
 
+        {/* Hero直下：タイムリーな重要お知らせ1行バー ＋ 5大安心スペック帯（Trust Strip） */}
+        <div
+          className="keio-top-highlights"
+          aria-label="重要なお知らせと慶桜学院の5つの安心"
+        >
+          <a
+            href="#keio-notices"
+            onClick={() => handleSectionJump("keio-notices")}
+            className="keio-top-notice-bar keio-tap-feedback"
+          >
+            <span className="keio-top-notice-badge">重要なお知らせ</span>
+            <span className="keio-top-notice-text">
+              1/7(木) 新学期スタート ／ 2027千葉県公立高校入試 1/12(火)出願開始・主な変更点のご案内
+            </span>
+            <span className="keio-top-notice-arrow" aria-hidden="true">
+              詳細を見る →
+            </span>
+          </a>
+
+          <ul className="keio-trust-strip" aria-label="慶桜学院 5つの安心スペック">
+            <li className="keio-trust-item">
+              <span className="keio-trust-kicker">公的認証</span>
+              <strong className="keio-trust-value">学習塾認証 AAA</strong>
+              <span className="keio-trust-sub">
+                認証番号 {SITE_LINKS.certificationNumber}
+              </span>
+            </li>
+            <li className="keio-trust-item">
+              <span className="keio-trust-kicker">開校・受付</span>
+              <strong className="keio-trust-value">全曜日開校</strong>
+              <span className="keio-trust-sub">
+                電話受付 {SITE_LINKS.phoneHoursDisplay}
+              </span>
+            </li>
+            <li className="keio-trust-item">
+              <span className="keio-trust-kicker">通塾環境</span>
+              <strong className="keio-trust-value">無料送迎車あり</strong>
+              <span className="keio-trust-sub">個別自習室 毎日開放</span>
+            </li>
+            <li className="keio-trust-item">
+              <span className="keio-trust-kicker">応援制度</span>
+              <strong className="keio-trust-value">スカラシップ最大100%</strong>
+              <span className="keio-trust-sub">実施月の月謝が対象</span>
+            </li>
+            <li className="keio-trust-item keio-trust-item--wide-sp">
+              <span className="keio-trust-kicker">明朗会計</span>
+              <strong className="keio-trust-value">税込月謝を全公開</strong>
+              <span className="keio-trust-sub">HP限定5%OFF適用後</span>
+            </li>
+          </ul>
+        </div>
+
         {/* ページ内・統一メニュー（PCは常時3列表示、スマホ375pxは軽量折りたたみでスクロール疲れを解消） */}
         <nav
           className={`keio-quick-nav keio-quick-nav--top ${
