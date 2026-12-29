@@ -232,18 +232,32 @@ export default function TuitionSection() {
         <div className="keio-scholarship-head">
           <span className="keio-scholarship-badge">SCHOLARSHIP｜成績優秀者応援制度</span>
           <h3 className="keio-scholarship-title">
-            頑張る生徒を応援する「スカラシップ制度（授業料50%キャッシュバック）」
+            頑張る生徒を応援する「スカラシップ制度（実施月の月謝 最大100%キャッシュバック）」
           </h3>
           <p className="keio-scholarship-lead">
-            目標に向かって努力し一定の成績基準を達成した生徒には、授業料の50%分を後日キャッシュバックいたします。
+            目標に向かって努力し一定の成績基準を達成した生徒には、<strong>模試・テストを実施した月の月謝</strong>から 50%〜100% をキャッシュバックいたします。
           </p>
         </div>
         <div className="keio-scholarship-grid">
           {SCHOLARSHIP_ITEMS.map((item) => (
             <div key={item.target} className="keio-scholarship-card">
-              <span className="keio-scholarship-target">{item.target}</span>
-              <p className="keio-scholarship-cond">{item.condition}</p>
-              <strong className="keio-scholarship-benefit">{item.benefit}</strong>
+              <div className="keio-scholarship-card-head">
+                <span className="keio-scholarship-target">{item.target}</span>
+                <span className="keio-scholarship-exam">{item.examLabel}</span>
+              </div>
+              <dl className="keio-scholarship-tiers">
+                {item.tiers.map((tier) => (
+                  <div
+                    key={tier.condition}
+                    className={`keio-scholarship-tier-row ${
+                      tier.highlight ? "is-highlight" : ""
+                    }`}
+                  >
+                    <dt className="keio-scholarship-cond">{tier.condition}</dt>
+                    <dd className="keio-scholarship-benefit">{tier.benefit}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           ))}
         </div>

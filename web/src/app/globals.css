@@ -11827,13 +11827,20 @@ body.keio-lp-body {
 .keio-scholarship-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: stretch;
+  gap: 14px;
   padding: 20px 22px;
   border: 1px solid rgba(29, 29, 31, 0.14);
   border-left: 3px solid #16306e;
   border-radius: 10px;
   background: #faf9f6;
+}
+
+.keio-scholarship-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
 }
 
 .keio-scholarship-target {
@@ -11848,25 +11855,61 @@ body.keio-lp-body {
   margin-bottom: 0;
 }
 
+.keio-scholarship-exam {
+  font-size: 13px;
+  font-weight: 600;
+  color: #515154;
+  line-height: 1.5;
+}
+
+.keio-scholarship-tiers {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keio-scholarship-tier-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+}
+
+.keio-scholarship-tier-row.is-highlight {
+  background: #16306e;
+  border-color: #16306e;
+}
+
 .keio-scholarship-cond {
   margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.65;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
   color: #1d1d1f;
 }
 
 .keio-scholarship-benefit {
-  display: block;
-  width: 100%;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid rgba(29, 29, 31, 0.12);
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: auto;
   font-family: var(--keio-font-display);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.4;
   color: #16306e;
+}
+
+.keio-scholarship-tier-row.is-highlight .keio-scholarship-cond,
+.keio-scholarship-tier-row.is-highlight .keio-scholarship-benefit {
+  color: #faf9f6;
 }
 
 @media (max-width: 768px) {

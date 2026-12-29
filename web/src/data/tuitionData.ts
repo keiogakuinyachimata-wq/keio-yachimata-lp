@@ -31,10 +31,16 @@ export interface HighSchoolRow {
   course3: string;
 }
 
-export interface ScholarshipItem {
-  target: string;
+export interface ScholarshipTier {
   condition: string;
   benefit: string;
+  highlight?: boolean;
+}
+
+export interface ScholarshipItem {
+  target: string;
+  examLabel: string;
+  tiers: ScholarshipTier[];
 }
 
 export const TUITION_META = {
@@ -240,17 +246,37 @@ export const HIGH_TUITION_ROWS: HighSchoolRow[] = [
   },
 ];
 
-/** スカラシップ制度（成績優秀者キャッシュバック） */
+/** スカラシップ制度（成績優秀者キャッシュバック：模試・テスト実施月の月謝が対象） */
 export const SCHOLARSHIP_ITEMS: ScholarshipItem[] = [
   {
     target: "中学生",
-    condition: "塾内テスト 430点〜450点",
-    benefit: "授業料 50%分 キャッシュバック",
+    examLabel: "塾内テスト（実施月の月謝が対象）",
+    tiers: [
+      {
+        condition: "430点〜449点",
+        benefit: "50% キャッシュバック",
+      },
+      {
+        condition: "450点以上",
+        benefit: "100% キャッシュバック",
+        highlight: true,
+      },
+    ],
   },
   {
     target: "高校生",
-    condition: "大手予備校全国模試 合計得点 85%〜90%",
-    benefit: "授業料 50%分 キャッシュバック",
+    examLabel: "大手予備校全国模試 合計得点（実施月の月謝が対象）",
+    tiers: [
+      {
+        condition: "85%〜89%",
+        benefit: "50% キャッシュバック",
+      },
+      {
+        condition: "90%以上",
+        benefit: "100% キャッシュバック",
+        highlight: true,
+      },
+    ],
   },
 ];
 
