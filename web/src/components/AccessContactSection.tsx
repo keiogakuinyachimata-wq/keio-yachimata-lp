@@ -104,13 +104,13 @@ export default function AccessContactSection() {
             className="keio-contact-channel keio-contact-channel--line"
           >
             <span className="keio-channel-badge">
-              おすすめ・24時間受付／アプリ・個人情報入力不要
+              おすすめ・年末年始も24時間受付／アプリ・個人情報入力不要
             </span>
             <strong className="keio-channel-title">
               公式 LINE で相談・体験生アカウント発行 ↗
             </strong>
             <span className="keio-channel-desc">
-              友だち追加後、<strong>「体験希望」「中2・相談」</strong>と一言送るだけで、専用システム（keio-system）の体験生アカウントをご案内します。
+              友だち追加後、<strong>「中2・1月体験希望」「小5・相談」「中3・直前相談」</strong>など学年＋一言を送るだけで、専用システム（keio-system）の体験生アカウントをご案内します。
             </span>
             <div
               className="keio-channel-step-flow"
@@ -149,7 +149,7 @@ export default function AccessContactSection() {
               {SITE_LINKS.openDaysDisplay} {SITE_LINKS.phoneHoursDisplay} 受付。スマートフォンからはタップですぐ発信できます。学習状況や送迎車についてもお気軽にご質問ください。
             </span>
             <span className="keio-channel-night-note">
-              ※ 授業中などで電話に出られない場合や夜間は、24時間受付の公式LINEより一言お送りいただければ順次ご案内します。
+              ※ 授業中や年末年始等でお電話に出られない場合・夜間は、24時間受付の公式LINEより「学年＋一言」をお送りいただければ順次ご案内します。
             </span>
           </a>
 

@@ -406,7 +406,7 @@ export function KeioLp({
               <p className="keio-fv-note">
                 {data.ctaNote}
                 <span className="keio-fv-note-answer-bring">
-                  ※体験時はテスト答案や学校ワーク1冊持参での相談もOK（予習不要・強引な勧誘なし）
+                  ※LINEは「中2・1月体験希望」「小5・相談」など学年＋一言だけで24時間送信OK（答案・ワーク1冊持参OK／強引な勧誘なし）
                 </span>
               </p>
             </div>
@@ -474,9 +474,9 @@ export function KeioLp({
             onClick={() => handleSectionJump("keio-notices")}
             className="keio-top-notice-bar keio-tap-feedback"
           >
-            <span className="keio-top-notice-badge">重要なお知らせ</span>
+            <span className="keio-top-notice-badge">重要・受付中</span>
             <span className="keio-top-notice-text">
-              1/7(木) 新学期スタート ／ 2027千葉県公立高校入試 1/12(火)出願開始・主な変更点のご案内
+              1/7(木) 新学期スタート・1/12(火)千葉県公立高入試 出願変更点まとめ ／ 年末年始も公式LINE 24時間相談受付中
             </span>
             <span className="keio-top-notice-arrow" aria-hidden="true">
               詳細を見る →

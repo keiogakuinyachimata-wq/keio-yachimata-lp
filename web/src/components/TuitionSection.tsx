@@ -276,7 +276,7 @@ export default function TuitionSection() {
       {/* 料金表直下の相談ブリッジ CTA */}
       <div className="keio-tuition-cta-bridge">
         <p className="keio-tuition-cta-text">
-          お子さまの学年・志望校に合わせた最適なコースと総額のお見積りは、無料学習相談にて丁寧にご案内いたします。
+          お子さまの学年・志望校に合わせた最適なコースと総額のお見積りは、無料学習相談にて丁寧にご案内いたします。LINEから「中2・月謝相談」「無料体験希望」と一言送るだけでもOKです（年末年始も24時間受付）。
         </p>
         <div className="keio-tuition-cta-actions">
           <a

@@ -12176,8 +12176,188 @@ body.keio-lp-body {
 
 @media (prefers-reduced-motion: reduce) {
   .keio-top-notice-bar,
-  .keio-notice-more-btn {
+  .keio-notice-more-btn,
+  .keio-strengths-tab {
     transition: none;
+  }
+}
+
+/* 塾選びの迷いに答える 3行対比表（Anti-Slop 1px罫線エディトリアル対比） */
+.keio-choice-compare {
+  margin: 48px 0 64px;
+}
+
+.keio-choice-compare-head {
+  margin-bottom: 24px;
+}
+
+.keio-choice-compare-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(29, 29, 31, 0.16);
+}
+
+.keio-choice-compare-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) 36px minmax(0, 1.35fr);
+  align-items: start;
+  gap: 12px 18px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.keio-choice-compare-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f2efe9;
+  color: #515154;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.keio-choice-compare-tag--keio {
+  background: #16306e;
+  color: #faf9f6;
+}
+
+.keio-choice-compare-q p {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.75;
+  color: #515154;
+}
+
+.keio-choice-compare-arrow {
+  padding-top: 28px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #16306e;
+}
+
+.keio-choice-compare-a strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--keio-font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1d1d1f;
+}
+
+.keio-choice-compare-a p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #515154;
+}
+
+/* 指導形態・定期テスト対策・志望校の3タブ切替 */
+.keio-strengths-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.keio-strengths-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  color: #1d1d1f;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.22s var(--keio-ease-editorial),
+    transform 0.22s var(--keio-ease-editorial),
+    background-color 0.22s var(--keio-ease-editorial);
+}
+
+.keio-strengths-tab.is-active {
+  background: #16306e;
+  border-color: #16306e;
+  color: #faf9f6;
+}
+
+.keio-strengths-tab:focus-visible {
+  outline: 2px solid #16306e;
+  outline-offset: 3px;
+}
+
+.keio-strengths-tab-label {
+  font-family: var(--keio-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.keio-strengths-tab-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #515154;
+}
+
+.keio-strengths-tab.is-active .keio-strengths-tab-sub {
+  color: rgba(250, 249, 246, 0.85);
+}
+
+.keio-special-wrap--tabbed,
+.keio-targets-wrap--tabbed {
+  margin-top: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .keio-strengths-tab:hover:not(.is-active) {
+    border-color: rgba(22, 48, 110, 0.45);
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 768px) {
+  .keio-choice-compare {
+    margin: 36px 0 48px;
+  }
+
+  .keio-choice-compare-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 20px 0;
+  }
+
+  .keio-choice-compare-arrow {
+    padding-top: 0;
+    text-align: left;
+    transform: rotate(90deg);
+    width: fit-content;
+    font-size: 15px;
+  }
+
+  .keio-strengths-tabs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .keio-strengths-tab {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    padding: 12px 14px;
+  }
+
+  .keio-strengths-tab-label {
+    font-size: 14px;
   }
 }
 
