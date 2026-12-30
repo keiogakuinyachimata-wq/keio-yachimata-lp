@@ -178,6 +178,21 @@ export function YouTubeIntroSection({
           Instagram（{SITE_LINKS.instagramHandle}）を見る
         </a>
       </div>
+
+      {/* 4点連動ブリッジ：YouTube・Instagramの一次発信から公式LINE相談へ自然接続 */}
+      <div className="keio-sns-line-bridge">
+        <p className="keio-sns-line-bridge-text">
+          動画や Instagram をご覧になって気になったこと・無料体験・無料送迎車のご確認は、公式 LINE からいつでもお気軽にご質問いただけます。
+        </p>
+        <a
+          href={SITE_LINKS.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="keio-lp-btn keio-lp-btn--line"
+        >
+          公式 LINE で体験・送迎を相談する ↗
+        </a>
+      </div>
     </RevealSection>
   );
 }

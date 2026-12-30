@@ -12361,6 +12361,36 @@ body.keio-lp-body {
   }
 }
 
+/* 4点連動ブリッジ：YouTube・Instagramの一次発信から公式LINE相談へ自然接続 */
+.keio-sns-line-bridge {
+  margin-top: 16px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-left: 3px solid #16306e;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.keio-sns-line-bridge-text {
+  margin: 0;
+  flex: 1 1 320px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.75;
+  color: #1d1d1f;
+}
+
+@media (max-width: 768px) {
+  .keio-sns-line-bridge {
+    padding: 16px;
+  }
+}
+
 .keio-lp-btn--youtube,
 .keio-lp-btn--instagram {
   background: #16306e;

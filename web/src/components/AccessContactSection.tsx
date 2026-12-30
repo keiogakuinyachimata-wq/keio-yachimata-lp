@@ -110,7 +110,7 @@ export default function AccessContactSection() {
               公式 LINE で相談・体験生アカウント発行 ↗
             </strong>
             <span className="keio-channel-desc">
-              友だち追加後、<strong>「中2・1月体験希望」「小5・相談」「中3・直前相談」</strong>など学年＋一言を送るだけで、専用システム（keio-system）の体験生アカウントをご案内します。
+              友だち追加後、<strong>「中2・1月体験希望」「小5・相談」「送迎確認」</strong>など学年＋一言を送るだけで、無料体験・学習相談・無料送迎車のご確認および専用システム（keio-system）の体験生アカウントをご案内します。
             </span>
             <div
               className="keio-channel-step-flow"
