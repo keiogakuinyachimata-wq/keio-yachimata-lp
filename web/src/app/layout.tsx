@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   // Google Search Console 所有権確認用（恒久保護・削除禁止）
   verification: {
-    google: "SDEsYTHLXZOLwH7M12u3l1fPNPetffzdSIpcaQUzt5o",
+    google: "23oeFgHOyek9_r_viioTHXD7DnE1Ob-9X2xl9COazeI",
   },
   alternates: {
     canonical: "/",
