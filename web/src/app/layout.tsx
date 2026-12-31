@@ -28,6 +28,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_BASE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  // Google Search Console 所有権確認用（恒久保護・削除禁止）
+  verification: {
+    google: "SDEsYTHLXZOLwH7M12u3l1fPNPetffzdSIpcaQUzt5o",
+  },
   alternates: {
     canonical: "/",
   },
