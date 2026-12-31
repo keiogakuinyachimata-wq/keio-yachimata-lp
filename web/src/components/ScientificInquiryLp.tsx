@@ -948,7 +948,7 @@ export default function ScientificInquiryLp() {
             </Link>
           </div>
           <p className="keio-inq-cta-note">
-            ※お電話受付：{SITE_LINKS.openDaysDisplay} {SITE_LINKS.phoneHoursDisplay}／公式LINEでは「科学的探究の体験希望」「学年・気になること」をお送りいただくだけで24時間個別にご案内します。
+            ※お電話受付：{SITE_LINKS.openDaysDisplay} {SITE_LINKS.phoneHoursDisplay}／公式LINEでは「科学的探究の体験希望」「送迎確認」「学年・気になること」をお送りいただくだけで24時間個別にご案内します。
           </p>
         </section>
       </main>
@@ -998,6 +998,15 @@ export default function ScientificInquiryLp() {
             className="keio-footer-sns-link"
           >
             公式 YouTube
+          </a>
+          {" ／ "}
+          <a
+            href={SITE_LINKS.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="keio-footer-sns-link"
+          >
+            公式 Instagram（{SITE_LINKS.instagramHandle}）
           </a>
         </p>
         <p className="keio-footer-copy">© 2026 慶桜学院（千葉県八街市）</p>
