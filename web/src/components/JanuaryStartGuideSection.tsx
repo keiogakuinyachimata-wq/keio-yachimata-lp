@@ -4,7 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { RevealSection } from "@/components/RevealSection";
 import { SITE_LINKS } from "@/config/siteLinks";
 
-type JanStageKey = "elem6" | "jhs12" | "jhs3" | "high";
+type JanStageKey = "elem6" | "jhs12" | "jhs3" | "high1" | "high2" | "high3";
 
 interface JanStageItem {
   key: JanStageKey;
@@ -36,7 +36,11 @@ const JANUARY_STAGES: JanStageItem[] = [
     firstActionTitle: "慶桜学院で1月に始める最初の一歩",
     firstActionBody:
       "学校のカラーテストやドリルを1冊お持ちください。「なぜその式・答えになるのか」を自分の言葉で説明する練習から始め、小1〜小6のどの学年でも無理なく自信を育てます。",
-    pillarTags: ["小中高一貫カリキュラム", "科学的学習法", "HQE Jr.（謎解き科学探究）"],
+    pillarTags: [
+      "小中高一貫カリキュラム",
+      "科学的学習法",
+      "HQE Jr.（謎解き科学探究）",
+    ],
     lineTemplate: "小6（新中1準備）の無料体験・学習相談を希望します。",
     secondaryHref: "#keio-courses",
     secondaryLabel: "小学生コースの詳細を見る ↓",
@@ -54,7 +58,11 @@ const JANUARY_STAGES: JanStageItem[] = [
     firstActionTitle: "慶桜学院で1月に始める最初の一歩",
     firstActionBody:
       "冬休み明けテストや直近の答案を1冊持参いただくだけで、GPDCA視点で「次に直す単元」を特定。学校ワーク3周×自力再現の仕組みで、2/9〜12の学年末テストへ備えます。",
-    pillarTags: ["八街4中 4日間テスト対策", "検索・分散学習", "毎日開放の自習ブース"],
+    pillarTags: [
+      "八街4中 4日間テスト対策",
+      "検索・分散学習",
+      "毎日開放の自習ブース",
+    ],
     lineTemplate:
       "中2・1/7新学期からの無料体験と学年末テスト対策について相談したいです。",
     secondaryHref: "#keio-exam-calendar",
@@ -73,30 +81,84 @@ const JANUARY_STAGES: JanStageItem[] = [
     firstActionTitle: "慶桜学院で1月に確認・実践すること",
     firstActionBody:
       "令和9年度から調査書の原則電子提出・収入証紙終了に伴うオンライン決済等へ変更されています。直前の過去問・リスニング・記述の失点箇所を切り分け、本番まで伴走します。",
-    pillarTags: ["1/12出願変更点まとめ", "中3塾内テスト・スカラシップ", "直前個別演習"],
+    pillarTags: [
+      "1/12出願変更点まとめ",
+      "中3塾内テスト・スカラシップ",
+      "直前個別演習",
+    ],
     lineTemplate:
       "中3・入試直前の学習相談（無料体験）について問い合わせたいです。",
     secondaryHref: "#keio-notices",
     secondaryLabel: "1/12出願変更点のお知らせを見る ↓",
   },
   {
-    key: "high",
-    tabLabel: "高1・高2・高3",
-    tabSub: "1/16共通テスト・受験0学期",
-    badge: "2027年1月｜共通テスト本試験 ＆ 高1・高2「受験0学期」",
+    key: "high1",
+    tabLabel: "高1",
+    tabSub: "評定防衛・基礎と探究の芽",
+    badge: "2027年1月｜高1 学年末考査の評定防衛 ＆ 進路の軸づくり",
     headline:
-      "1/16・17の共通テストを節目に、評定防衛・一般選抜・総合型／推薦の「二刀流」を始動する。",
-    milestoneLabel: "確定スケジュール（大学入試センター・高校）",
+      "2月下旬の学年末考査で評定平均と基礎を守り、高2へつながる学習習慣と探究の芽を育てる。",
+    milestoneLabel: "今月〜学年末の節目（高校1年生）",
     milestoneText:
-      "1/7(木) 新学期開始 → 1/16(土)・17(日) 令和9年度 大学入学共通テスト本試験（高1・高2は受験0学期スタート）→ 2月下旬 学年末考査・国公立二次（2/25〜）。",
+      "1/7(木) 新学期開始 → 1月中旬 外部模試・実力確認 → 2月下旬 学年末考査（単位修得・評定平均に直結）。高2進級前に英数の穴を残さない大切な時期です。",
     firstActionTitle: "慶桜学院で1月に始める最初の一歩",
     firstActionBody:
-      "電車通学や部活帰りに直行できる個別自習ブースと帰宅後の公式LINE質問で、無理なく学習時間を確保。系統学習で評定と一般学力を守りつつ、HQE Sr.（個人探究）・キャリア探究で推薦入試の軸も育てます。",
-    pillarTags: ["一般×総合型・推薦 二刀流", "HQE Sr.（個人探究）", "毎日使える自習ブース"],
+      "高校の授業スピードで生じたつまずきを小中高一貫の視点で戻って整理。部活帰りに直行できる個別自習ブースと公式LINE質問で習慣を作り、キャリア探究・HQE Sr. のテーマ探しも無理なく始めます。",
+    pillarTags: [
+      "評定平均・定期考査防衛",
+      "キャリア探究（学部・進路分析）",
+      "毎日開放の個別自習ブース",
+    ],
     lineTemplate:
-      "高2・受験0学期の学習計画と自習室・二刀流指導について相談したいです。",
+      "高1・学年末考査の評定対策と自習室の利用について相談したいです。",
+    secondaryHref: "#keio-courses",
+    secondaryLabel: "高校生コースの詳細を見る ↓",
+  },
+  {
+    key: "high2",
+    tabLabel: "高2（受験0学期）",
+    tabSub: "1/16同日・二刀流始動",
+    badge: "2027年1月｜高2「受験0学期」一般選抜 × 総合型・推薦 二刀流始動",
+    headline:
+      "1/16・17の共通テスト同日体験を節目に、一般学力とHQE Sr.（個人探究）の「二刀流」を本格始動する。",
+    milestoneLabel: "今月の節目（高校2年生・受験0学期）",
+    milestoneText:
+      "1/7(木) 新学期開始 → 1/16(土)・17(日) 共通テスト同日体験・進研模試（目安）→ 2月下旬 学年末考査。本番まであと1年の今、目標との差を把握して逆算計画へ切り替える分岐点です。",
+    firstActionTitle: "慶桜学院で1月に始める最初の一歩",
+    firstActionBody:
+      "模試結果と通学・部活スケジュールを持ち寄り、検索学習×分散学習×GPDCAで一般選抜の得点計画を設計。同時に、総合型・学校推薦型選抜を見据えたHQE Sr.（個人探究）の問いとデータ収集も並走できます。",
+    pillarTags: [
+      "一般×総合型・推薦 二刀流",
+      "HQE Sr.（個人探究）",
+      "科学的学習法×GPDCA",
+    ],
+    lineTemplate:
+      "高2・受験0学期の学習計画と一般×推薦の二刀流について相談したいです。",
     secondaryHref: "#keio-admissions",
     secondaryLabel: "大学入試「二刀流」方針を見る ↓",
+  },
+  {
+    key: "high3",
+    tabLabel: "高3・既卒",
+    tabSub: "1/16共通テスト・二次直前",
+    badge: "2027年1月｜共通テスト本試験 ＆ 国公立二次・私大一般 直前対策",
+    headline:
+      "1/16・17共通テスト本試験から出願判断・二次記述まで、自力再現と個別伴走で最後まで伸ばし切る。",
+    milestoneLabel: "確定スケジュール（令和9年度 大学入試）",
+    milestoneText:
+      "1/16(土)・17(日) 大学入学共通テスト本試験（追試 1/23・24）→ 1/20(水) 平均点中間発表 → 2月 私大一般・2/25(木)〜 国公立二次試験（前期日程）。",
+    firstActionTitle: "慶桜学院で1月に実践すること",
+    firstActionBody:
+      "直前期は時間配分と失点パターンの最終調整を徹底。共通テスト後は自己採点に基づく志望校・併願の整理から、国公立二次記述・小論文・私大過去問の自力再現まで、毎日開放の自習ブースと1対1／個別で伴走します。",
+    pillarTags: [
+      "共通テスト直前・二次記述対策",
+      "完全1対1・個別指導",
+      "毎日使える自習ブース・LINE質問",
+    ],
+    lineTemplate:
+      "高3・共通テスト直前〜二次試験に向けた直前対策について相談したいです。",
+    secondaryHref: "#keio-exam-calendar",
+    secondaryLabel: "大学入試カウントダウン・日程を見る ↓",
   },
 ];
 
@@ -105,9 +167,9 @@ interface JanuaryStartGuideSectionProps {
 }
 
 /**
- * 2027年1月 新学期（1/7〜）・受験0学期 学年別スタートガイド。
- * 元日〜1月に訪問した親子が「今月、自分の学年でまず何を始めればよいか」と
- * 公式LINEで最初に送る一言を迷わず確認できる軽量エディトリアルUI。
+ * 2027年1月 新学期（1/7〜）・受験0学期 学年別スタートガイド（6学年区分）。
+ * PCは上段（小・中3区分）／下段（高1・高2・高3・既卒3区分）の3×2配置、
+ * スマホ375pxは余りの出ない2×3配置で迷わず選べる軽量エディトリアルUI。
  */
 export function JanuaryStartGuideSection({
   onSectionJump,
@@ -118,7 +180,9 @@ export function JanuaryStartGuideSection({
     elem6: null,
     jhs12: null,
     jhs3: null,
-    high: null,
+    high1: null,
+    high2: null,
+    high3: null,
   });
 
   const current =
@@ -176,14 +240,14 @@ export function JanuaryStartGuideSection({
           2027年1月、学年別「今すぐ始める最初の一歩」
         </h2>
         <p className="keio-section-lead">
-          新学期（1/7〜）や1月のテスト・入試日程に合わせて、今の学年に合った始め方を1画面で確認できます。お正月や夜間でも公式LINEから一言送るだけで相談できます。
+          新学期（1/7〜）や1月のテスト・入試日程に合わせて、小・中・高1・高2・高3それぞれの始め方を1画面で確認できます。お正月や夜間でも公式LINEから一言送るだけで相談できます。
         </p>
       </div>
 
       <div
         className="keio-jan-guide-tabs"
         role="tablist"
-        aria-label="2027年1月 学年別スタートガイド切替"
+        aria-label="2027年1月 学年別スタートガイド切替（全6区分）"
       >
         {JANUARY_STAGES.map((item, idx) => {
           const isActive = item.key === activeStage;
