@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     google: [
       "23oeFgHOyek9_r_viioTHXD7DnE1Ob-9X2xl9COazeI",
       "SDEsVj4f5k5aC2vB1J6Zc5XWQ8Y5CwG3G6f6y7f7q9c",
+      "SDEsYTHLXZOLwH7M12u3l1fPNPetffzdSIpcaQUzt5o",
     ],
   },
   alternates: {
