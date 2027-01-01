@@ -12703,3 +12703,363 @@ body.keio-lp-body {
     padding: 22px 18px;
   }
 }
+
+/* ================================================================
+   2027年1月 新学期・受験0学期 学年別スタートガイド ＆ LINE相談テンプレート
+   （Anti-Slop 60:30:10 / 繊細な1px罫線 / スマホ375pxタップ44px以上）
+   ================================================================ */
+.keio-jan-guide-section {
+  margin: 0 0 120px;
+  padding: 40px 36px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 16px;
+}
+
+.keio-jan-guide-head {
+  margin-bottom: 24px;
+}
+
+.keio-jan-guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.keio-jan-guide-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  color: #1d1d1f;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s var(--keio-ease-editorial),
+    opacity 0.22s var(--keio-ease-editorial);
+}
+
+.keio-jan-guide-tab.is-active {
+  background: #16306e;
+  border-color: #16306e;
+  color: #faf9f6;
+}
+
+.keio-jan-guide-tab:focus-visible,
+.keio-jan-copy-btn:focus-visible,
+.keio-jan-secondary-link:focus-visible,
+.keio-line-template-btn:focus-visible {
+  outline: 2px solid #16306e;
+  outline-offset: 3px;
+}
+
+.keio-jan-guide-tab-label {
+  font-family: var(--keio-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.keio-jan-guide-tab-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #515154;
+}
+
+.keio-jan-guide-tab.is-active .keio-jan-guide-tab-sub {
+  color: rgba(250, 249, 246, 0.86);
+}
+
+.keio-jan-guide-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 24px;
+  padding: 28px;
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 12px;
+}
+
+.keio-jan-guide-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2efe9;
+  color: #16306e;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.keio-jan-guide-headline {
+  margin: 0 0 18px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 700;
+  line-height: 1.55;
+  color: #1d1d1f;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.keio-jan-guide-facts {
+  margin: 0 0 18px;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.keio-jan-guide-fact-row {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.keio-jan-guide-fact-row dt {
+  margin: 0 0 5px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #16306e;
+}
+
+.keio-jan-guide-fact-row dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #515154;
+}
+
+.keio-jan-guide-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.keio-jan-guide-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  font-size: 12px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.keio-jan-guide-action-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-left: 3px solid #16306e;
+  border-radius: 10px;
+}
+
+.keio-jan-guide-action-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #16306e;
+}
+
+.keio-jan-guide-template-quote {
+  margin: 0;
+  padding: 14px 16px;
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.75;
+  color: #1d1d1f;
+}
+
+.keio-jan-guide-action-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keio-jan-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #faf9f6;
+  border: 1px solid #16306e;
+  color: #16306e;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.22s var(--keio-ease-editorial),
+    opacity 0.22s var(--keio-ease-editorial);
+}
+
+.keio-jan-guide-micro {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #515154;
+}
+
+.keio-jan-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #16306e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* お問い合わせ欄：公式LINE相談メッセージ例（タップでコピー） */
+.keio-line-templates-box {
+  padding: 18px 20px;
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 12px;
+}
+
+.keio-line-templates-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.keio-line-templates-kicker {
+  font-family: var(--keio-font-eyebrow);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #16306e;
+}
+
+.keio-line-templates-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1d1d1f;
+}
+
+.keio-line-templates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.keio-line-template-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  padding: 12px 13px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s var(--keio-ease-editorial),
+    opacity 0.22s var(--keio-ease-editorial);
+}
+
+.keio-line-template-btn.is-copied {
+  background: #16306e;
+  border-color: #16306e;
+}
+
+.keio-line-template-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #16306e;
+}
+
+.keio-line-template-text {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #1d1d1f;
+}
+
+.keio-line-template-status {
+  font-size: 11px;
+  font-weight: 700;
+  color: #515154;
+}
+
+.keio-line-template-btn.is-copied .keio-line-template-label,
+.keio-line-template-btn.is-copied .keio-line-template-text,
+.keio-line-template-btn.is-copied .keio-line-template-status {
+  color: #faf9f6;
+}
+
+.keio-line-templates-note {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #515154;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .keio-jan-guide-tab:hover:not(.is-active),
+  .keio-jan-copy-btn:hover,
+  .keio-line-template-btn:hover:not(.is-copied) {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 768px) {
+  .keio-jan-guide-section {
+    margin: 0 0 84px;
+    padding: 28px 18px;
+  }
+
+  .keio-jan-guide-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .keio-jan-guide-tab {
+    min-height: 54px;
+    padding: 10px 12px;
+  }
+
+  .keio-jan-guide-tab-label {
+    font-size: 13.5px;
+  }
+
+  .keio-jan-guide-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px 16px;
+  }
+
+  .keio-jan-guide-action-box {
+    padding: 16px;
+  }
+
+  .keio-line-templates-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keio-jan-guide-tab,
+  .keio-jan-copy-btn,
+  .keio-line-template-btn {
+    transition: none;
+  }
+}

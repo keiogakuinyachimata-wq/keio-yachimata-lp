@@ -44,7 +44,7 @@ export interface ScholarshipItem {
 }
 
 export const TUITION_META = {
-  asOf: "令和8年（2026年）現在",
+  asOf: "令和8年度（2026年度）現在",
   taxNote: "すべて税込表示・ホームページ割引（5%OFF）適用後の価格です。",
   enrollmentFeeNormal: "¥11,000",
   enrollmentFeeCampaign: "無料（¥0）",

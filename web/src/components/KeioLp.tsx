@@ -22,6 +22,7 @@ import { SITE_LINKS, resolveSafeHref } from "@/config/siteLinks";
 import { RevealSection } from "@/components/RevealSection";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { YouTubeIntroSection } from "@/components/YouTubeIntroSection";
+import { JanuaryStartGuideSection } from "@/components/JanuaryStartGuideSection";
 import { NoticesBulletinSection } from "@/components/NoticesBulletinSection";
 import { ExamCalendarSection } from "@/components/ExamCalendarSection";
 import SchoolStrengthsSection from "@/components/SchoolStrengthsSection";
@@ -42,8 +43,8 @@ interface KeioLpProps {
 
 export function KeioLp({
   latestVideo = null,
-  initialTodayJstKey = "2026-12-28",
-  initialYear = 2026,
+  initialTodayJstKey = "2027-01-01",
+  initialYear = 2027,
 }: KeioLpProps) {
   const [audience, setAudience] = useState<AudienceKey>("student");
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -369,7 +370,7 @@ export function KeioLp({
 
               <p id="lp-hero-sub" className="keio-fv-sub">
                 {audience === "student"
-                  ? "学校のテスト対策から受験・探究まで。4つの学びを循環させる「四つ葉スパイラル学習指導プログラム」で、自分の手で解ける実力と進路を選ぶ力を育てます。"
+                  ? "学校の定期テストから受験・探究まで。毎日使える自習ブース・無料送迎車・公式LINE質問とともに、「四つ葉スパイラル学習指導プログラム」で自分の手で解ける実力を育てます。"
                   : "小・中・高の税込月謝を全公開。基礎学力の土台から総合型・推薦入試まで支える「四つ葉スパイラル学習指導プログラム」で、お子さまの選択肢を守ります（無料送迎・自習室毎日開放）。"}
               </p>
 
@@ -476,7 +477,7 @@ export function KeioLp({
           >
             <span className="keio-top-notice-badge">重要・受付中</span>
             <span className="keio-top-notice-text">
-              1/7(木) 新学期スタート・1/12(火)千葉県公立高入試 出願変更点まとめ ／ 年末年始も公式LINE 24時間相談受付中
+              2027年1/7(木) 新学期スタート・1/8(金)八街中テスト・1/12(火)千葉公立高出願開始 ／ お正月・夜間も公式LINE 24時間受付中
             </span>
             <span className="keio-top-notice-arrow" aria-hidden="true">
               詳細を見る →
@@ -680,6 +681,14 @@ export function KeioLp({
             </a>
           </div>
         </section>
+
+        {/* 2.5. 2027年1月 新学期・受験0学期 学年別スタートガイド */}
+        <SectionErrorBoundary
+          sectionName="2027年1月 学年別スタートガイド"
+          fallbackId="keio-january-start"
+        >
+          <JanuaryStartGuideSection onSectionJump={handleSectionJump} />
+        </SectionErrorBoundary>
 
         {/* 4. 教育理念と「四つ葉スパイラル学習指導プログラム（4つの葉）」統合セクション */}
         <SectionErrorBoundary

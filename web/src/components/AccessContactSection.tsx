@@ -1,13 +1,55 @@
 "use client";
 
+import { useState } from "react";
 import { RevealSection } from "@/components/RevealSection";
 import { SITE_LINKS } from "@/config/siteLinks";
+
+const LINE_MESSAGE_TEMPLATES = [
+  {
+    id: "new-jhs1",
+    label: "新中1準備（小6）",
+    text: "小6（新中1準備）の無料体験・学習相談を希望します。",
+  },
+  {
+    id: "jhs-jan",
+    label: "中1・中2 新学期＆学年末",
+    text: "中2・1/7新学期からの無料体験と学年末テスト対策について相談したいです。",
+  },
+  {
+    id: "hs-zero",
+    label: "高1・高2 受験0学期",
+    text: "高2・受験0学期の学習計画と自習室の利用について相談したいです。",
+  },
+  {
+    id: "shuttle-fee",
+    label: "無料送迎車・月謝の確認",
+    text: "無料送迎車のルートと月謝について確認したいです。",
+  },
+] as const;
 
 /**
  * 教室アクセス・お問い合わせ（公式LINE / 電話 / メール）・講師募集案内セクション。
  * スマホでもワンタップで LINE 相談・電話発信・Googleマップ起動ができる導線を整備。
  */
 export default function AccessContactSection() {
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  // 最初の1通目の心理的ハードルを下げる安全なクライアント内コピー（外部送信・PII収集なし）
+  const handleCopyTemplate = async (id: string, text: string) => {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        setCopiedId(id);
+        window.setTimeout(() => {
+          setCopiedId((prev) => (prev === id ? null : prev));
+        }, 2400);
+      }
+    } catch {
+      // クリップボード非対応環境では文面をそのまま参照可能
+      setCopiedId(null);
+    }
+  };
+
   return (
     <RevealSection id="keio-access" className="keio-lp-section">
       <div className="keio-section-head">
@@ -104,13 +146,13 @@ export default function AccessContactSection() {
             className="keio-contact-channel keio-contact-channel--line"
           >
             <span className="keio-channel-badge">
-              おすすめ・年末年始も24時間受付／アプリ・個人情報入力不要
+              おすすめ・お正月や夜間も24時間受付／アプリ・個人情報入力不要
             </span>
             <strong className="keio-channel-title">
               公式 LINE で相談・体験生アカウント発行 ↗
             </strong>
             <span className="keio-channel-desc">
-              友だち追加後、<strong>「中2・1月体験希望」「小5・相談」「送迎確認」</strong>など学年＋一言を送るだけで、無料体験・学習相談・無料送迎車のご確認および専用システム（keio-system）の体験生アカウントをご案内します。
+              友だち追加後、<strong>「小6・新中1準備」「中2・1月体験希望」「送迎確認」</strong>など学年＋一言を送るだけで、無料体験・学習相談・無料送迎車のご確認および専用システム（keio-system）の体験生アカウントをご案内します。
             </span>
             <div
               className="keio-channel-step-flow"
@@ -131,9 +173,55 @@ export default function AccessContactSection() {
               </span>
             </div>
             <span className="keio-channel-night-note">
-              ※ 面倒な会員登録や個人情報の事前入力、アプリのインストールは不要です（スマホのブラウザで開けます）。夜間・早朝でも24時間いつでも気兼ねなく送信いただけます。営業電話や強引な勧誘は一切ありません。体験当日は学校ワークや直近のテスト答案1冊をご持参いただくだけでOKです。
+              ※ 面倒な会員登録や個人情報の事前入力、アプリのインストールは不要です（スマホのブラウザで開けます）。お正月・夜間・早朝でも24時間いつでも気兼ねなく送信いただけます。営業電話や強引な勧誘は一切ありません。体験当日は学校ワークや直近のテスト答案1冊をご持参いただくだけでOKです。
             </span>
           </a>
+
+          {/* 最初の1通目の迷いを解消するワンタップ・コピー用相談テンプレート */}
+          <div
+            className="keio-line-templates-box"
+            role="region"
+            aria-label="そのまま送れる公式LINE相談メッセージ例"
+          >
+            <div className="keio-line-templates-head">
+              <span className="keio-line-templates-kicker">
+                FIRST MESSAGE TEMPLATES
+              </span>
+              <strong className="keio-line-templates-title">
+                最初の1通に迷ったら、文面をタップしてコピーできます
+              </strong>
+            </div>
+            <div className="keio-line-templates-grid">
+              {LINE_MESSAGE_TEMPLATES.map((tpl) => {
+                const isCopied = copiedId === tpl.id;
+                return (
+                  <button
+                    key={tpl.id}
+                    type="button"
+                    className={`keio-line-template-btn keio-tap-feedback ${
+                      isCopied ? "is-copied" : ""
+                    }`}
+                    onClick={() => handleCopyTemplate(tpl.id, tpl.text)}
+                  >
+                    <span className="keio-line-template-label">
+                      {tpl.label}
+                    </span>
+                    <span className="keio-line-template-text">
+                      「{tpl.text}」
+                    </span>
+                    <span className="keio-line-template-status">
+                      {isCopied ? "✓ コピー済" : "文面をコピー"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="keio-line-templates-note" aria-live="polite">
+              {copiedId
+                ? "コピーしました。上の「公式 LINE で相談」ボタンからトーク画面へ貼り付けてお送りください。"
+                : "※ ボタン操作で外部へ個人情報が送信されることはありません。"}
+            </p>
+          </div>
 
           <a
             href={SITE_LINKS.phoneHref}
@@ -149,7 +237,7 @@ export default function AccessContactSection() {
               {SITE_LINKS.openDaysDisplay} {SITE_LINKS.phoneHoursDisplay} 受付。スマートフォンからはタップですぐ発信できます。学習状況や送迎車についてもお気軽にご質問ください。
             </span>
             <span className="keio-channel-night-note">
-              ※ 授業中や年末年始等でお電話に出られない場合・夜間は、24時間受付の公式LINEより「学年＋一言」をお送りいただければ順次ご案内します。
+              ※ 授業中やお正月等でお電話に出られない場合・夜間は、24時間受付の公式LINEより「学年＋一言」をお送りいただければ順次ご案内します。
             </span>
           </a>
 

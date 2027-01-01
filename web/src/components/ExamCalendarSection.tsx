@@ -112,7 +112,7 @@ interface ExamCalendarSectionProps {
 export function ExamCalendarSection({
   initialTodayJstKey,
 }: ExamCalendarSectionProps) {
-  const fallbackKey = initialTodayJstKey ?? "2026-12-28";
+  const fallbackKey = initialTodayJstKey ?? "2027-01-01";
   const [todayJstKey, setTodayJstKey] = useState<string>(fallbackKey);
   const [initYear, initMonth] = fallbackKey.split("-").map(Number);
   const [currentYear, setCurrentYear] = useState<number>(initYear);
