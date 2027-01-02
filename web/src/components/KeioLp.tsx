@@ -26,6 +26,7 @@ import { JanuaryStartGuideSection } from "@/components/JanuaryStartGuideSection"
 import { NoticesBulletinSection } from "@/components/NoticesBulletinSection";
 import { ExamCalendarSection } from "@/components/ExamCalendarSection";
 import SchoolStrengthsSection from "@/components/SchoolStrengthsSection";
+import { WeeklyModelSection } from "@/components/WeeklyModelSection";
 import TuitionSection from "@/components/TuitionSection";
 import AccessContactSection from "@/components/AccessContactSection";
 import { FloatingNavControls } from "@/components/FloatingNavControls";
@@ -1506,6 +1507,14 @@ export function KeioLp({
           fallbackId="keio-voices"
         >
           <SchoolStrengthsSection />
+        </SectionErrorBoundary>
+
+        {/* 学年別 1週間リアル通塾モデル ＆ 安心月額ガイド */}
+        <SectionErrorBoundary
+          sectionName="学年別 1週間リアル通塾モデル"
+          fallbackId="keio-weekly-model"
+        >
+          <WeeklyModelSection onSectionJump={handleSectionJump} />
         </SectionErrorBoundary>
 
         {/* 授業料一覧・スカラシップ制度・HP限定3大特典 */}
