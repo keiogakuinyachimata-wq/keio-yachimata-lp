@@ -13354,3 +13354,218 @@ body.keio-lp-body {
     padding: 14px 16px;
   }
 }
+
+/* ================================================================
+   2027年 共通テスト直前対策 ＆ 共通テスト後・千葉大対策 時間割
+   ＆ 体験フロー詳細折りたたみ・分割段落調整
+   ================================================================ */
+.keio-systematic-item-body--sub {
+  margin-top: 10px;
+}
+
+.keio-cal-disclaimer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.keio-cal-disclaimer-group .keio-cal-disclaimer {
+  margin: 0;
+}
+
+.keio-exam-course-box {
+  margin: 36px 0 40px;
+  padding: 32px;
+  background: #f2efe9;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 14px;
+}
+
+.keio-exam-course-head {
+  margin-bottom: 24px;
+}
+
+.keio-exam-course-title {
+  margin: 6px 0 10px;
+  font-family: var(--keio-font-display);
+  font-size: clamp(19px, 2.3vw, 24px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1d1d1f;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.keio-exam-course-lead {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #515154;
+}
+
+.keio-exam-course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.keio-exam-course-card {
+  padding: 24px;
+  background: #faf9f6;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-top: 3px solid #16306e;
+  border-radius: 10px;
+}
+
+.keio-exam-course-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f2efe9;
+  color: #16306e;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.keio-exam-course-card-title {
+  margin: 0 0 14px;
+  font-family: var(--keio-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #1d1d1f;
+}
+
+.keio-exam-course-dl {
+  margin: 0;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.keio-exam-course-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.1);
+}
+
+.keio-exam-course-row dt {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #16306e;
+  line-height: 1.7;
+}
+
+.keio-exam-course-row dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #1d1d1f;
+}
+
+.keio-exam-course-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
+}
+
+.keio-exam-course-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #515154;
+}
+
+.keio-exam-course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 体験・入塾フロー 4ステップ詳細の折りたたみ（スマホ縦長スリム化） */
+.keio-flow-details {
+  margin-top: 18px;
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 12px;
+  background: #faf9f6;
+  overflow: hidden;
+}
+
+.keio-flow-details-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 20px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1d1d1f;
+  cursor: pointer;
+}
+
+.keio-flow-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.keio-flow-details-summary:focus-visible {
+  outline: 2px solid #16306e;
+  outline-offset: -2px;
+}
+
+.keio-flow-details-pill {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2efe9;
+  color: #16306e;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.keio-flow-grid--inside {
+  margin: 0;
+  padding: 4px 20px 22px;
+}
+
+@media (max-width: 768px) {
+  .keio-exam-course-box {
+    padding: 22px 16px;
+    margin: 28px 0 32px;
+  }
+
+  .keio-exam-course-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .keio-exam-course-card {
+    padding: 18px 16px;
+  }
+
+  .keio-exam-course-row {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .keio-exam-course-actions {
+    flex-direction: column;
+  }
+
+  .keio-flow-details-summary {
+    padding: 13px 16px;
+    font-size: 13.5px;
+  }
+
+  .keio-flow-grid--inside {
+    padding: 4px 14px 18px;
+  }
+}

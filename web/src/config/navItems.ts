@@ -18,6 +18,7 @@ export type NavCurrentPage = "home" | "inquiry";
 
 export const UNIFIED_MENU_ITEMS: SiteNavItem[] = [
   { id: "keio-greeting", label: "塾長からのご挨拶" },
+  { id: "keio-january-start", label: "1月スタートガイド" },
   { id: "keio-spiral", label: "四つ葉スパイラル" },
   {
     id: "keio-hqe",
@@ -25,6 +26,8 @@ export const UNIFIED_MENU_ITEMS: SiteNavItem[] = [
     highlight: true,
   },
   { id: "keio-courses", label: "学年別コース・指導" },
+  { id: "keio-admissions", label: "大学入試・千葉大対策" },
+  { id: "keio-weekly-model", label: "1週間通塾モデル" },
   { id: "keio-voices", label: "合格体験談" },
   { id: "keio-tuition", label: "授業料一覧" },
   { id: "keio-notices", label: "お知らせ" },

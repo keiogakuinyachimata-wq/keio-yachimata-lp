@@ -478,7 +478,7 @@ export function KeioLp({
           >
             <span className="keio-top-notice-badge">重要・受付中</span>
             <span className="keio-top-notice-text">
-              2027年1/7(木) 新学期スタート・1/8(金)八街中テスト・1/12(火)千葉公立高出願開始 ／ お正月・夜間も公式LINE 24時間受付中
+              2027年1/7(木)新学期・共通テスト直前／千葉大対策講座 受付中・1/12(火)千葉公立高出願開始 ／ 公式LINE 24時間受付
             </span>
             <span className="keio-top-notice-arrow" aria-hidden="true">
               詳細を見る →
@@ -1063,7 +1063,10 @@ export function KeioLp({
                     HQE Jr.（劇場型謎解き科学探究）
                   </h4>
                   <p className="keio-systematic-item-body">
-                    物語の主人公となって世界観に没入し、その中で与えられた謎（課題）を、仲間と協力しながら科学的アプローチ（観察・仮説・検証・考察）で解決するグループ探究。物語の登場人物になりきり、ヒントや実験・観察データから「なぜ？」の答えを仲間と突き止める過程で、知的好奇心と科学的思考の型、協働力を育みます。
+                    物語の主人公となって世界観に没入し、その中で与えられた謎（課題）を、仲間と協力しながら科学的アプローチ（観察・仮説・検証・考察）で解決するグループ探究です。
+                  </p>
+                  <p className="keio-systematic-item-body keio-systematic-item-body--sub">
+                    ヒントや実験・観察データから「なぜ？」の答えを仲間と突き止める過程で、知的好奇心と科学的思考の型、協働力を育みます。
                   </p>
                 </article>
 
@@ -1468,7 +1471,7 @@ export function KeioLp({
               「探究だけで合格できる」といった誇張は一切いたしません。評定平均・基礎学力（系統学習）と、探究・進路設計（科学的探究・キャリア探究）の両輪を鍛え、一般選抜と総合型・学校推薦型選抜の双方に強い受験戦略を実現します。
             </p>
             <p className="keio-section-lead keio-spiral-lead--second">
-              2026年12月の中央教育審議会答申でも小・中・高を通じた探究と情報活用の充実が示されるなか、基礎学力と科学的探究を両立する「四つ葉スパイラル」で、変化の大きい入試にも揺るがない力を育てます。
+              2026年12月の中央教育審議会答申でも小・中・高を通じた探究と情報活用の充実が示されるなか、千葉大学をはじめ多くの国公立大の総合型選抜でも、一次選考に加えて共通テスト（新課程「情報Ⅰ」を含む）の学力が求められます（※詳細は各大学の最新募集要項をご確認ください）。基礎学力と科学的探究を両立する「四つ葉スパイラル」で、変化の大きい入試にも揺るがない力を育てます。
             </p>
           </div>
 
@@ -1495,6 +1498,117 @@ export function KeioLp({
                 </ul>
               </article>
             ))}
+          </div>
+
+          {/* 2027年1月〜 共通テスト直前対策 ＆ 共通テスト後・千葉大対策 時間割 */}
+          <div
+            id="keio-chibadai-prep"
+            className="keio-exam-course-box"
+            role="region"
+            aria-labelledby="keio-exam-course-title"
+          >
+            <div className="keio-exam-course-head">
+              <span className="keio-section-eyebrow">
+                2027 SPECIAL COURSES｜高3生・既卒生 対策講座スケジュール
+              </span>
+              <h3
+                id="keio-exam-course-title"
+                className="keio-exam-course-title"
+              >
+                共通テスト直前対策 ＆ 共通テスト後・千葉大対策 講座時間割
+              </h3>
+              <p className="keio-exam-course-lead">
+                2027年1月から共通テスト本試験までの直前対策と、共通テスト後の千葉大対策を曜日・科目別に開講しています。体験・空き状況・受講相談・無料送迎車のご確認は公式LINEまたはお電話よりお問い合わせください。
+              </p>
+            </div>
+
+            <div className="keio-exam-course-grid">
+              <article className="keio-exam-course-card">
+                <span className="keio-exam-course-badge">
+                  1月〜共通テストまで
+                </span>
+                <h4 className="keio-exam-course-card-title">
+                  1. 共通テスト直前対策
+                </h4>
+                <dl className="keio-exam-course-dl">
+                  <div className="keio-exam-course-row">
+                    <dt>毎週土曜</dt>
+                    <dd>
+                      共通テスト リーディング英語（8:00〜11:35）
+                      <br />
+                      共通テスト 数学ⅠAⅡBC（11:40〜16:10）
+                    </dd>
+                  </div>
+                  <div className="keio-exam-course-row">
+                    <dt>毎週火曜</dt>
+                    <dd>共通テスト 物理（18:05〜21:40）</dd>
+                  </div>
+                  <div className="keio-exam-course-row">
+                    <dt>毎週木曜</dt>
+                    <dd>共通テスト 生物（18:05〜21:40）</dd>
+                  </div>
+                  <div className="keio-exam-course-row">
+                    <dt>毎週日曜</dt>
+                    <dd>共通テスト 化学（13:30〜16:10）</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <article className="keio-exam-course-card keio-exam-course-card--chiba">
+                <span className="keio-exam-course-badge">共通テスト後〜</span>
+                <h4 className="keio-exam-course-card-title">
+                  2. 共通テスト後・千葉大対策
+                </h4>
+                <dl className="keio-exam-course-dl">
+                  <div className="keio-exam-course-row">
+                    <dt>毎週土曜</dt>
+                    <dd>
+                      千葉大 英語（8:00〜11:35）
+                      <br />
+                      千葉大 文系数学（11:40〜15:15）
+                    </dd>
+                  </div>
+                  <div className="keio-exam-course-row">
+                    <dt>毎週火曜</dt>
+                    <dd>千葉大 理系数学（18:05〜21:40）</dd>
+                  </div>
+                  <div className="keio-exam-course-row">
+                    <dt>毎週水曜</dt>
+                    <dd>千葉大 物理（18:05〜21:40）</dd>
+                  </div>
+                  <div className="keio-exam-course-row">
+                    <dt>毎週木曜</dt>
+                    <dd>千葉大 生物（18:05〜21:40）</dd>
+                  </div>
+                  <div className="keio-exam-course-row">
+                    <dt>毎週日曜</dt>
+                    <dd>千葉大 化学（13:30〜16:10）</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+
+            <div className="keio-exam-course-foot">
+              <p className="keio-exam-course-note">
+                ※ 受講料金・定員の空き状況・無料送迎車のご確認は個別にご案内いたします。最新の一次発信は本HP・公式Instagram・公式YouTubeでお届けしています。
+              </p>
+              <div className="keio-exam-course-actions">
+                <a
+                  href={SITE_LINKS.lineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="keio-lp-btn keio-lp-btn--line keio-tap-feedback"
+                >
+                  公式LINEで空き状況・体験を相談する ↗
+                </a>
+                <a
+                  href={SITE_LINKS.phoneHref}
+                  className="keio-lp-btn keio-lp-btn--outline keio-tap-feedback"
+                >
+                  お電話で相談（{SITE_LINKS.phoneDisplay}）
+                </a>
+              </div>
+            </div>
           </div>
 
           <AdmissionsSugorokuRoadmap headingLevel="h3" />
@@ -1576,23 +1690,31 @@ export function KeioLp({
             </div>
           </div>
 
-          <ol className="keio-flow-grid">
-            {data.flowSteps.map((step) => (
-              <li
-                key={step.stepNumber}
-                className={`keio-flow-card ${
-                  step.highlight ? "keio-flow-card--featured" : ""
-                }`}
-              >
-                <span className="keio-flow-step-badge">{step.stepNumber}</span>
-                <h3 className="keio-flow-title">{step.title}</h3>
-                <p className="keio-flow-desc">{step.description}</p>
-                {step.highlight && (
-                  <p className="keio-flow-highlight">{step.highlight}</p>
-                )}
-              </li>
-            ))}
-          </ol>
+          <details className="keio-flow-details">
+            <summary className="keio-flow-details-summary keio-tap-feedback">
+              <span>詳しい4ステップ（専用アカウント発行〜入塾まで）を見る</span>
+              <span className="keio-flow-details-pill" aria-hidden="true">
+                開閉
+              </span>
+            </summary>
+            <ol className="keio-flow-grid keio-flow-grid--inside">
+              {data.flowSteps.map((step) => (
+                <li
+                  key={step.stepNumber}
+                  className={`keio-flow-card ${
+                    step.highlight ? "keio-flow-card--featured" : ""
+                  }`}
+                >
+                  <span className="keio-flow-step-badge">{step.stepNumber}</span>
+                  <h3 className="keio-flow-title">{step.title}</h3>
+                  <p className="keio-flow-desc">{step.description}</p>
+                  {step.highlight && (
+                    <p className="keio-flow-highlight">{step.highlight}</p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </details>
           {loginLink.isExternal && (
             <div className="keio-flow-account-note">
               <a

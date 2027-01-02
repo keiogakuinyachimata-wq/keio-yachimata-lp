@@ -565,9 +565,14 @@ export function ExamCalendarSection({
       )}
 
       {/* 凡例＆注意書き */}
-      <p className="keio-cal-disclaimer">
-        ※「確定」は千葉県教育委員会・大学入試センター・文部科学省および各中学校公式ホームページ公開の予定表に基づく日程です（八街南中学校の通年予定表は公式Web未公開のため4月分のみ反映）。国公立大学二次試験は大学・学部により日程が異なる場合があるため、最新の募集要項・学校だよりもあわせてご確認ください。「目安・要確認」は例年の実施時期に基づく参考枠です。
-      </p>
+      <div className="keio-cal-disclaimer-group">
+        <p className="keio-cal-disclaimer">
+          ※「確定」は千葉県教育委員会・大学入試センター・文部科学省および各中学校公式HP公開の予定表に基づく日程です（八街南中は通年予定表Web未公開のため4月分のみ反映）。
+        </p>
+        <p className="keio-cal-disclaimer keio-cal-disclaimer--sub">
+          ※国公立大学二次試験は大学・学部により日程が異なる場合があるため、最新の募集要項・学校だよりもご確認ください。「目安・要確認」は例年の実施時期に基づく参考枠です。
+        </p>
+      </div>
 
       {viewMode === "calendar" ? (
         <div className="keio-cal-shell">
